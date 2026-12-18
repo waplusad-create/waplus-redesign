@@ -6,16 +6,16 @@
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#070b12">
 <title>창호 에너지 솔루션 · 3D 창호 에너지 효율 분석</title>
-<meta name="description" content="건물 층수·면적·창면적비와 창호 5종(단창·복층·로이·삼중·스마트 BIPV) 스펙을 바꾸며 3D 열화상·일사 시뮬레이션과 연간 절감액·투자 회수기간·CO₂ 저감을 즉시 계산하는 창호 에너지 솔루션입니다.">
+<meta name="description" content="건물 층수·면적·창면적비와 창호 5종(단창·복층·로이·삼중·스마트 BIPV) 스펙을 바꾸며 3D 열화상·일사 시뮬레이션과 연간 절감액·투자 회수기간·CO₂ 저감을 즉시 계산하는 창호 에너지 솔루션입니다. 결로·소음·단열 체감 성능, 월별 비용 추이, 제안서 인쇄(PDF)까지 지원합니다.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="창호 에너지 솔루션">
 <meta property="og:title" content="창호 에너지 솔루션 · 3D 창호 에너지 효율 분석">
-<meta property="og:description" content="건물 조건과 창호 스펙을 바꾸면 3D 열화상·일사 시뮬레이션과 연간 절감액·회수기간이 바로 계산됩니다. 분석 조건이 담긴 링크를 그대로 공유해 보세요.">
+<meta property="og:description" content="건물 조건과 창호 스펙을 바꾸면 3D 열화상·일사 시뮬레이션과 연간 절감액·회수기간·결로·소음 성능이 바로 계산됩니다. A4 제안서(PDF) 인쇄와 조건 공유 링크까지 지원합니다.">
 <meta property="og:url" content="https://waplusad-create.github.io/waplus-redesign/">
 <meta property="og:locale" content="ko_KR">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="창호 에너지 솔루션 · 3D 창호 에너지 효율 분석">
-<meta name="twitter:description" content="건물 조건과 창호 스펙을 바꾸면 3D 열화상·일사 시뮬레이션과 연간 절감액·회수기간이 바로 계산됩니다.">
+<meta name="twitter:description" content="건물 조건과 창호 스펙을 바꾸면 3D 열화상·일사 시뮬레이션과 연간 절감액·회수기간·결로·소음 성능이 바로 계산됩니다. A4 제안서(PDF) 인쇄까지 지원합니다.">
 <style>
 :root{
   --bg:#070b12; --bg2:#0a1120;
@@ -424,6 +424,72 @@ details.assume[open] summary::after{content:'－'}
 .share-box input:focus{outline:2px solid var(--accent); outline-offset:1px}
 .share-act{display:flex; gap:8px; justify-content:flex-end; margin-top:12px; flex-wrap:wrap}
 
+button:focus-visible, a:focus-visible{outline:2px solid var(--accent); outline-offset:2px}
+
+/* ── 거주 체감 성능 (결로·소음·단열) ── */
+.cf-grid{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; margin-bottom:11px}
+.cf-metric{background:rgba(255,255,255,.035); border:1px solid rgba(255,255,255,.06); border-radius:13px; padding:10px 11px; min-width:0}
+.cf-m-title{font-size:12.5px; font-weight:800; color:#e8f2ff; letter-spacing:-.01em}
+.cf-m-title em{display:block; font-style:normal; font-size:10px; color:var(--muted); font-weight:500; margin-top:2px; line-height:1.4}
+.cf-tag{display:inline-block; font-size:9.5px; font-weight:800; padding:2px 7px; border-radius:999px; margin-left:5px; vertical-align:1px}
+.cf-tag.risk{background:rgba(248,113,113,.16); color:#fecaca; border:1px solid rgba(248,113,113,.4)}
+.cf-tag.watch{background:rgba(251,191,36,.15); color:#fde68a; border:1px solid rgba(251,191,36,.4)}
+.cf-tag.safe{background:rgba(52,211,153,.15); color:#a7f3d0; border:1px solid rgba(52,211,153,.4)}
+.cf-pair{margin-top:9px; display:flex; flex-direction:column; gap:6px}
+.cf-line{display:grid; grid-template-columns:30px minmax(0,1fr) 56px; gap:6px; align-items:center}
+.cf-k{font-size:10.5px; color:var(--faint); font-weight:700}
+.cf-bar{position:relative; height:10px; border-radius:5px; background:rgba(255,255,255,.075)}
+.cf-bar i{display:block; height:100%; border-radius:5px; width:0; transition:width .45s cubic-bezier(.22,.8,.26,1); background:linear-gradient(90deg,#475569,#94a3b8)}
+.cf-bar.tgt i{background:linear-gradient(90deg,#38bdf8,#34d399)}
+.cf-bar i.risk{background:linear-gradient(90deg,#ef4444,#fb923c)}
+.cf-bar i.watch{background:linear-gradient(90deg,#f59e0b,#fbbf24)}
+.cf-bar i.safe{background:linear-gradient(90deg,#10b981,#34d399)}
+.cf-bar .cf-mark{position:absolute; top:-4px; bottom:-4px; width:2px; left:50%; background:#fde68a; border-radius:2px; box-shadow:0 0 0 1px rgba(0,0,0,.45)}
+.cf-val{font-size:11.5px; font-weight:800; text-align:right; color:#eaf4ff; white-space:nowrap}
+.cf-foot{font-size:10px; color:var(--muted); margin-top:8px; line-height:1.45}
+.cf-table{display:flex; flex-direction:column; gap:5px}
+.cf-row{display:grid; grid-template-columns:minmax(0,1.55fr) repeat(3,minmax(0,1fr)); gap:6px; align-items:center; width:100%; text-align:left; padding:8px 10px; border-radius:10px; border:1px solid rgba(255,255,255,.06); background:rgba(255,255,255,.028); color:inherit; font-size:11.5px; cursor:pointer}
+.cf-row.head{background:transparent; border:0; padding:0 10px 1px; color:var(--faint); font-size:10px; font-weight:700; cursor:default}
+.cf-row.on{border-color:rgba(56,189,248,.55); background:rgba(56,189,248,.10)}
+.cf-row b{font-weight:800; color:#eef6ff; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.cf-row span{white-space:nowrap}
+.cf-row .c-safe{color:#6ee7b7} .cf-row .c-watch{color:#fcd34d} .cf-row .c-risk{color:#fca5a5}
+
+/* ── 월별 비용 차트 ── */
+.mchart-wrap{margin-top:14px; padding-top:13px; border-top:1px solid rgba(140,176,232,.10)}
+.mchart-head{display:flex; justify-content:space-between; align-items:baseline; gap:8px; flex-wrap:wrap; margin-bottom:9px}
+.mchart-head b{font-size:13px; font-weight:800}
+.m-leg{display:flex; gap:12px; font-size:10.5px; color:var(--muted)}
+.m-leg i{display:inline-block; width:9px; height:9px; border-radius:2px; margin-right:4px; vertical-align:-1px}
+.m-leg .b{background:#64748b} .m-leg .t{background:linear-gradient(135deg,#38bdf8,#34d399)}
+.mchart{display:grid; grid-template-columns:repeat(12,minmax(0,1fr)); gap:4px; align-items:end; height:112px}
+.mcol{display:flex; flex-direction:column; align-items:center; justify-content:flex-end; gap:4px; height:100%; min-width:0}
+.mbars{flex:1 1 auto; width:100%; display:flex; align-items:flex-end; justify-content:center; gap:2px}
+.mbars i{display:block; width:40%; max-width:10px; min-height:2px; border-radius:3px 3px 1px 1px}
+.mbars i.mb{background:#64748b}
+.mbars i.mt{background:linear-gradient(180deg,#38bdf8,#34d399)}
+.mcol em{font-style:normal; font-size:9.5px; color:var(--muted); line-height:1}
+.mcol.peak em{color:#fff; font-weight:800}
+
+/* ── 에너지 요금 입력 / 회수기준 ── */
+.tariff-grid{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px}
+.tariff{display:flex; align-items:center; gap:6px; background:rgba(255,255,255,.04); border:1px solid rgba(255,255,255,.08); border-radius:11px; padding:5px 9px; min-height:46px; min-width:0}
+.tariff span{font-size:11px; color:var(--muted); font-weight:700; white-space:nowrap}
+.tariff input{flex:1 1 auto; min-width:0; width:100%; background:transparent; border:0; color:#fff; font-size:13.5px; font-weight:800; text-align:right; font-variant-numeric:tabular-nums; padding:4px 0; outline:none; appearance:none; -webkit-appearance:none}
+.tariff em{font-style:normal; font-size:10px; color:var(--faint); white-space:nowrap}
+.tariff:focus-within{border-color:rgba(56,189,248,.6); box-shadow:0 0 0 2px rgba(56,189,248,.15)}
+.roi-row{display:flex; align-items:center; justify-content:space-between; gap:10px; margin-top:11px; padding-top:11px; border-top:1px solid rgba(140,176,232,.1); flex-wrap:wrap}
+.roi-row > label{font-size:12px; font-weight:700; color:var(--muted)}
+.roi-row .seg{flex:1 1 210px; max-width:330px}
+.roi-row .seg button{min-height:38px; font-size:11.5px; padding:0 6px}
+
+/* ── 리포트 수동 복사 모달 ── */
+.text-modal textarea{width:100%; min-height:240px; padding:10px 12px; border-radius:11px; border:1px solid rgba(56,189,248,.35); background:rgba(255,255,255,.06); color:#e8f4ff; font-size:11.5px; line-height:1.6; resize:vertical; font-family:inherit}
+.text-modal textarea:focus{outline:2px solid var(--accent); outline-offset:1px}
+
+/* ── 제안서 인쇄 ── */
+#printSheet{display:none}
+
 /* ── 반응형 ── */
 @media (max-width:1060px){
   .layout{grid-template-columns:1fr}
@@ -431,15 +497,16 @@ details.assume[open] summary::after{content:'－'}
   .viewer{order:1}
   .windows{order:2}
   .compare{order:3}
-  .building{order:4}
-  .tools{order:5}
-  .assume{order:6}
+  .comfort{order:4}
+  .building{order:5}
+  .tools{order:6}
+  .assume{order:7}
 }
 @media (max-width:720px){
   .app{padding:13px 12px calc(30px + env(safe-area-inset-bottom))}
-  .tbran{min-width:0}
-  .tbran h1{font-size:19px}
-  .tbran p{font-size:11.5px}
+  .tbrand{min-width:0}
+  .tbrand h1{font-size:19px}
+  .tbrand p{font-size:11.5px}
   .brand-ic{width:34px; height:34px; border-radius:10px}
   .results{grid-template-columns:repeat(2,minmax(0,1fr)); margin-top:12px; border-radius:18px}
   .rk{padding:12px 13px 11px}
@@ -474,6 +541,11 @@ details.assume[open] summary::after{content:'－'}
   .copy{padding:0 13px; font-size:12px; min-height:44px}
   .top-actions{flex:1 1 100%; gap:7px}
   .top-actions .btn{flex:1 1 0; padding:0 10px; font-size:12px; min-height:44px}
+  .cf-grid{grid-template-columns:1fr}
+  .cf-row{font-size:11px; grid-template-columns:minmax(0,1.45fr) repeat(3,minmax(0,1fr)); padding:8px 8px}
+  .roi-row .seg{max-width:none; flex-basis:100%}
+  .mchart{gap:3px; height:104px}
+  .mcol em{font-size:9px}
 }
 @media (max-width:380px){
   .modebar button svg{display:none}
@@ -482,6 +554,50 @@ details.assume[open] summary::after{content:'－'}
 }
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{transition:none !important; animation:none !important}
+}
+@media print{
+  @page{size:A4; margin:11mm}
+  html,body{background:#fff !important; color:#111 !important}
+  body{font-size:10pt; -webkit-print-color-adjust:exact; print-color-adjust:exact}
+  body::before{display:none !important}
+  .app,.share-modal,.toast{display:none !important}
+  #printSheet{display:block !important; color:#111; font-family:Pretendard,-apple-system,'Apple SD Gothic Neo','Malgun Gothic',sans-serif; line-height:1.45}
+  #printSheet *{box-sizing:border-box; -webkit-print-color-adjust:exact; print-color-adjust:exact}
+  .ps-head{display:flex; justify-content:space-between; align-items:flex-end; gap:4mm; border-bottom:2px solid #0f172a; padding-bottom:3mm; margin-bottom:4mm}
+  .ps-head h1{font-size:19pt; font-weight:800; letter-spacing:-.02em; margin:0; color:#0f172a}
+  .ps-sub{font-size:8.5pt; color:#475569; margin-top:1.5mm}
+  .ps-date{font-size:8.5pt; color:#475569; text-align:right; line-height:1.5}
+  .ps-kpis{display:grid; grid-template-columns:repeat(4,1fr); gap:2.5mm; margin-bottom:4mm}
+  .ps-kpi{border:1px solid #cbd5e1; border-radius:3mm; padding:2.5mm 3mm; background:#f8fafc}
+  .ps-kpi span{display:block; font-size:8pt; color:#475569; font-weight:700}
+  .ps-kpi b{display:block; font-size:16pt; font-weight:800; letter-spacing:-.02em; margin-top:1mm; color:#0f172a}
+  .ps-kpi em{display:block; font-style:normal; font-size:7.5pt; color:#64748b; margin-top:.8mm}
+  .ps-cols{display:grid; grid-template-columns:1.05fr 1fr; gap:4mm; margin-bottom:4mm; align-items:start}
+  .ps-img{border:1px solid #cbd5e1; border-radius:3mm; overflow:hidden; background:#0b1220}
+  .ps-img img{display:block; width:100%; height:auto}
+  .ps-imgcap{font-size:7.5pt; color:#64748b; margin-top:1mm}
+  .ps-h2{font-size:11pt; font-weight:800; margin:0 0 1.8mm; padding-left:2.2mm; border-left:3px solid #0ea5e9; letter-spacing:-.01em; color:#0f172a}
+  .ps-sec{margin-bottom:4mm; break-inside:avoid}
+  .ps-tbl{width:100%; border-collapse:collapse; font-size:8.8pt}
+  .ps-tbl th{background:#f1f5f9; color:#334155; font-weight:700; text-align:left; padding:1.6mm 2mm; border:1px solid #cbd5e1}
+  .ps-tbl td{padding:1.5mm 2mm; border:1px solid #cbd5e1; vertical-align:top}
+  .ps-tbl td b{font-weight:800}
+  .ps-tbl .num{text-align:right; white-space:nowrap}
+  .ps-tbl tr.hl td{background:#f0f9ff}
+  .ps-note{font-size:7.8pt; color:#64748b; line-height:1.5; margin-top:1.5mm}
+  .ps-3{display:grid; grid-template-columns:repeat(3,1fr); gap:2.5mm}
+  .ps-box{border:1px solid #cbd5e1; border-radius:3mm; padding:2.5mm 3mm}
+  .ps-box span{display:block; font-size:8pt; color:#475569; font-weight:700}
+  .ps-box b{display:block; font-size:11.5pt; margin-top:1mm; color:#0f172a}
+  .ps-box em{display:block; font-style:normal; font-size:7.8pt; color:#64748b; margin-top:.8mm; line-height:1.45}
+  .ps-good{color:#047857; font-weight:800} .ps-warn{color:#b45309; font-weight:800} .ps-bad{color:#b91c1c; font-weight:800}
+  .ps-mchart{display:grid; grid-template-columns:repeat(12,1fr); gap:1.5mm; align-items:end; margin-top:2mm}
+  .ps-mcol{display:flex; flex-direction:column; align-items:center; justify-content:flex-end}
+  .ps-mbars{display:flex; align-items:flex-end; justify-content:center; gap:.6mm; width:100%; height:26mm}
+  .ps-mbars i{display:block; width:34%; border-radius:1mm 1mm 0 0}
+  .ps-mbars .mb{background:#94a3b8} .ps-mbars .mt{background:#34d399}
+  .ps-mcol em{font-style:normal; font-size:6.8pt; color:#64748b; margin-top:1mm}
+  .ps-foot{margin-top:3mm; padding-top:2mm; border-top:1px solid #cbd5e1; font-size:7.5pt; color:#64748b; line-height:1.55}
 }
 </style>
 </head>
@@ -623,12 +739,53 @@ details.assume[open] summary::after{content:'－'}
           </div>
         </div>
         <p class="note" id="cmpNote">—</p>
+        <div class="mchart-wrap">
+          <div class="mchart-head">
+            <b>월별 에너지 비용</b>
+            <span class="m-leg"><span><i class="b"></i>기준</span><span><i class="t"></i>개선</span></span>
+          </div>
+          <div class="mchart" id="monthChart" role="img" aria-label="월별 냉난방 에너지 비용 비교 차트"></div>
+          <p class="note" id="monthNote" style="margin-top:8px">—</p>
+        </div>
+      </section>
+
+      <!-- 거주 체감 성능 -->
+      <section class="panel comfort" aria-label="결로·단열·소음 체감 성능">
+        <div class="p-head"><h2>거주 체감 성능</h2><span class="p-sub" id="cfBasis">—</span></div>
+        <div class="cf-grid">
+          <div class="cf-metric">
+            <div class="cf-m-title">결로 방지<span class="cf-tag" id="cfCondTag">—</span><em>이슬점 대비 내부 표면온도 여유</em></div>
+            <div class="cf-pair">
+              <div class="cf-line"><span class="cf-k">기준</span><div class="cf-bar"><i id="cfCondBase"></i><span class="cf-mark" id="cfCondMark1"></span></div><b class="cf-val" id="cfCondBaseV">—</b></div>
+              <div class="cf-line"><span class="cf-k">개선</span><div class="cf-bar tgt"><i id="cfCondTgt"></i><span class="cf-mark" id="cfCondMark2"></span></div><b class="cf-val" id="cfCondTgtV">—</b></div>
+            </div>
+            <div class="cf-foot" id="cfCondFoot">—</div>
+          </div>
+          <div class="cf-metric">
+            <div class="cf-m-title">소음 차단<em>유리 구성 기준 Rw (dB, 높을수록 우수)</em></div>
+            <div class="cf-pair">
+              <div class="cf-line"><span class="cf-k">기준</span><div class="cf-bar"><i id="cfNoiseBase"></i></div><b class="cf-val" id="cfNoiseBaseV">—</b></div>
+              <div class="cf-line"><span class="cf-k">개선</span><div class="cf-bar tgt"><i id="cfNoiseTgt"></i></div><b class="cf-val" id="cfNoiseTgtV">—</b></div>
+            </div>
+            <div class="cf-foot" id="cfNoiseFoot">—</div>
+          </div>
+          <div class="cf-metric">
+            <div class="cf-m-title">단열 성능<em>열관류율 U (W/㎡·K, 낮을수록 우수)</em></div>
+            <div class="cf-pair">
+              <div class="cf-line"><span class="cf-k">기준</span><div class="cf-bar"><i id="cfUBase"></i><span class="cf-mark" id="cfUMark1"></span></div><b class="cf-val" id="cfUBaseV">—</b></div>
+              <div class="cf-line"><span class="cf-k">개선</span><div class="cf-bar tgt"><i id="cfUTgt"></i><span class="cf-mark" id="cfUMark2"></span></div><b class="cf-val" id="cfUTgtV">—</b></div>
+            </div>
+            <div class="cf-foot" id="cfUFoot">—</div>
+          </div>
+        </div>
+        <div class="cf-table" id="cfTable" role="group" aria-label="창호 5종 체감 성능 비교"></div>
       </section>
 
       <!-- 도구 -->
       <section class="panel tools" aria-label="저장과 내보내기">
         <div class="p-head"><h2>조건 저장 · 도면 · 내보내기</h2></div>
         <div class="saverow">
+          <button type="button" class="btn print" id="printBtn">제안서 인쇄 / PDF</button>
           <button type="button" class="btn ghost" id="saveBtn">현재 조건 저장</button>
           <label class="btn ghost" for="fileInput">도면 불러오기</label>
           <input type="file" id="fileInput" accept=".json,.obj,text/plain,application/json" hidden>
@@ -662,6 +819,13 @@ details.assume[open] summary::after{content:'－'}
         <div class="price-row">
           <label for="price">선택 창호 시공 단가 (추정)</label>
           <div class="price-in"><input type="text" id="price" inputmode="numeric" autocomplete="off" aria-label="선택 창호 시공 단가"><span>원/㎡</span></div>
+        </div>
+        <div class="roi-row">
+          <label>회수기간 산정 기준</label>
+          <div class="seg roi-seg" id="roiSeg" role="group" aria-label="회수기간 산정 기준">
+            <button type="button" data-roi="extra" class="on">기준 대비 추가 투자</button>
+            <button type="button" data-roi="total">전체 시공비</button>
+          </div>
         </div>
       </section>
 
@@ -708,13 +872,23 @@ details.assume[open] summary::after{content:'－'}
             <button type="button" data-orient="북">북향</button>
           </div>
         </div>
+
+        <div class="field">
+          <label>에너지 요금 <span class="p-sub">절감액·회수기간에 즉시 반영</span></label>
+          <div class="tariff-grid">
+            <label class="tariff" for="gasPrice"><span>도시가스</span><input type="text" id="gasPrice" inputmode="numeric" autocomplete="off" aria-label="도시가스 단가"><em>원/kWh</em></label>
+            <label class="tariff" for="elecPrice"><span>전기</span><input type="text" id="elecPrice" inputmode="numeric" autocomplete="off" aria-label="전기 단가"><em>원/kWh</em></label>
+          </div>
+        </div>
       </section>
 
     </div>
   </main>
 
-  <p class="foot">창호 에너지 솔루션 · 3D 열성능·일사·투자회수 개략 분석 (조명·급탕 제외, ±20~30%)</p>
+  <p class="foot">창호 에너지 솔루션 · 3D 열성능·일사·투자회수·결로·소음 개략 분석 (냉난방 기준, 조명·급탕 제외, ±20~30%)</p>
 </div>
+
+<div id="printSheet" aria-hidden="true"></div>
 
 <div class="share-modal" id="shareModal" aria-hidden="true">
   <div class="share-box" role="dialog" aria-modal="true" aria-labelledby="shareModalTitle">
@@ -724,6 +898,18 @@ details.assume[open] summary::after{content:'－'}
     <div class="share-act">
       <button type="button" class="btn ghost" id="shareRetryBtn">다시 복사</button>
       <button type="button" class="btn" id="shareCloseBtn">닫기</button>
+    </div>
+  </div>
+</div>
+
+<div class="share-modal text-modal" id="textModal" aria-hidden="true">
+  <div class="share-box" role="dialog" aria-modal="true" aria-labelledby="textModalTitle">
+    <h3 id="textModalTitle">분석 리포트 직접 복사</h3>
+    <p>이 환경에서는 클립보드 자동 복사가 차단되었습니다. 아래 내용을 길게 눌러 전체 선택한 뒤 복사해 주세요.</p>
+    <textarea id="textModalArea" readonly rows="12" aria-label="분석 리포트 내용"></textarea>
+    <div class="share-act">
+      <button type="button" class="btn ghost" id="textRetryBtn">다시 복사</button>
+      <button type="button" class="btn" id="textCloseBtn">닫기</button>
     </div>
   </div>
 </div>
@@ -756,7 +942,10 @@ var CFG = {
   ventAch: 0.15,
   tinHeat: 22,
   tinCool: 26,
-  stressMax: 400
+  stressMax: 400,
+  hi: 8.0,
+  condTin: 22,
+  condRh: 0.50
 };
 
 var REGIONS = {
@@ -786,11 +975,11 @@ var FACE_DEFS = [
 var FACE_N = { front:{x:0,y:0,z:1}, right:{x:1,y:0,z:0}, back:{x:0,y:0,z:-1}, left:{x:-1,y:0,z:0} };
 
 var WINDOWS = [
-  { id:'al',   short:'단창 5mm',      name:'일반 단창 5mm',           u:5.80, shgc:0.82, vlt:0.88, air:5, price:180000,  spec:'5mm 단유리 · 일반 알루미늄 프레임', panes:1, tone:'249,115,22',  ag:[[128,192,226],[78,136,176]] },
-  { id:'dg',   short:'복층 16mm',     name:'일반 복층 16mm',          u:2.80, shgc:0.72, vlt:0.78, air:3, price:320000,  spec:'공기층 12mm · 이중 유리',            panes:2, tone:'251,191,36',  ag:[[100,168,208],[54,110,150]] },
-  { id:'lowe', short:'로이 복층 24mm', name:'로이(Low-E) 복층 24mm',  u:1.45, shgc:0.52, vlt:0.68, air:1, price:450000,  spec:'아르곤 16mm · Low-E 코팅',           panes:2, tone:'45,212,191',  ag:[[56,140,160],[22,78,102]] },
-  { id:'tri',  short:'로이 삼중 43mm', name:'로이 삼중 43mm',         u:0.85, shgc:0.42, vlt:0.60, air:1, price:680000,  spec:'3중 유리 · 아르곤 · 패시브급',       panes:3, tone:'52,211,153',  ag:[[36,118,132],[12,62,82]] },
-  { id:'bipv', short:'스마트 EC·BIPV', name:'스마트 전기변색·BIPV',  u:0.95, shgc:0.48, shgcSummer:0.12, vlt:0.58, vltMin:0.12, air:1, price:1150000, spec:'동적 SHGC 0.12~0.48 · 태양광 발전', panes:2, tone:'167,139,250', ag:[[104,92,192],[40,36,106]] }
+  { id:'al',   short:'단창 5mm',      name:'일반 단창 5mm',           u:5.80, shgc:0.82, vlt:0.88, air:5, rw:29, price:180000,  spec:'5mm 단유리 · 일반 알루미늄 프레임', panes:1, tone:'249,115,22',  ag:[[128,192,226],[78,136,176]] },
+  { id:'dg',   short:'복층 16mm',     name:'일반 복층 16mm',          u:2.80, shgc:0.72, vlt:0.78, air:3, rw:33, price:320000,  spec:'공기층 12mm · 이중 유리',            panes:2, tone:'251,191,36',  ag:[[100,168,208],[54,110,150]] },
+  { id:'lowe', short:'로이 복층 24mm', name:'로이(Low-E) 복층 24mm',  u:1.45, shgc:0.52, vlt:0.68, air:1, rw:36, price:450000,  spec:'아르곤 16mm · Low-E 코팅',           panes:2, tone:'45,212,191',  ag:[[56,140,160],[22,78,102]] },
+  { id:'tri',  short:'로이 삼중 43mm', name:'로이 삼중 43mm',         u:0.85, shgc:0.42, vlt:0.60, air:1, rw:40, price:680000,  spec:'3중 유리 · 아르곤 · 패시브급',       panes:3, tone:'52,211,153',  ag:[[36,118,132],[12,62,82]] },
+  { id:'bipv', short:'스마트 EC·BIPV', name:'스마트 전기변색·BIPV',  u:0.95, shgc:0.48, shgcSummer:0.12, vlt:0.58, vltMin:0.12, air:1, rw:35, price:1150000, spec:'동적 SHGC 0.12~0.48 · 태양광 발전', panes:2, tone:'167,139,250', ag:[[104,92,192],[40,36,106]] }
 ];
 
 var PRESETS = {
@@ -818,13 +1007,18 @@ var REC = {
   '북': '직사 일사가 적고 전도 손실 비중이 큽니다. U 0.85~0.95의 고단열 삼중 창호가 효과적입니다.'
 };
 
+/* 월별 난방·냉방 배분 프로파일 (한국 도일·냉방도일 계절 분포, 합계는 100으로 정규화해 사용) */
+var MONTH_HEAT = [22, 18, 13.5, 7, 1.8, 0.1, 0, 0, 0.5, 5.5, 12.5, 19.1];
+var MONTH_COOL = [0, 0, 0.3, 1.2, 5.0, 15.5, 26.5, 27.5, 14.5, 5.5, 1.0, 0.2];
+
 /* =========================================================
    2. 상태 · 저장
    ========================================================= */
 var DEFAULTS = {
   region:'seoul', preset:'office', floors:12, width:28, depth:20,
   wwr:0.48, orient:'남', view:'target', base:'al', target:'lowe',
-  viewMode:'arch', sunSeason:'summer', sunHour:14
+  viewMode:'arch', sunSeason:'summer', sunHour:14,
+  gasPrice:78, elecPrice:187, roiBasis:'extra'
 };
 
 var state = clone(DEFAULTS);
@@ -845,7 +1039,7 @@ function lsDel(k){ try { localStorage.removeItem('we.'+k); } catch(e){ STORE_OK=
 /* ── 공유 링크(URL 상태) ── */
 var ORIENT_CODE = { '남':'S', '동':'E', '서':'W', '북':'N' };
 var ORIENT_FROM_CODE = { S:'남', E:'동', W:'서', N:'북', '남':'남', '동':'동', '서':'서', '북':'북' };
-var SHARE_KEYS = ['bld','floors','w','d','wwr','reg','orient','base','tgt','view','mode','season','hour','face','yaw','pitch','zoom','pp'];
+var SHARE_KEYS = ['bld','floors','w','d','wwr','reg','orient','base','tgt','view','mode','season','hour','face','yaw','pitch','zoom','pp','gp','ep','rb'];
 var lastSharedUrl = '';
 var urlTimer = 0;
 
@@ -920,6 +1114,9 @@ function applyShareState(qp){
   if(qp.zoom !== undefined && qp.zoom !== ''){
     var zv = num(qp.zoom, vw.zoom); if(isFinite(zv)) vw.zoom = clamp(zv, 0.72, 1.9);
   }
+  if(qp.gp !== undefined && qp.gp !== '') s.gasPrice = clamp(Math.round(num(qp.gp, s.gasPrice)), 10, 2000);
+  if(qp.ep !== undefined && qp.ep !== '') s.elecPrice = clamp(Math.round(num(qp.ep, s.elecPrice)), 10, 2000);
+  if((v = qp.rb) && /^(extra|total)$/.test(v)) s.roiBasis = v;
   state = s;
 }
 function buildShareQuery(){
@@ -941,6 +1138,9 @@ function buildShareQuery(){
   p.push('yaw=' + vw.yaw.toFixed(3));
   p.push('pitch=' + vw.pitch.toFixed(3));
   p.push('zoom=' + vw.zoom.toFixed(3));
+  p.push('rb=' + (state.roiBasis === 'total' ? 'total' : 'extra'));
+  p.push('gp=' + state.gasPrice);
+  p.push('ep=' + state.elecPrice);
   var pp = [];
   for(var i=0;i<WINDOWS.length;i++){
     var id = WINDOWS[i].id;
@@ -984,6 +1184,9 @@ function loadState(){
   if((r = lsGet('viewMode')) && /arch|ir|solar/.test(r)) s.viewMode = r;
   if((r = lsGet('sunSeason')) && SUN_DAYS[r]) s.sunSeason = r;
   r = lsGet('sunHour'); if(r !== null) s.sunHour = clamp(Math.round(num(r, 14)), 0, 23);
+  r = lsGet('gasPrice'); if(r !== null) s.gasPrice = clamp(Math.round(num(r, s.gasPrice)), 10, 2000);
+  r = lsGet('elecPrice'); if(r !== null) s.elecPrice = clamp(Math.round(num(r, s.elecPrice)), 10, 2000);
+  if((r = lsGet('roiBasis')) && /^(extra|total)$/.test(r)) s.roiBasis = r;
   for(var i=0;i<WINDOWS.length;i++){
     var p = lsGet('price.'+WINDOWS[i].id);
     if(p !== null){ var n = num(p, WINDOWS[i].price); if(n >= 0) prices[WINDOWS[i].id] = n; }
@@ -1074,10 +1277,12 @@ function analyze(b, winId){
   var heat = Math.max(0, heatLoss - qSolH);
   var cool = qCondC + qInfC + qOtherC + qSolC;
 
+  var gp = (b.gasPrice !== undefined) ? b.gasPrice : CFG.gasPrice;
+  var ep = (b.elecPrice !== undefined) ? b.elecPrice : CFG.elecPrice;
   var gasKwh  = heat / CFG.boilerEff;
   var elecKwh = cool / CFG.cop;
   var site = gasKwh + elecKwh;
-  var cost = gasKwh * CFG.gasPrice + elecKwh * CFG.elecPrice;
+  var cost = gasKwh * gp + elecKwh * ep;
   var co2 = gasKwh * CFG.co2Gas + elecKwh * CFG.co2Elec;
   var floorArea = b.width * b.depth * b.floors;
 
@@ -1090,7 +1295,7 @@ function analyze(b, winId){
     qSolH: qSolH, qSolC: qSolC,
     heatLoss: heatLoss, heat: heat, cool: cool,
     gasKwh: gasKwh, elecKwh: elecKwh, site: site,
-    cost: cost, coolingCost: elecKwh * CFG.elecPrice, heatingCost: gasKwh * CFG.gasPrice,
+    cost: cost, coolingCost: elecKwh * ep, heatingCost: gasKwh * gp,
     co2: co2, eui: floorArea ? site / floorArea : 0,
     uOk: w.u <= R.uMax,
     passive: w.u <= 0.9,
@@ -1098,6 +1303,26 @@ function analyze(b, winId){
   };
 }
 
+function monthlyCosts(a, gp, ep){
+  var hs = 0, cs = 0, i;
+  for(i=0;i<12;i++){ hs += MONTH_HEAT[i]; cs += MONTH_COOL[i]; }
+  var out = [];
+  for(i=0;i<12;i++){
+    out.push(a.heat * (MONTH_HEAT[i]/hs) / CFG.boilerEff * gp + a.cool * (MONTH_COOL[i]/cs) / CFG.cop * ep);
+  }
+  return out;
+}
+function condensation(w, R){
+  var Tout = R.tWin.m;
+  var ma = 17.62, mb = 243.12;
+  var g = Math.log(CFG.condRh) + ma * CFG.condTin / (mb + CFG.condTin);
+  var dp = mb * g / (ma - g);
+  var tsi = CFG.condTin - (w.u / CFG.hi) * (CFG.condTin - Tout);
+  var margin = tsi - dp;
+  var level = margin >= 3 ? 'safe' : (margin >= 0 ? 'watch' : 'risk');
+  var label = level === 'safe' ? '결로 안전' : (level === 'watch' ? '결로 주의' : '결로 위험');
+  return { Tout:Tout, dp:dp, tsi:tsi, margin:margin, level:level, label:label };
+}
 function evaluate(b){
   var base = analyze(b, b.base);
   var target = analyze(b, b.target);
@@ -1112,13 +1337,21 @@ function evaluate(b){
   var saveEnergy = base.site - target.site;
   var saveCost = base.cost - target.cost;
   var rate = base.site > 0 ? saveEnergy / base.site * 100 : 0;
-  var roi = saveCost > 0 ? extraCost / saveCost : null;
+  var roiExtra = saveCost > 0 ? extraCost / saveCost : null;
+  var roiTotal = saveCost > 0 ? installCost / saveCost : null;
+  var roiBasis = (b.roiBasis === 'total') ? 'total' : 'extra';
+  var roi = roiBasis === 'total' ? roiTotal : roiExtra;
   var co2Cut = base.co2 - target.co2;
+  var gp = (b.gasPrice !== undefined) ? b.gasPrice : CFG.gasPrice;
+  var ep = (b.elecPrice !== undefined) ? b.elecPrice : CFG.elecPrice;
 
   return {
     base: base, target: target, all: all,
     saveEnergy: saveEnergy, saveCost: saveCost, rate: rate,
-    installCost: installCost, extraCost: extraCost, roi: roi, co2Cut: co2Cut,
+    installCost: installCost, extraCost: extraCost,
+    roi: roi, roiExtra: roiExtra, roiTotal: roiTotal, roiBasis: roiBasis,
+    co2Cut: co2Cut,
+    monthBase: monthlyCosts(base, gp, ep), monthTarget: monthlyCosts(target, gp, ep),
     tPrice: tPrice, bPrice: bPrice,
     same: b.base === b.target
   };
@@ -1144,6 +1377,9 @@ function fmtCo2(kg){
 }
 function fmtHour(h){ h = Math.round(h); return (h < 10 ? '0' : '') + h + ':00'; }
 function fmtPricePerM2(v){ return nf.format(Math.round(v/10000)) + '만 원/㎡'; }
+function fmtSigned(v, digits){ var d = (digits === undefined) ? 1 : digits; return (v >= 0 ? '+' : '−') + Math.abs(v).toFixed(d); }
+function fmtTemp(v){ return (v < 0 ? '−' : '') + Math.abs(v).toFixed(1); }
+function fmtRoi(r){ return (r === null || !isFinite(r)) ? '—' : (r < 0.1 ? '즉시' : (r > 60 ? '60년+' : r.toFixed(1) + '년')); }
 function vltText(w){
   if(w.vltMin !== undefined) return Math.round(w.vltMin*100) + '~' + Math.round(w.vlt*100) + '%';
   return Math.round(w.vlt*100) + '%';
@@ -1649,8 +1885,8 @@ function drawWall(g, c, d){
           var divs = a.w.panes >= 3 ? [0.33, 0.67] : [0.5];
           for(var di=0; di<divs.length; di++){
             var ud = u0 + (u1 - u0)*divs[di];
-            var md = wp(key, ud, v0);
-            var md2 = wp(key, ud, v1);
+            var md = wp(key, ud, v0, W2, D2, H);
+            var md2 = wp(key, ud, v1, W2, D2, H);
             var pm1 = P(md.x,md.y,md.z), pm2 = P(md2.x,md2.y,md2.z);
             g.beginPath(); g.moveTo(pm1.x, pm1.y); g.lineTo(pm2.x, pm2.y); g.strokeStyle = frameCol; g.lineWidth = 1; g.stroke();
           }
@@ -2356,7 +2592,7 @@ function paintCompare(ev){
   var wb = byId(state.base), wt = byId(state.target);
   ui.cmpBaseName.textContent = wb.short;
   ui.cmpTgtName.textContent = wt.short;
-  ui.cmpPill.textContent = (ev.rate >= 0 ? '−' : '+') + Math.abs(ev.rate).toFixed(1) + '%';
+  ui.cmpPill.textContent = Math.abs(ev.rate) < 0.05 ? '0.0%' : ((ev.rate >= 0 ? '−' : '+') + Math.abs(ev.rate).toFixed(1) + '%');
   ui.cmpPill.classList.toggle('neg', ev.rate < 0);
   updateCmpRow('Heat', ev.base.heat, ev.target.heat, function(v){ return fmtKwh(v) + ' kWh'; });
   updateCmpRow('Solar', ev.base.qSolC, ev.target.qSolC, function(v){ return fmtKwh(v) + ' kWh'; });
@@ -2364,6 +2600,75 @@ function paintCompare(ev){
   ui.cmpNote.textContent = '이 건물 ' + fmtArea(ev.target.aWin) + '㎡ 창호 기준 · 연간 에너지 '
     + fmtKwh(ev.base.site) + ' → ' + fmtKwh(ev.target.site) + ' kWh · CO₂ '
     + fmtCo2(ev.base.co2) + ' → ' + fmtCo2(ev.target.co2) + ' (냉난방 기준, 조명·급탕 제외)';
+  paintMonthly(ev);
+}
+
+function paintMonthly(ev){
+  var mb = ev.monthBase, mt = ev.monthTarget, m;
+  var mx = 1, peak = 0;
+  for(m=0;m<12;m++){
+    if(mb[m] > mx) mx = mb[m];
+    if(mt[m] > mx) mx = mt[m];
+    if(mb[m] > mb[peak]) peak = m;
+  }
+  var html = '';
+  for(m=0;m<12;m++){
+    var hb = Math.max(2, Math.round(mb[m]/mx*84));
+    var ht = Math.max(2, Math.round(mt[m]/mx*84));
+    html += '<div class="mcol' + (m === peak ? ' peak' : '') + '" title="' + (m+1) + '월 · 기준 ' + fmtWonShort(mb[m]) + ' → 개선 ' + fmtWonShort(mt[m]) + '">'
+      + '<div class="mbars"><i class="mb" style="height:' + hb + 'px"></i><i class="mt" style="height:' + ht + 'px"></i></div>'
+      + '<em>' + (m+1) + '</em></div>';
+  }
+  ui.monthChart.innerHTML = html;
+  ui.monthNote.textContent = '최대 지출 ' + (peak+1) + '월 ' + fmtWonShort(mb[peak]) + ' → ' + fmtWonShort(mt[peak])
+    + ' · 연간 ' + fmtWonShort(ev.base.cost) + ' → ' + fmtWonShort(ev.target.cost) + ' (난방 가스 + 냉방 전력)';
+}
+
+function renderComfort(ev){
+  var b = state, R = REGIONS[b.region] || REGIONS.seoul;
+  var wb = byId(b.base), wt = byId(b.target);
+  var cb = condensation(wb, R), ct = condensation(wt, R);
+  var dp = cb.dp, span = CFG.condTin;
+
+  ui.cfBasis.textContent = '동절기 ' + R.name + ' ' + fmtTemp(cb.Tout) + '°C · 실내 ' + CFG.condTin + '°C · RH ' + Math.round(CFG.condRh*100) + '% (이슬점 ' + dp.toFixed(1) + '°C)';
+  ui.cfCondTag.textContent = ct.label;
+  ui.cfCondTag.className = 'cf-tag ' + ct.level;
+  ui.cfCondBase.style.width = (clamp(cb.tsi/span, 0, 1)*100).toFixed(1) + '%';
+  ui.cfCondTgt.style.width = (clamp(ct.tsi/span, 0, 1)*100).toFixed(1) + '%';
+  ui.cfCondBase.className = cb.level;
+  ui.cfCondTgt.className = ct.level;
+  var mk = (clamp(dp/span, 0, 1)*100).toFixed(1) + '%';
+  ui.cfCondMark1.style.left = mk; ui.cfCondMark2.style.left = mk;
+  ui.cfCondBaseV.textContent = cb.tsi.toFixed(1) + '°C';
+  ui.cfCondTgtV.textContent = ct.tsi.toFixed(1) + '°C';
+  ui.cfCondFoot.textContent = '실내 표면 ' + cb.tsi.toFixed(1) + ' → ' + ct.tsi.toFixed(1) + '°C · 여유 ' + fmtSigned(cb.margin) + ' → ' + fmtSigned(ct.margin) + '°C (' + cb.label + ' → ' + ct.label + ')';
+
+  var nmax = 44, nmin = 20;
+  ui.cfNoiseBase.style.width = (clamp((wb.rw-nmin)/(nmax-nmin), 0, 1)*100).toFixed(1) + '%';
+  ui.cfNoiseTgt.style.width = (clamp((wt.rw-nmin)/(nmax-nmin), 0, 1)*100).toFixed(1) + '%';
+  ui.cfNoiseBaseV.textContent = wb.rw + ' dB';
+  ui.cfNoiseTgtV.textContent = wt.rw + ' dB';
+  var dN = wt.rw - wb.rw;
+  ui.cfNoiseFoot.textContent = dN === 0 ? '동일한 소음 차단 성능' : ('개선 시 ' + (dN > 0 ? '+' : '−') + Math.abs(dN) + ' dB · 10 dB 향상마다 체감 소음 약 1/2');
+
+  var umax = 6.0;
+  ui.cfUBase.style.width = (clamp(wb.u/umax, 0, 1)*100).toFixed(1) + '%';
+  ui.cfUTgt.style.width = (clamp(wt.u/umax, 0, 1)*100).toFixed(1) + '%';
+  ui.cfUBaseV.textContent = wb.u.toFixed(2);
+  ui.cfUTgtV.textContent = wt.u.toFixed(2);
+  var umk = (clamp(R.uMax/umax, 0, 1)*100).toFixed(1) + '%';
+  ui.cfUMark1.style.left = umk; ui.cfUMark2.style.left = umk;
+  ui.cfUFoot.textContent = '노란 선 = ' + R.name + ' 지역 기준 U ' + R.uMax.toFixed(1) + ' · 개선 ' + (wt.u <= R.uMax ? '충족' : '미달') + (wt.u <= 0.9 ? ' · 패시브급(U≤0.9)' : '');
+
+  var html = '<div class="cf-row head"><span>창호</span><span>U</span><span>결로 여유</span><span>소음 Rw</span></div>';
+  for(var i=0;i<WINDOWS.length;i++){
+    var w = WINDOWS[i];
+    var c = condensation(w, R);
+    var cls = c.level === 'safe' ? 'c-safe' : (c.level === 'watch' ? 'c-watch' : 'c-risk');
+    html += '<button type="button" class="cf-row' + (w.id === b.target ? ' on' : '') + '" data-w="' + w.id + '" aria-pressed="' + (w.id === b.target ? 'true' : 'false') + '">'
+      + '<b>' + w.short + '</b><span>' + w.u.toFixed(2) + '</span><span class="' + cls + '">' + fmtSigned(c.margin) + '°C</span><span>' + w.rw + ' dB</span></button>';
+  }
+  ui.cfTable.innerHTML = html;
 }
 
 function updateSubline(ev){
@@ -2409,6 +2714,12 @@ function syncWindowUI(){
     var pb = ui.presetCards.children[p];
     pb.classList.toggle('on', pb.getAttribute('data-preset') === state.preset);
   }
+  for(var r=0;r<ui.roiSeg.children.length;r++){
+    var rb2 = ui.roiSeg.children[r];
+    var ron = rb2.getAttribute('data-roi') === (state.roiBasis || 'extra');
+    rb2.classList.toggle('on', ron);
+    rb2.setAttribute('aria-pressed', ron ? 'true' : 'false');
+  }
 }
 
 function setRange(inp, v){
@@ -2431,6 +2742,8 @@ function syncBuildingUI(ev){
   setRange(ui.width, b.width);
   setRange(ui.depth, b.depth);
   setRange(ui.wwr, Math.round(b.wwr*100));
+  if(document.activeElement !== ui.gasPrice) ui.gasPrice.value = nf.format(b.gasPrice);
+  if(document.activeElement !== ui.elecPrice) ui.elecPrice.value = nf.format(b.elecPrice);
   for(var i=0;i<ui.presetCards.children.length;i++){
     ui.presetCards.children[i].classList.toggle('on', ui.presetCards.children[i].getAttribute('data-preset') === b.preset);
   }
@@ -2555,17 +2868,23 @@ function renderAll(){
     ? ('월 ' + fmtWonShort(ev.saveCost/12) + ' 절감 · 추가 투자 ' + fmtWonShort(ev.extraCost))
     : ('기준 창호보다 연 ' + fmtWonShort(-ev.saveCost) + ' 더 지출');
   ui.kRateSub.textContent = '연간 ' + fmtKwh(ev.base.site) + ' → ' + fmtKwh(ev.target.site) + ' kWh';
-  ui.kRoiSub.textContent = ev.roi === null
-    ? '절감액이 없어 회수기간을 계산할 수 없습니다'
-    : ('추가 투자 ' + fmtWonShort(ev.extraCost) + ' ÷ 연 절감액 ' + fmtWonShort(ev.saveCost));
+  if(ev.roi === null){
+    ui.kRoiSub.textContent = '절감액이 없어 회수기간을 계산할 수 없습니다';
+  } else if(ev.roiBasis === 'total'){
+    ui.kRoiSub.textContent = '총 시공비 ' + fmtWonShort(ev.installCost) + ' ÷ 연 절감액 ' + fmtWonShort(ev.saveCost) + ' (추가 투자 기준 ' + fmtRoi(ev.roiExtra) + ')';
+  } else {
+    ui.kRoiSub.textContent = '추가 투자 ' + fmtWonShort(ev.extraCost) + ' ÷ 연 절감액 ' + fmtWonShort(ev.saveCost) + ' (총 시공비 기준 ' + fmtRoi(ev.roiTotal) + ')';
+  }
   ui.kCo2Sub.textContent = 'CO₂ ' + fmtNum(ev.base.co2) + ' → ' + fmtNum(ev.target.co2) + ' kg/년 (냉난방 기준)';
 
   animateKpis(ev, 520);
   syncWindowUI();
   syncBuildingUI(ev);
   paintCompare(ev);
+  renderComfort(ev);
   updateViewerChrome(ev);
   renderFaceInfo();
+  buildAssume();
   requestDraw();
   ensureAnim();
 }
@@ -2576,6 +2895,7 @@ function renderLight(){
   animateKpis(ev, 180);
   syncBuildingUI(ev);
   paintCompare(ev);
+  renderComfort(ev);
   updateViewerChrome(ev);
   renderFaceInfo();
   requestDraw();
@@ -2602,13 +2922,31 @@ function listScenarios(){
         var raw = localStorage.getItem(k);
         try {
           var o = JSON.parse(raw);
-          if(o && o.s) out.push({ key:k, name:o.name || '저장 조건', at:o.at || 0, s:o.s });
+          if(o && o.s) out.push({ key:k, name:o.name || '저장 조건', at:o.at || 0, s:o.s, prices:o.prices });
         } catch(e){}
       }
     }
   } catch(e){}
   out.sort(function(a,b){ return b.at - a.at; });
   return out;
+}
+
+function evalScenario(s, savedPrices){
+  try {
+    var st = clone(DEFAULTS);
+    for(var k in s){ if(hasOwn(s, k) && k !== 'face') st[k] = s[k]; }
+    var oldP = prices;
+    prices = {};
+    if(savedPrices && typeof savedPrices === 'object'){
+      for(var pi=0;pi<WINDOWS.length;pi++){
+        var wid = WINDOWS[pi].id;
+        if(hasOwn(savedPrices, wid)) prices[wid] = num(savedPrices[wid], WINDOWS[pi].price);
+      }
+    }
+    var ev;
+    try { ev = evaluate(st); } finally { prices = oldP; }
+    return ev;
+  } catch(e){ return null; }
 }
 
 function renderScenarios(){
@@ -2622,10 +2960,12 @@ function renderScenarios(){
   for(var i=0;i<list.length;i++){
     var it = list[i];
     var s = it.s || {};
+    var sev = evalScenario(s, it.prices);
+    var sumTxt = sev ? (' · 절감 ' + sev.rate.toFixed(1) + '% · 회수 ' + fmtRoi(sev.roi)) : '';
     html += '<div class="scn" data-key="' + encodeURIComponent(it.key) + '">'
       + '<span class="scn-main"><b class="scn-name">' + esc(it.name) + '</b>'
       + '<em>' + (REGIONS[s.region] ? REGIONS[s.region].zone : '중부1') + ' · ' + (s.floors || 12) + '층 · WWR '
-      + Math.round((s.wwr || 0.4)*100) + '% · ' + byId(s.base).short + ' → ' + byId(s.target).short + '</em></span>'
+      + Math.round((s.wwr || 0.4)*100) + '% · ' + byId(s.base).short + ' → ' + byId(s.target).short + sumTxt + '</em></span>'
       + '<button type="button" class="mini act-load">불러오기</button>'
       + '<button type="button" class="mini act-del">삭제</button>'
       + '</div>';
@@ -2637,7 +2977,7 @@ function renderScenarios(){
       var item = null;
       for(var q=0;q<list.length;q++) if(list[q].key === key) item = list[q];
       row.querySelector('.act-load').addEventListener('click', function(){
-        if(item) applyScenario(item.s);
+        if(item) applyScenario(item.s, item.prices);
       });
       row.querySelector('.act-del').addEventListener('click', function(){
         lsDel(key.slice(3));
@@ -2652,18 +2992,26 @@ function saveScenario(){
   var p2 = function(n){ return (n<10?'0':'')+n; };
   var name = presetName() + ' ' + state.floors + '층 · '
     + p2(now.getMonth()+1) + '/' + p2(now.getDate()) + ' ' + p2(now.getHours()) + ':' + p2(now.getMinutes());
-  var payload = { name: name, at: now.getTime(), s: clone(state) };
+  var payload = { name: name, at: now.getTime(), s: clone(state), prices: clone(prices) };
   var key = SCN_PREFIX + now.getTime() + '-' + Math.floor(Math.random()*1000);
   try { localStorage.setItem(key, JSON.stringify(payload)); } catch(e){ STORE_OK = false; }
   renderScenarios();
   toast('현재 조건을 저장했습니다.');
 }
 
-function applyScenario(s){
+function applyScenario(s, savedPrices){
   var patch = {};
-  var keys = ['region','preset','floors','width','depth','wwr','orient','view','base','target','viewMode','sunSeason','sunHour'];
+  var keys = ['region','preset','floors','width','depth','wwr','orient','view','base','target','viewMode','sunSeason','sunHour','gasPrice','elecPrice','roiBasis'];
   for(var i=0;i<keys.length;i++){
     if(s[keys[i]] !== undefined) patch[keys[i]] = s[keys[i]];
+  }
+  if(savedPrices && typeof savedPrices === 'object'){
+    var nextP = {};
+    for(var wi=0;wi<WINDOWS.length;wi++){
+      var wid = WINDOWS[wi].id;
+      if(hasOwn(savedPrices, wid)){ nextP[wid] = num(savedPrices[wid], WINDOWS[wi].price); lsSet('price.' + wid, nextP[wid]); }
+    }
+    prices = nextP;
   }
   state.face = null;
   setState(patch);
@@ -2748,30 +3096,41 @@ function importJson(text){
 }
 function exportJson(){
   var ev = evaluate(state);
+  var Rxp = REGIONS[state.region] || REGIONS.seoul;
   var rows = [];
   for(var i=0;i<ev.all.length;i++){
     var a = ev.all[i];
+    var cx = condensation(a.w, Rxp);
     rows.push({
-      id:a.id, name:a.w.name, u:a.w.u, shgc:a.w.shgc, vlt:a.w.vlt, air:a.w.air,
+      id:a.id, name:a.w.name, u:a.w.u, shgc:a.w.shgc, vlt:a.w.vlt, air:a.w.air, rw_db:a.w.rw,
+      cond_surface_c:Math.round(cx.tsi*10)/10, cond_margin_c:Math.round(cx.margin*10)/10, cond_level:cx.level,
       energy_kwh:a.site, heating_kwh:a.heat, cooling_kwh:a.cool,
       cost_krw:Math.round(a.cost), eui:a.eui,
       saving_rate_vs_base: ev.base.site>0 ? (ev.base.site-a.site)/ev.base.site*100 : 0
     });
   }
+  var cxb = condensation(byId(state.base), Rxp), cxt = condensation(byId(state.target), Rxp);
   var out = {
     generated: new Date().toISOString(),
     building: {
-      region: REGIONS[state.region].name, zone: REGIONS[state.region].zone,
+      region: Rxp.name, zone: Rxp.zone,
       preset: presetName(), floors: state.floors, width: state.width, depth: state.depth,
       wwr: state.wwr, orient: state.orient,
-      floor_area: ev.target.floorArea, window_area: ev.target.aWin
+      floor_area: ev.target.floorArea, window_area: ev.target.aWin,
+      gas_price_krw: state.gasPrice, elec_price_krw: state.elecPrice
     },
     baseline: state.base, target: state.target,
     result: {
       energy_base_kwh: ev.base.site, energy_target_kwh: ev.target.site,
       saving_rate_pct: ev.rate, saving_krw_year: Math.round(ev.saveCost),
       install_krw: Math.round(ev.installCost), extra_krw: Math.round(ev.extraCost),
-      payback_years: ev.roi, co2_cut_kg: Math.round(ev.co2Cut)
+      payback_years: ev.roi, payback_years_extra: ev.roiExtra, payback_years_total: ev.roiTotal,
+      roi_basis: ev.roiBasis, co2_cut_kg: Math.round(ev.co2Cut),
+      cond_surface_base_c: Math.round(cxb.tsi*10)/10, cond_surface_target_c: Math.round(cxt.tsi*10)/10,
+      cond_margin_base_c: Math.round(cxb.margin*10)/10, cond_margin_target_c: Math.round(cxt.margin*10)/10,
+      noise_rw_base: byId(state.base).rw, noise_rw_target: byId(state.target).rw,
+      monthly_base_krw: ev.monthBase.map(function(v){ return Math.round(v); }),
+      monthly_target_krw: ev.monthTarget.map(function(v){ return Math.round(v); })
     },
     windows: rows
   };
@@ -2788,12 +3147,15 @@ function buildReport(){
   var R = REGIONS[state.region] || REGIONS.seoul;
   var wb = byId(state.base), wt = byId(state.target);
   var sun = sunPosition(state.sunSeason, state.sunHour);
+  var cmp = compassMap(state.orient);
+  var cb = condensation(wb, R), ct = condensation(wt, R);
   var L = [];
   L.push('【창호 에너지 효율 분석 리포트】');
   L.push('');
   L.push('■ 건물 조건');
   L.push('- 유형: ' + presetName() + ' · ' + state.floors + '층 · ' + state.width + '×' + state.depth + 'm · WWR ' + Math.round(state.wwr*100) + '% · ' + state.orient + '향');
   L.push('- 지역: ' + R.name + ' (' + R.zone + ') · 연면적 ' + fmtArea(ev.target.floorArea) + '㎡ · 창면적 ' + fmtArea(ev.target.aWin) + '㎡');
+  L.push('- 에너지 요금: 도시가스 ' + nf.format(state.gasPrice) + '원/kWh · 전기 ' + nf.format(state.elecPrice) + '원/kWh');
   L.push('');
   L.push('■ 창호 비교 (교체 전 → 후)');
   L.push('- 기준: ' + wb.name + ' | U ' + wb.u.toFixed(2) + ' W/㎡·K · SHGC ' + shgcText(wb) + ' · VLT ' + vltText(wb) + ' · ' + fmtPricePerM2(priceOf(wb.id)));
@@ -2803,7 +3165,7 @@ function buildReport(){
   L.push('■ 핵심 결과 (연간)');
   L.push('- 에너지 절감률: ' + ev.rate.toFixed(1) + '% (' + fmtKwh(ev.base.site) + ' → ' + fmtKwh(ev.target.site) + ' kWh/년)');
   L.push('- 연간 절감액: ' + fmtWonShort(ev.saveCost) + '/년 (난방 ' + fmtWonShort(ev.base.heatingCost - ev.target.heatingCost) + ' + 냉방 ' + fmtWonShort(ev.base.coolingCost - ev.target.coolingCost) + ')');
-  L.push('- 투자 회수기간: ' + (ev.roi === null ? '—' : (ev.roi < 0.1 ? '즉시' : (ev.roi > 60 ? '60년+' : ev.roi.toFixed(1) + '년'))) + ' (추가 투자 ' + fmtWonShort(ev.extraCost) + ' 기준)');
+  L.push('- 투자 회수기간: ' + fmtRoi(ev.roi) + ' (' + (ev.roiBasis === 'total' ? '총 시공비' : '추가 투자') + ' 기준) · 추가 투자 기준 ' + fmtRoi(ev.roiExtra) + ' / 총 시공비 기준 ' + fmtRoi(ev.roiTotal));
   L.push('- 연간 CO₂ 저감: ' + fmtCo2(ev.co2Cut));
   L.push('');
   L.push('■ 비교 상세');
@@ -2811,6 +3173,24 @@ function buildReport(){
   L.push('- 냉방 일사 부하: ' + fmtKwh(ev.base.qSolC) + ' → ' + fmtKwh(ev.target.qSolC) + ' kWh/년');
   L.push('- 총 에너지 비용: ' + fmtWonShort(ev.base.cost) + ' → ' + fmtWonShort(ev.target.cost) + ' /년');
   L.push('- CO₂ 배출: ' + fmtCo2(ev.base.co2) + ' → ' + fmtCo2(ev.target.co2) + ' /년');
+  L.push('');
+  L.push('■ 거주 체감 성능 (동절기 ' + R.name + ' ' + fmtTemp(cb.Tout) + '°C · 실내 ' + CFG.condTin + '°C · RH ' + Math.round(CFG.condRh*100) + '%, 이슬점 ' + cb.dp.toFixed(1) + '°C)');
+  L.push('- 결로: 내부 표면 ' + cb.tsi.toFixed(1) + ' → ' + ct.tsi.toFixed(1) + '°C · 여유 ' + fmtSigned(cb.margin) + ' → ' + fmtSigned(ct.margin) + '°C (' + cb.label + ' → ' + ct.label + ')');
+  L.push('- 소음 차단: Rw ' + wb.rw + ' → ' + wt.rw + ' dB (' + (wt.rw - wb.rw >= 0 ? '+' : '') + (wt.rw - wb.rw) + ' dB, 유리 구성 기준)');
+  L.push('- 단열: U ' + wb.u.toFixed(2) + ' → ' + wt.u.toFixed(2) + ' W/㎡·K · ' + R.name + ' 지역 기준 U≤' + R.uMax.toFixed(1) + ' ' + (wt.u <= R.uMax ? '충족' : '미달') + (wt.u <= 0.9 ? ' · 패시브급' : ''));
+  L.push('');
+  L.push('■ 방위별 분석 (' + state.orient + '향 기준 · 개선 창호)');
+  var totalLoss = 0;
+  for(var fi=0; fi<FACE_KEYS.length; fi++) totalLoss += ev.target.faces[FACE_KEYS[fi]].qLossH;
+  for(var f=0; f<FACE_KEYS.length; f++){
+    var fk = FACE_KEYS[f], ff = ev.target.faces[fk];
+    L.push('- ' + cmp[fk] + ': 연간 일사 ' + fmtNum(ff.irr) + ' kWh/㎡·년 · 창면적 ' + fmtArea(ff.winArea) + '㎡ · 난방 열손실 비중 ' + (totalLoss > 0 ? Math.round(ff.qLossH/totalLoss*100) : 0) + '%');
+  }
+  L.push('');
+  L.push('■ 월별 에너지 비용 (기준 → 개선)');
+  var ml = [];
+  for(var m=0; m<12; m++) ml.push((m+1) + '월 ' + fmtWonShort(ev.monthBase[m]) + '→' + fmtWonShort(ev.monthTarget[m]));
+  L.push('- ' + ml.join(' · '));
   L.push('');
   L.push('■ 분석 시점: ' + SUN_NAMES[state.sunSeason] + ' ' + fmtHour(state.sunHour)
     + (sun.day ? ' · 태양 고도 ' + sun.altDeg.toFixed(1) + '° · 방위각 ' + Math.round(sun.azDeg) + '° (' + azName(sun.azDeg) + ')' : ' · 야간(일사 없음)'));
@@ -2855,7 +3235,33 @@ function copyReport(){
         ui.copyBtn.classList.remove('done');
       }, 2200);
     } else {
-      toast('클립보드 복사가 차단되었습니다. 리포트를 선택해 복사해 주세요.');
+      openTextFallback(text);
+      toast('클립보드 복사가 차단되어 리포트를 직접 복사할 수 있게 열었습니다.');
+    }
+  });
+}
+
+function openTextFallback(text){
+  ui.textModalArea.value = text;
+  ui.textModal.classList.add('show');
+  ui.textModal.setAttribute('aria-hidden', 'false');
+  setTimeout(function(){
+    try { ui.textModalArea.focus(); ui.textModalArea.select(); ui.textModalArea.scrollTop = 0; } catch(e){}
+  }, 30);
+}
+function closeTextFallback(){
+  ui.textModal.classList.remove('show');
+  ui.textModal.setAttribute('aria-hidden', 'true');
+}
+function retryTextCopy(){
+  var text = ui.textModalArea.value;
+  copyText(text).then(function(ok){
+    if(ok){
+      closeTextFallback();
+      toast('분석 리포트를 클립보드에 복사했습니다.');
+    } else {
+      try { ui.textModalArea.focus(); ui.textModalArea.select(); } catch(e){}
+      toast('자동 복사가 차단되었습니다. 내용을 길게 눌러 복사해 주세요.');
     }
   });
 }
@@ -2913,6 +3319,117 @@ function toast(msg){
   toastTimer = setTimeout(function(){ ui.toast.classList.remove('show'); }, 2300);
 }
 
+/* ── 제안서 인쇄 / PDF (A4 1~2장 요약) ── */
+function buildPrintHTML(ev){
+  var b = state, R = REGIONS[b.region] || REGIONS.seoul;
+  var wb = byId(b.base), wt = byId(b.target);
+  var cmp = compassMap(b.orient);
+  var cb = condensation(wb, R), ct = condensation(wt, R);
+  var dw = new Date();
+  var p2 = function(n){ return (n<10?'0':'')+n; };
+  var dateStr = dw.getFullYear() + '.' + p2(dw.getMonth()+1) + '.' + p2(dw.getDate()) + ' ' + p2(dw.getHours()) + ':' + p2(dw.getMinutes());
+  var snap = '';
+  try { snap = ui.scene.toDataURL('image/png'); } catch(e){}
+  var roi = ev.roiBasis === 'total' ? ev.roiTotal : ev.roiExtra;
+  var roiCost = ev.roiBasis === 'total' ? ev.installCost : ev.extraCost;
+  var roiLabel = ev.roiBasis === 'total' ? '전체 시공비' : '기준 대비 추가 투자';
+  var modeName = b.viewMode === 'arch' ? '건축 실물' : (b.viewMode === 'ir' ? '열화상 IR' : '일사·열류');
+  var viewName = b.view === 'base' ? '기준 창호' : '개선 창호';
+
+  var chg = function(baseV, tgtV){
+    if(baseV <= 0) return '—';
+    var p = (baseV - tgtV)/baseV*100;
+    return Math.abs(p) < 0.05 ? '0.0%' : ((p > 0 ? '−' : '+') + Math.abs(p).toFixed(1) + '%');
+  };
+
+  var facesHtml = '';
+  var totalLoss = 0, fi, f, fk, ff, share;
+  for(fi=0; fi<FACE_KEYS.length; fi++) totalLoss += ev.target.faces[FACE_KEYS[fi]].qLossH;
+  for(f=0; f<FACE_KEYS.length; f++){
+    fk = FACE_KEYS[f]; ff = ev.target.faces[fk];
+    share = totalLoss > 0 ? Math.round(ff.qLossH/totalLoss*100) : 0;
+    facesHtml += '<tr><td><b>' + cmp[fk] + '</b>' + (fk === 'front' ? ' (주향)' : fk === 'back' ? ' (배면)' : '') + '</td>'
+      + '<td class="num">' + fmtNum(ff.irr) + '</td><td class="num">' + fmtArea(ff.winArea) + '㎡</td>'
+      + '<td class="num">' + share + '%</td><td>' + REC[cmp[fk]] + '</td></tr>';
+  }
+
+  var mmax = 1, m, peak = 0;
+  for(m=0;m<12;m++){
+    if(ev.monthBase[m] > mmax) mmax = ev.monthBase[m];
+    if(ev.monthTarget[m] > mmax) mmax = ev.monthTarget[m];
+    if(ev.monthBase[m] > ev.monthBase[peak]) peak = m;
+  }
+  var mhtml = '';
+  for(m=0;m<12;m++){
+    var hb = Math.max(2, Math.round(ev.monthBase[m]/mmax*100));
+    var ht = Math.max(2, Math.round(ev.monthTarget[m]/mmax*100));
+    mhtml += '<div class="ps-mcol"><div class="ps-mbars"><i class="mb" style="height:' + hb + '%"></i><i class="mt" style="height:' + ht + '%"></i></div><em>' + (m+1) + '월</em></div>';
+  }
+
+  var lvlCls = function(lv){ return lv === 'safe' ? 'ps-good' : (lv === 'watch' ? 'ps-warn' : 'ps-bad'); };
+
+  var h = '';
+  h += '<div class="ps-head"><div><h1>창호 교체 에너지 절감 제안 요약</h1><div class="ps-sub">3D 창호 에너지 솔루션 · 개략 검토 리포트</div></div>'
+    + '<div class="ps-date">작성 ' + dateStr + '<br>' + R.name + ' (' + R.zone + ') · ' + presetName() + '</div></div>';
+
+  h += '<div class="ps-kpis">'
+    + '<div class="ps-kpi"><span>연간 절감액</span><b>' + fmtWonShort(ev.saveCost) + '</b><em>월 ' + fmtWonShort(ev.saveCost/12) + ' · 추가 투자 ' + fmtWonShort(ev.extraCost) + '</em></div>'
+    + '<div class="ps-kpi"><span>에너지 절감률</span><b>' + ev.rate.toFixed(1) + '%</b><em>' + fmtKwh(ev.base.site) + ' → ' + fmtKwh(ev.target.site) + ' kWh/년</em></div>'
+    + '<div class="ps-kpi"><span>투자 회수기간</span><b>' + fmtRoi(roi) + '</b><em>' + roiLabel + ' ' + fmtWonShort(roiCost) + ' ÷ 연 절감액</em></div>'
+    + '<div class="ps-kpi"><span>연간 CO₂ 저감</span><b>' + fmtCo2(ev.co2Cut) + '</b><em>' + fmtCo2(ev.base.co2) + ' → ' + fmtCo2(ev.target.co2) + '</em></div>'
+    + '</div>';
+
+  h += '<div class="ps-cols">';
+  if(snap){
+    h += '<div><div class="ps-img"><img src="' + snap + '" alt="3D 건물 시뮬레이션"></div>'
+      + '<div class="ps-imgcap">3D 시뮬레이션 · ' + viewName + ' (' + wt.short + ') · ' + modeName + ' · ' + SUN_NAMES[b.sunSeason] + ' ' + fmtHour(b.sunHour) + '</div></div>';
+  } else {
+    h += '<div></div>';
+  }
+  h += '<div><h2 class="ps-h2">건물 조건</h2><table class="ps-tbl"><tbody>'
+    + '<tr><th>건물 유형</th><td>' + presetName() + ' · ' + b.floors + '층 (' + (b.floors*CFG.floorHeight).toFixed(0) + 'm)</td></tr>'
+    + '<tr><th>규모</th><td>' + b.width + ' × ' + b.depth + ' m · 연면적 ' + fmtArea(ev.target.floorArea) + '㎡</td></tr>'
+    + '<tr><th>창면적 · WWR</th><td>' + fmtArea(ev.target.aWin) + '㎡ · ' + Math.round(b.wwr*100) + '%</td></tr>'
+    + '<tr><th>지역 · 주향</th><td>' + R.zone + '(' + R.name + ') · ' + b.orient + '향 · HDD ' + fmtNum(R.hdd) + '</td></tr>'
+    + '<tr><th>에너지 요금</th><td>도시가스 ' + nf.format(b.gasPrice) + '원/kWh · 전기 ' + nf.format(b.elecPrice) + '원/kWh</td></tr>'
+    + '</tbody></table></div>';
+  h += '</div>';
+
+  h += '<div class="ps-sec"><h2 class="ps-h2">창호 비교 (교체 전 → 후)</h2><table class="ps-tbl"><thead><tr>'
+    + '<th>구분 · 창호</th><th class="num">U</th><th class="num">SHGC</th><th class="num">VLT</th><th class="num">기밀</th><th class="num">소음 Rw</th><th class="num">시공 단가</th></tr></thead><tbody>'
+    + '<tr><td><b>기준</b> · ' + wb.name + '</td><td class="num">' + wb.u.toFixed(2) + '</td><td class="num">' + shgcText(wb) + '</td><td class="num">' + vltText(wb) + '</td><td class="num">' + wb.air + '등급</td><td class="num">' + wb.rw + ' dB</td><td class="num">' + fmtPricePerM2(priceOf(wb.id)) + '</td></tr>'
+    + '<tr class="hl"><td><b>개선</b> · ' + wt.name + '</td><td class="num">' + wt.u.toFixed(2) + '</td><td class="num">' + shgcText(wt) + '</td><td class="num">' + vltText(wt) + '</td><td class="num">' + wt.air + '등급</td><td class="num">' + wt.rw + ' dB</td><td class="num">' + fmtPricePerM2(priceOf(wt.id)) + '</td></tr>'
+    + '</tbody></table>'
+    + '<div class="ps-note">총 시공비 ' + fmtWonShort(ev.installCost) + ' · 기준 대비 추가 투자 ' + fmtWonShort(ev.extraCost) + ' · 회수기간: 추가 투자 기준 ' + fmtRoi(ev.roiExtra) + ' / 총 시공비 기준 ' + fmtRoi(ev.roiTotal) + '</div></div>';
+
+  h += '<div class="ps-sec"><h2 class="ps-h2">절감 상세 (연간)</h2><table class="ps-tbl"><thead><tr><th>항목</th><th class="num">기준</th><th class="num">개선</th><th class="num">변화</th></tr></thead><tbody>'
+    + '<tr><td>난방 손실 (전도·침기 − 일사, 열량)</td><td class="num">' + fmtKwh(ev.base.heat) + ' kWh</td><td class="num">' + fmtKwh(ev.target.heat) + ' kWh</td><td class="num">' + chg(ev.base.heat, ev.target.heat) + '</td></tr>'
+    + '<tr><td>냉방 일사 부하</td><td class="num">' + fmtKwh(ev.base.qSolC) + ' kWh</td><td class="num">' + fmtKwh(ev.target.qSolC) + ' kWh</td><td class="num">' + chg(ev.base.qSolC, ev.target.qSolC) + '</td></tr>'
+    + '<tr><td>총 에너지 비용</td><td class="num">' + fmtWonShort(ev.base.cost) + '</td><td class="num">' + fmtWonShort(ev.target.cost) + '</td><td class="num">' + chg(ev.base.cost, ev.target.cost) + '</td></tr>'
+    + '<tr><td>CO₂ 배출</td><td class="num">' + fmtCo2(ev.base.co2) + '</td><td class="num">' + fmtCo2(ev.target.co2) + '</td><td class="num">' + chg(ev.base.co2, ev.target.co2) + '</td></tr>'
+    + '</tbody></table></div>';
+
+  h += '<div class="ps-sec"><h2 class="ps-h2">거주 체감 성능</h2><div class="ps-3">'
+    + '<div class="ps-box"><span>결로 · 내부 표면온도</span><b>' + cb.tsi.toFixed(1) + ' → ' + ct.tsi.toFixed(1) + ' °C</b><em>여유 ' + fmtSigned(cb.margin) + ' → <strong class="' + lvlCls(ct.level) + '">' + fmtSigned(ct.margin) + '°C (' + ct.label + ')</strong><br>이슬점 ' + cb.dp.toFixed(1) + '°C · ' + R.name + ' 동절기 ' + fmtTemp(cb.Tout) + '°C · 실내 ' + CFG.condTin + '°C·RH ' + Math.round(CFG.condRh*100) + '%</em></div>'
+    + '<div class="ps-box"><span>소음 차단 Rw</span><b>' + wb.rw + ' → ' + wt.rw + ' dB</b><em>' + (wt.rw - wb.rw >= 0 ? '+' : '') + (wt.rw - wb.rw) + ' dB · 유리 구성 기준 참고치</em></div>'
+    + '<div class="ps-box"><span>단열 성능 U</span><b>' + wb.u.toFixed(2) + ' → ' + wt.u.toFixed(2) + '</b><em>' + R.name + ' 기준 U≤' + R.uMax.toFixed(1) + ' ' + (wt.u <= R.uMax ? '충족' : '미달') + (wt.u <= 0.9 ? ' · 패시브급' : '') + ' W/㎡·K</em></div>'
+    + '</div></div>';
+
+  h += '<div class="ps-sec"><h2 class="ps-h2">방위별 분석 (' + b.orient + '향 기준)</h2><table class="ps-tbl"><thead><tr><th>방위</th><th class="num">연간 일사 kWh/㎡</th><th class="num">창면적</th><th class="num">난방 열손실 비중</th><th>권장 창호</th></tr></thead><tbody>'
+    + facesHtml + '</tbody></table></div>';
+
+  h += '<div class="ps-sec"><h2 class="ps-h2">월별 에너지 비용 (냉난방)</h2><div class="ps-mchart">' + mhtml + '</div>'
+    + '<div class="ps-note">회색 = 기준, 초록 = 개선 · 최대 지출 ' + (peak+1) + '월 ' + fmtWonShort(ev.monthBase[peak]) + ' → ' + fmtWonShort(ev.monthTarget[peak]) + ' · 연간 합계 ' + fmtWonShort(ev.base.cost) + ' → ' + fmtWonShort(ev.target.cost) + ' (월별 배분은 도일·일사 계절 프로파일 기반 개략치)</div></div>';
+
+  h += '<div class="ps-foot">개략 검토용 리포트입니다(±20~30%). 냉난방 기준이며 조명·급탕·내부 발열·축열·차양·열교는 제외했습니다. 결로 내부 표면온도는 동절기 지역 평균 외기·실내 22°C·RH 50%·내부 표면 열전달계수 ' + CFG.hi + ' W/㎡·K 가정, 소음 Rw는 유리 구성 기준 참고값(프레임·시공에 따라 ±3 dB)입니다. 실제 견적·성능은 현장 실측과 시공 조건에 따라 달라집니다.</div>';
+
+  return h;
+}
+function printProposal(){
+  try { ui.printSheet.innerHTML = buildPrintHTML(evaluate(state)); } catch(e){ toast('제안서를 생성하지 못했습니다.'); return; }
+  try { window.print(); } catch(e){}
+}
+
 /* =========================================================
    10. 이벤트 · 상태 변경
    ========================================================= */
@@ -2935,6 +3452,10 @@ function normalize(patch){
   if(out.sunSeason !== undefined && !SUN_DAYS[out.sunSeason]) delete out.sunSeason;
   if(out.sunHour !== undefined) out.sunHour = clamp(Math.round(num(out.sunHour, state.sunHour)), 0, 23);
   if(out.face !== undefined && out.face !== null && FACE_KEYS.indexOf(out.face) < 0) delete out.face;
+  if(out.gasPrice !== undefined) out.gasPrice = clamp(Math.round(num(out.gasPrice, state.gasPrice)), 10, 2000);
+  if(out.elecPrice !== undefined) out.elecPrice = clamp(Math.round(num(out.elecPrice, state.elecPrice)), 10, 2000);
+  if(out.roiBasis !== undefined && !/^(extra|total)$/.test(out.roiBasis)) delete out.roiBasis;
+  if(out.preset !== undefined && out.preset !== 'custom' && !PRESETS[out.preset]) delete out.preset;
   return out;
 }
 
@@ -2961,12 +3482,28 @@ function bindUI(){
   ui.shareRetryBtn.addEventListener('click', retryShareCopy);
   ui.shareModal.addEventListener('click', function(e){ if(e.target === ui.shareModal) closeShareFallback(); });
   ui.shareUrlInput.addEventListener('focus', function(){ try { this.select(); this.scrollLeft = 0; } catch(e){} });
+  ui.textCloseBtn.addEventListener('click', closeTextFallback);
+  ui.textRetryBtn.addEventListener('click', retryTextCopy);
+  ui.textModal.addEventListener('click', function(e){ if(e.target === ui.textModal) closeTextFallback(); });
+  ui.textModalArea.addEventListener('focus', function(){ try { this.select(); } catch(e){} });
   document.addEventListener('keydown', function(e){
-    if((e.key === 'Escape' || e.keyCode === 27) && ui.shareModal.classList.contains('show')) closeShareFallback();
+    if(e.key === 'Escape' || e.keyCode === 27){
+      if(ui.shareModal.classList.contains('show')) closeShareFallback();
+      if(ui.textModal.classList.contains('show')) closeTextFallback();
+    }
   });
 
   /* 리포트 복사 */
   ui.copyBtn.addEventListener('click', copyReport);
+
+  /* 제안서 인쇄 / PDF */
+  ui.printBtn.addEventListener('click', printProposal);
+  window.addEventListener('beforeprint', function(){
+    try { if(ui.printSheet) ui.printSheet.innerHTML = buildPrintHTML(evaluate(state)); } catch(e){}
+  });
+  window.addEventListener('afterprint', function(){
+    try { if(ui.printSheet) ui.printSheet.innerHTML = ''; } catch(e){}
+  });
 
   /* 3D 모드 */
   ui.modeSeg.addEventListener('click', function(e){
@@ -3070,6 +3607,46 @@ function bindUI(){
     var btn = e.target.closest ? e.target.closest('button[data-orient]') : null;
     if(!btn) return;
     setState({ orient: btn.getAttribute('data-orient') });
+  });
+
+  /* 회수기간 산정 기준 */
+  ui.roiSeg.addEventListener('click', function(e){
+    var btn = e.target.closest ? e.target.closest('button[data-roi]') : null;
+    if(!btn) return;
+    var basis = btn.getAttribute('data-roi');
+    if(basis !== state.roiBasis) setState({ roiBasis: basis });
+  });
+
+  /* 에너지 요금 (가스/전기 단가) */
+  function bindTariff(inp, key){
+    inp.addEventListener('focus', function(){
+      inp.value = String(state[key]);
+      setTimeout(function(){ try { inp.select(); } catch(e){} }, 10);
+    });
+    inp.addEventListener('change', function(){
+      var digits = String(inp.value).replace(/[^0-9]/g, '');
+      var v = clamp(Math.round(num(digits, state[key])), 10, 2000);
+      if(v !== state[key]) setState((function(){ var o = {}; o[key] = v; return o; })());
+      else inp.value = nf.format(state[key]);
+      toast((key === 'gasPrice' ? '도시가스' : '전기') + ' 단가를 ' + nf.format(v) + '원/kWh로 적용했습니다.');
+    });
+  }
+  bindTariff(ui.gasPrice, 'gasPrice');
+  bindTariff(ui.elecPrice, 'elecPrice');
+
+  /* 체감 성능 표에서 창호 선택 */
+  ui.cfTable.addEventListener('click', function(e){
+    var btn = e.target.closest ? e.target.closest('button[data-w]') : null;
+    if(!btn) return;
+    var id = btn.getAttribute('data-w');
+    if(id === state.target) return;
+    if(id === state.base){
+      var prevT3 = state.target;
+      setState({ base: prevT3, target: id });
+      toast('기준↔개선 창호를 서로 바꿨습니다.');
+    } else {
+      setState({ target: id });
+    }
   });
 
   /* 슬라이더 */
@@ -3176,8 +3753,10 @@ function buildAssume(){
     + '<p><b>기후값</b> ' + regions.replace(/ \/ $/, '') + ' (난방도일 18℃, 냉방도일 24℃ 기준).</p>'
     + '<p><b>일사량</b> 수직면 연간 남 ' + IRR['남'] + ' / 동 ' + IRR['동'] + ' / 서 ' + IRR['서'] + ' / 북 ' + IRR['북'] + ' kWh/㎡·년 (서울 기준, 지역 계수 보정).</p>'
     + '<p><b>운전 가정</b> 보일러 효율 ' + Math.round(CFG.boilerEff*100) + '%, 냉방 COP ' + CFG.cop
-    + ', 도시가스 ' + CFG.gasPrice + '원/kWh, 전기 ' + CFG.elecPrice + '원/kWh, 난방기 일사 이용률 '
+    + ', 도시가스 ' + nf.format(state.gasPrice) + '원/kWh, 전기 ' + nf.format(state.elecPrice) + '원/kWh, 난방기 일사 이용률 '
     + Math.round(CFG.etaSol*100) + '%, 냉방기 차양계수 ' + Math.round(CFG.shade*100) + '%.</p>'
+    + '<p><b>거주 체감</b> 결로는 동절기 지역 평균 외기(서울 −2.0°C · 부산 3.2°C 등)·실내 ' + CFG.condTin + '°C·상대습도 ' + Math.round(CFG.condRh*100) + '%(이슬점 약 11.1°C)에서 내부 표면온도 Tsi = Tin − (U/hi)(Tin − Tout), hi = ' + CFG.hi + ' W/㎡·K로 산정했습니다. 여유 = Tsi − 이슬점(≥3°C 안전 · 0~3°C 주의 · <0°C 위험). 소음 Rw는 유리 구성 기준 참고값(프레임·시공 ±3 dB)입니다.</p>'
+    + '<p><b>월별 배분</b> 연간 난방·냉방 열량을 한국 월별 도일·냉방도일 프로파일에 따라 12개월로 배분한 개략치입니다.</p>'
     + '<p><b>기밀</b> 창호 기밀등급을 건물 전체 침기량으로 환산(1등급 ' + ACH[1] + ' ~ 5등급 ' + ACH[5] + ' ACH).</p>'
     + '<p><b>고정부하</b> 창호와 무관한 벽체 U ' + CFG.wallU + ' · 지붕 U ' + CFG.roofU + ' · 열회수 70% 적용 기계환기 ' + CFG.ventAch
     + ' ACH로 상수 처리. 조명·급탕·플러그 부하 제외.</p>'
@@ -3247,6 +3826,31 @@ function init(){
   ui.fileNote = $('fileNote');
   ui.assumeBody = $('assumeBody');
   ui.toast = $('toast');
+  ui.cfBasis = $('cfBasis');
+  ui.cfCondTag = $('cfCondTag');
+  ui.cfCondBase = $('cfCondBase'); ui.cfCondTgt = $('cfCondTgt');
+  ui.cfCondMark1 = $('cfCondMark1'); ui.cfCondMark2 = $('cfCondMark2');
+  ui.cfCondBaseV = $('cfCondBaseV'); ui.cfCondTgtV = $('cfCondTgtV');
+  ui.cfCondFoot = $('cfCondFoot');
+  ui.cfNoiseBase = $('cfNoiseBase'); ui.cfNoiseTgt = $('cfNoiseTgt');
+  ui.cfNoiseBaseV = $('cfNoiseBaseV'); ui.cfNoiseTgtV = $('cfNoiseTgtV');
+  ui.cfNoiseFoot = $('cfNoiseFoot');
+  ui.cfUBase = $('cfUBase'); ui.cfUTgt = $('cfUTgt');
+  ui.cfUMark1 = $('cfUMark1'); ui.cfUMark2 = $('cfUMark2');
+  ui.cfUBaseV = $('cfUBaseV'); ui.cfUTgtV = $('cfUTgtV');
+  ui.cfUFoot = $('cfUFoot');
+  ui.cfTable = $('cfTable');
+  ui.monthChart = $('monthChart');
+  ui.monthNote = $('monthNote');
+  ui.roiSeg = $('roiSeg');
+  ui.gasPrice = $('gasPrice');
+  ui.elecPrice = $('elecPrice');
+  ui.textModal = $('textModal');
+  ui.textModalArea = $('textModalArea');
+  ui.textCloseBtn = $('textCloseBtn');
+  ui.textRetryBtn = $('textRetryBtn');
+  ui.printBtn = $('printBtn');
+  ui.printSheet = $('printSheet');
 
   loadState();
   buildWindowUI();
@@ -3269,6 +3873,10 @@ function init(){
     sunPosition: sunPosition,
     instant: instant,
     buildReport: buildReport,
+    buildPrintHTML: buildPrintHTML,
+    printProposal: printProposal,
+    condensation: condensation,
+    evalScenario: evalScenario,
     copyReport: copyReport,
     copyShareLink: copyShareLink,
     shareUrl: shareUrl,
