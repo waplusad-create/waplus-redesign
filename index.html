@@ -3426,8 +3426,28 @@ function buildPrintHTML(ev){
   return h;
 }
 function printProposal(){
-  try { ui.printSheet.innerHTML = buildPrintHTML(evaluate(state)); } catch(e){ toast('제안서를 생성하지 못했습니다.'); return; }
-  try { window.print(); } catch(e){}
+  var html;
+  try { html = buildPrintHTML(evaluate(state)); } catch(e){ toast('제안서를 생성하지 못했습니다.'); return; }
+  ui.printSheet.innerHTML = html;
+  var img = ui.printSheet.querySelector('img');
+  var fired = false;
+  var go = function(){
+    if(fired) return;
+    fired = true;
+    try { window.print(); } catch(e){}
+  };
+  /* 3D 스냅샷(데이터 URL 이미지) 디코딩이 끝난 뒤 인쇄해야 PDF에 이미지가 빠지지 않습니다. */
+  if(img){
+    if(img.decode){
+      img.decode().then(go, function(){ setTimeout(go, 80); });
+    } else {
+      img.onload = go; img.onerror = go;
+      if(img.complete) go();
+    }
+    setTimeout(go, 1200);
+  } else {
+    go();
+  }
 }
 
 /* =========================================================
@@ -3499,7 +3519,10 @@ function bindUI(){
   /* 제안서 인쇄 / PDF */
   ui.printBtn.addEventListener('click', printProposal);
   window.addEventListener('beforeprint', function(){
-    try { if(ui.printSheet) ui.printSheet.innerHTML = buildPrintHTML(evaluate(state)); } catch(e){}
+    /* 버튼 인쇄는 printProposal이 이미 디코딩까지 마친 시트를 채워 둔 상태다. 비어 있을 때(Ctrl+P 등)만 생성한다. */
+    try {
+      if(ui.printSheet && !ui.printSheet.innerHTML) ui.printSheet.innerHTML = buildPrintHTML(evaluate(state));
+    } catch(e){}
   });
   window.addEventListener('afterprint', function(){
     try { if(ui.printSheet) ui.printSheet.innerHTML = ''; } catch(e){}
