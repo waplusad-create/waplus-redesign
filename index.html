@@ -5,7 +5,17 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#070b12">
-<title>창호 에너지 효율 분석</title>
+<title>창호 에너지 솔루션 · 3D 창호 에너지 효율 분석</title>
+<meta name="description" content="건물 층수·면적·창면적비와 창호 5종(단창·복층·로이·삼중·스마트 BIPV) 스펙을 바꾸며 3D 열화상·일사 시뮬레이션과 연간 절감액·투자 회수기간·CO₂ 저감을 즉시 계산하는 창호 에너지 솔루션입니다.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="창호 에너지 솔루션">
+<meta property="og:title" content="창호 에너지 솔루션 · 3D 창호 에너지 효율 분석">
+<meta property="og:description" content="건물 조건과 창호 스펙을 바꾸면 3D 열화상·일사 시뮬레이션과 연간 절감액·회수기간이 바로 계산됩니다. 분석 조건이 담긴 링크를 그대로 공유해 보세요.">
+<meta property="og:url" content="https://waplusad-create.github.io/waplus-redesign/">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="창호 에너지 솔루션 · 3D 창호 에너지 효율 분석">
+<meta name="twitter:description" content="건물 조건과 창호 스펙을 바꾸면 3D 열화상·일사 시뮬레이션과 연간 절감액·회수기간이 바로 계산됩니다.">
 <style>
 :root{
   --bg:#070b12; --bg2:#0a1120;
@@ -75,6 +85,10 @@ button,input{font-family:inherit}
 .btn.ghost{background:rgba(255,255,255,.055); color:var(--text); border:1px solid var(--line); box-shadow:none; font-weight:700}
 .btn.done{background:linear-gradient(135deg,#34d399,#2dd4bf); box-shadow:0 10px 24px -12px rgba(52,211,153,.8)}
 .btn svg{flex:0 0 auto}
+.top-actions{display:flex; align-items:center; gap:8px; flex-wrap:wrap; justify-content:flex-end}
+.btn.share{background:linear-gradient(135deg,#34d399,#22d3ee); box-shadow:0 10px 24px -12px rgba(52,211,153,.85)}
+.btn.share:hover{box-shadow:0 12px 28px -10px rgba(52,211,153,.9)}
+.btn.share.done{background:linear-gradient(135deg,#38bdf8,#34d399)}
 
 /* ── 결과 바 ── */
 .results{
@@ -388,6 +402,28 @@ details.assume[open] summary::after{content:'－'}
 }
 .toast.show{opacity:1; transform:translate(-50%, 0)}
 
+/* ── 공유 링크 수동 복사 안전장치 ── */
+.share-modal{
+  position:fixed; inset:0; z-index:70; display:none; align-items:center; justify-content:center;
+  padding:20px; background:rgba(3,8,16,.74);
+  -webkit-backdrop-filter:blur(4px); backdrop-filter:blur(4px);
+}
+.share-modal.show{display:flex}
+.share-box{
+  width:min(560px, 100%); padding:18px; border-radius:18px;
+  background:linear-gradient(180deg, #122036 0%, #0a1526 100%);
+  border:1px solid rgba(56,189,248,.35); box-shadow:0 30px 80px -30px rgba(0,0,0,.95);
+}
+.share-box h3{font-size:15px; font-weight:800; letter-spacing:-.01em; margin-bottom:6px}
+.share-box p{font-size:12px; color:var(--muted); line-height:1.55; margin-bottom:10px}
+.share-box input{
+  width:100%; min-height:46px; padding:0 12px; border-radius:11px;
+  border:1px solid rgba(56,189,248,.35); background:rgba(255,255,255,.06);
+  color:#e8f4ff; font-size:12.5px; font-weight:600;
+}
+.share-box input:focus{outline:2px solid var(--accent); outline-offset:1px}
+.share-act{display:flex; gap:8px; justify-content:flex-end; margin-top:12px; flex-wrap:wrap}
+
 /* ── 반응형 ── */
 @media (max-width:1060px){
   .layout{grid-template-columns:1fr}
@@ -436,6 +472,8 @@ details.assume[open] summary::after{content:'－'}
   .irbar{padding:7px 9px 6px}
   .irbar-ends{font-size:9.5px}
   .copy{padding:0 13px; font-size:12px; min-height:44px}
+  .top-actions{flex:1 1 100%; gap:7px}
+  .top-actions .btn{flex:1 1 0; padding:0 10px; font-size:12px; min-height:44px}
 }
 @media (max-width:380px){
   .modebar button svg{display:none}
@@ -460,10 +498,16 @@ details.assume[open] summary::after{content:'－'}
         <p id="subline">—</p>
       </div>
     </div>
-    <button type="button" class="btn copy" id="copyBtn">
-      <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>
-      <span id="copyLabel">분석 리포트 복사</span>
-    </button>
+    <div class="top-actions">
+      <button type="button" class="btn share" id="shareBtn">
+        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M8.6 10.5l6.8-4"/></svg>
+        <span id="shareLabel">공유 링크 복사</span>
+      </button>
+      <button type="button" class="btn copy" id="copyBtn">
+        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>
+        <span id="copyLabel">분석 리포트 복사</span>
+      </button>
+    </div>
   </header>
 
   <section class="results" aria-label="핵심 분석 결과">
@@ -672,6 +716,18 @@ details.assume[open] summary::after{content:'－'}
   <p class="foot">창호 에너지 솔루션 · 3D 열성능·일사·투자회수 개략 분석 (조명·급탕 제외, ±20~30%)</p>
 </div>
 
+<div class="share-modal" id="shareModal" aria-hidden="true">
+  <div class="share-box" role="dialog" aria-modal="true" aria-labelledby="shareModalTitle">
+    <h3 id="shareModalTitle">공유 링크 직접 복사</h3>
+    <p>이 환경에서는 클립보드 자동 복사가 차단되었습니다. 아래 링크를 길게 눌러 전체 선택한 뒤 복사해 주세요.</p>
+    <input type="text" id="shareUrlInput" readonly aria-label="공유 링크">
+    <div class="share-act">
+      <button type="button" class="btn ghost" id="shareRetryBtn">다시 복사</button>
+      <button type="button" class="btn" id="shareCloseBtn">닫기</button>
+    </div>
+  </div>
+</div>
+
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
@@ -786,7 +842,133 @@ function lsGet(k){ try { return localStorage.getItem('we.'+k); } catch(e){ STORE
 function lsSet(k,v){ try { localStorage.setItem('we.'+k, String(v)); } catch(e){ STORE_OK=false; } }
 function lsDel(k){ try { localStorage.removeItem('we.'+k); } catch(e){ STORE_OK=false; } }
 
+/* ── 공유 링크(URL 상태) ── */
+var ORIENT_CODE = { '남':'S', '동':'E', '서':'W', '북':'N' };
+var ORIENT_FROM_CODE = { S:'남', E:'동', W:'서', N:'북', '남':'남', '동':'동', '서':'서', '북':'북' };
+var SHARE_KEYS = ['bld','floors','w','d','wwr','reg','orient','base','tgt','view','mode','season','hour','face','yaw','pitch','zoom','pp'];
+var lastSharedUrl = '';
+var urlTimer = 0;
+
+function windowExists(id){
+  for(var i=0;i<WINDOWS.length;i++) if(WINDOWS[i].id === id) return true;
+  return false;
+}
+function parseShareParams(){
+  var q = location.search || '';
+  if(q.charAt(0) === '?') q = q.slice(1);
+  if(!q) return null;
+  var map = {}, found = false;
+  var parts = q.split('&');
+  for(var i=0;i<parts.length;i++){
+    if(!parts[i]) continue;
+    var eq = parts[i].indexOf('=');
+    var k = eq >= 0 ? parts[i].slice(0, eq) : parts[i];
+    var v = eq >= 0 ? parts[i].slice(eq + 1) : '';
+    try { k = decodeURIComponent(k.replace(/\+/g, ' ')); v = decodeURIComponent(v.replace(/\+/g, ' ')); } catch(e){}
+    map[k] = v;
+    if(SHARE_KEYS.indexOf(k) >= 0) found = true;
+  }
+  return found ? map : null;
+}
+function applyShareState(qp){
+  var s = clone(DEFAULTS);
+  s.face = null;
+  var v;
+  if((v = qp.bld) && (v === 'custom' || PRESETS[v])){
+    s.preset = v;
+    if(PRESETS[v]){
+      s.floors = PRESETS[v].floors; s.width = PRESETS[v].width; s.depth = PRESETS[v].depth;
+      s.wwr = PRESETS[v].wwr; s.orient = PRESETS[v].orient;
+    }
+  }
+  if(qp.floors !== undefined && qp.floors !== '') s.floors = clamp(Math.round(num(qp.floors, s.floors)), LIMIT.floors[0], LIMIT.floors[1]);
+  if(qp.w !== undefined && qp.w !== '')       s.width  = clamp(Math.round(num(qp.w, s.width)),  LIMIT.width[0],  LIMIT.width[1]);
+  if(qp.d !== undefined && qp.d !== '')       s.depth  = clamp(Math.round(num(qp.d, s.depth)),  LIMIT.depth[0],  LIMIT.depth[1]);
+  if(qp.wwr !== undefined && qp.wwr !== ''){
+    var wv = num(qp.wwr, s.wwr * 100);
+    if(wv > 1) wv = wv / 100;
+    s.wwr = clamp(wv, LIMIT.wwr[0], LIMIT.wwr[1]);
+  }
+  if((v = qp.reg) && REGIONS[v]) s.region = v;
+  if((v = qp.orient) && ORIENT_FROM_CODE[v]) s.orient = ORIENT_FROM_CODE[v];
+  if((v = qp.base) && windowExists(v)) s.base = v;
+  if((v = qp.tgt || qp.target) && windowExists(v)) s.target = v;
+  if((v = qp.view) && /^(base|target)$/.test(v)) s.view = v;
+  if((v = qp.mode) && /^(arch|ir|solar)$/.test(v)) s.viewMode = v;
+  if((v = qp.season) && SUN_DAYS[v]) s.sunSeason = v;
+  if(qp.hour !== undefined && qp.hour !== '') s.sunHour = clamp(Math.round(num(qp.hour, s.sunHour)), 0, 23);
+  if((v = qp.face) && FACE_KEYS.indexOf(v) >= 0) s.face = v;
+
+  /* 공유 링크가 있으면 시공 단가도 링크 기준(기본 단가 + pp)으로 초기화해 KPI를 그대로 재현 */
+  prices = {};
+  if(qp.pp){
+    var arr = qp.pp.split(',');
+    for(var i=0;i<arr.length;i++){
+      var seg = arr[i].split(':');
+      if(seg.length === 2 && windowExists(seg[0])){
+        var pr = num(seg[1], -1);
+        if(pr >= 0 && pr < 1e9) prices[seg[0]] = Math.round(pr);
+      }
+    }
+  }
+  if(qp.yaw !== undefined && qp.yaw !== ''){
+    var yv = num(qp.yaw, vw.yaw); if(isFinite(yv)) vw.yaw = yv;
+  }
+  if(qp.pitch !== undefined && qp.pitch !== ''){
+    var pv = num(qp.pitch, vw.pitch); if(isFinite(pv)) vw.pitch = clamp(pv, 0.06, 1.08);
+  }
+  if(qp.zoom !== undefined && qp.zoom !== ''){
+    var zv = num(qp.zoom, vw.zoom); if(isFinite(zv)) vw.zoom = clamp(zv, 0.72, 1.9);
+  }
+  state = s;
+}
+function buildShareQuery(){
+  var p = [];
+  p.push('bld=' + encodeURIComponent(state.preset));
+  p.push('floors=' + state.floors);
+  p.push('w=' + state.width);
+  p.push('d=' + state.depth);
+  p.push('wwr=' + Math.round(state.wwr * 100));
+  p.push('reg=' + encodeURIComponent(state.region));
+  p.push('orient=' + (ORIENT_CODE[state.orient] || 'S'));
+  p.push('base=' + encodeURIComponent(state.base));
+  p.push('tgt=' + encodeURIComponent(state.target));
+  p.push('view=' + state.view);
+  p.push('mode=' + state.viewMode);
+  p.push('season=' + state.sunSeason);
+  p.push('hour=' + state.sunHour);
+  if(state.face) p.push('face=' + state.face);
+  p.push('yaw=' + vw.yaw.toFixed(3));
+  p.push('pitch=' + vw.pitch.toFixed(3));
+  p.push('zoom=' + vw.zoom.toFixed(3));
+  var pp = [];
+  for(var i=0;i<WINDOWS.length;i++){
+    var id = WINDOWS[i].id;
+    if(hasOwn(prices, id) && Math.round(prices[id]) !== WINDOWS[i].price) pp.push(id + ':' + Math.round(prices[id]));
+  }
+  if(pp.length) p.push('pp=' + encodeURIComponent(pp.join(',')));
+  return p.join('&');
+}
+function shareUrl(){
+  var base = location.href.split('#')[0].split('?')[0];
+  return base + '?' + buildShareQuery() + (location.hash || '');
+}
+function syncUrl(){
+  if(urlTimer){ clearTimeout(urlTimer); urlTimer = 0; }
+  if(!window.history || !history.replaceState) return;
+  try {
+    var next = shareUrl();
+    if(next !== location.href) history.replaceState(null, '', next);
+  } catch(e){ /* file:// 등 replaceState 제한 환경은 주소창 갱신만 생략 */ }
+}
+function scheduleUrlSync(){
+  if(urlTimer) return;
+  urlTimer = setTimeout(function(){ urlTimer = 0; syncUrl(); }, 140);
+}
+
 function loadState(){
+  var qp = parseShareParams();
+  if(qp){ applyShareState(qp); return; }
   var s = clone(DEFAULTS);
   var r;
   if((r = lsGet('region')) && REGIONS[r]) s.region = r;
@@ -1895,6 +2077,7 @@ function drawScene(now){
 
 var drawQueued = false;
 function requestDraw(){
+  scheduleUrlSync();
   if(drawQueued) return;
   drawQueued = true;
   requestAnimationFrame(function(){
@@ -1975,6 +2158,7 @@ function setFace(key){
   if(state.face === key) state.face = null;
   else state.face = key;
   if(state.face) ensureFaceVisible(state.face);
+  updateViewerChrome(evaluate(state));
   renderFaceInfo();
   requestDraw();
 }
@@ -2676,6 +2860,51 @@ function copyReport(){
   });
 }
 
+function copyShareLink(){
+  syncUrl();
+  var url = shareUrl();
+  lastSharedUrl = url;
+  copyText(url).then(function(ok){
+    if(ok){
+      ui.shareLabel.textContent = '링크 복사됨';
+      ui.shareBtn.classList.add('done');
+      toast('현재 분석 조건이 담긴 공유 링크를 복사했습니다.');
+      setTimeout(function(){
+        ui.shareLabel.textContent = '공유 링크 복사';
+        ui.shareBtn.classList.remove('done');
+      }, 2200);
+    } else {
+      openShareFallback(url);
+      toast('클립보드 복사가 차단되어 링크를 직접 복사할 수 있게 열었습니다.');
+    }
+  });
+}
+
+function openShareFallback(url){
+  ui.shareUrlInput.value = url;
+  ui.shareModal.classList.add('show');
+  ui.shareModal.setAttribute('aria-hidden', 'false');
+  setTimeout(function(){
+    try { ui.shareUrlInput.focus(); ui.shareUrlInput.select(); ui.shareUrlInput.scrollLeft = 0; } catch(e){}
+  }, 30);
+}
+function closeShareFallback(){
+  ui.shareModal.classList.remove('show');
+  ui.shareModal.setAttribute('aria-hidden', 'true');
+}
+function retryShareCopy(){
+  var url = ui.shareUrlInput.value;
+  copyText(url).then(function(ok){
+    if(ok){
+      closeShareFallback();
+      toast('현재 분석 조건이 담긴 공유 링크를 복사했습니다.');
+    } else {
+      try { ui.shareUrlInput.focus(); ui.shareUrlInput.select(); } catch(e){}
+      toast('자동 복사가 차단되었습니다. 링크를 길게 눌러 복사해 주세요.');
+    }
+  });
+}
+
 var toastTimer = 0;
 function toast(msg){
   ui.toast.textContent = msg;
@@ -2725,6 +2954,16 @@ function setState(patch){
 
 function bindUI(){
   var i;
+
+  /* 공유 링크 복사 · 수동 복사 안전장치 */
+  ui.shareBtn.addEventListener('click', copyShareLink);
+  ui.shareCloseBtn.addEventListener('click', closeShareFallback);
+  ui.shareRetryBtn.addEventListener('click', retryShareCopy);
+  ui.shareModal.addEventListener('click', function(e){ if(e.target === ui.shareModal) closeShareFallback(); });
+  ui.shareUrlInput.addEventListener('focus', function(){ try { this.select(); this.scrollLeft = 0; } catch(e){} });
+  document.addEventListener('keydown', function(e){
+    if((e.key === 'Escape' || e.keyCode === 27) && ui.shareModal.classList.contains('show')) closeShareFallback();
+  });
 
   /* 리포트 복사 */
   ui.copyBtn.addEventListener('click', copyReport);
@@ -2956,6 +3195,12 @@ function init(){
   ui.subline = $('subline');
   ui.copyBtn = $('copyBtn');
   ui.copyLabel = $('copyLabel');
+  ui.shareBtn = $('shareBtn');
+  ui.shareLabel = $('shareLabel');
+  ui.shareModal = $('shareModal');
+  ui.shareUrlInput = $('shareUrlInput');
+  ui.shareCloseBtn = $('shareCloseBtn');
+  ui.shareRetryBtn = $('shareRetryBtn');
   ui.kSaveVal = $('kSaveVal'); ui.kSaveUnit = $('kSaveUnit'); ui.kSaveSub = $('kSaveSub');
   ui.kRateVal = $('kRateVal'); ui.kRateSub = $('kRateSub');
   ui.kRoiVal = $('kRoiVal'); ui.kRoiUnit = $('kRoiUnit'); ui.kRoiSub = $('kRoiSub');
@@ -3025,6 +3270,12 @@ function init(){
     instant: instant,
     buildReport: buildReport,
     copyReport: copyReport,
+    copyShareLink: copyShareLink,
+    shareUrl: shareUrl,
+    buildShareQuery: buildShareQuery,
+    parseShareParams: parseShareParams,
+    syncUrl: syncUrl,
+    getLastSharedUrl: function(){ return lastSharedUrl; },
     CFG: CFG, REGIONS: REGIONS, WINDOWS: WINDOWS, PRESETS: PRESETS, ACH: ACH, IRR: IRR,
     compassMap: compassMap,
     faceAz: faceAz,
