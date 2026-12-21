@@ -870,6 +870,112 @@ button:focus-visible, a:focus-visible{outline:2px solid var(--accent); outline-o
   .ps-foot{margin-top:3mm; padding-top:2mm; border-top:1px solid #cbd5e1; font-size:7.5pt; color:#64748b; line-height:1.55}
 }
 
+/* ═══════════════════════════════════════════
+   건물 데이터 패스포트 (Stammdaten) · 버전 갱신
+   ═══════════════════════════════════════════ */
+.passport, .dossier{min-width:0}
+.passport .p-head{flex-wrap:wrap; gap:6px 8px}
+.pp-ver{display:inline-flex; align-items:center; min-height:24px; padding:0 9px; border-radius:999px; border:1px solid var(--line2); background:#eef2f7; color:var(--navy); font-size:11px; font-weight:800; font-family:'JetBrains Mono',monospace; white-space:nowrap}
+.pp-ver.ok{background:#e8f6f0; border-color:#bfe3d5; color:#0c6b53}
+.pp-ver.wait{background:#fdf3e2; border-color:#f0d9ad; color:#8a5a08}
+.pp-meta{font-size:11px; color:var(--muted); line-height:1.55; margin:-3px 0 9px}
+.pp-meta b{color:var(--navy)}
+.pp-grid{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:6px}
+.pp-cell{border:1px solid var(--line); border-radius:8px; padding:6px 8px 5px; background:var(--panel2); min-width:0}
+.pp-cell span{display:block; font-size:9.5px; font-weight:700; color:var(--muted)}
+.pp-cell b{display:block; font-size:12px; font-weight:800; color:var(--navy); margin-top:2px; line-height:1.35; word-break:keep-all}
+.pp-cell em{display:block; font-style:normal; font-size:9.5px; font-weight:600; color:var(--muted); margin-top:2px; line-height:1.4}
+.pp-renew{margin-top:9px}
+.pp-renew-box{display:flex; align-items:center; gap:9px; flex-wrap:wrap; padding:9px 10px; border-radius:9px; border:1px solid var(--line); background:#fff}
+.pp-renew-box.wait{border-color:#efcf93; background:#fffaf0}
+.pp-renew-box.done{border-color:#bfe3d5; background:#f3fbf7}
+.pp-renew-tx{flex:1 1 170px; min-width:0}
+.pp-renew-tx b{display:block; font-size:11.5px; font-weight:800; color:var(--navy); line-height:1.45; word-break:keep-all}
+.pp-renew-tx em{display:block; font-style:normal; font-size:10.5px; color:var(--muted); line-height:1.5; margin-top:2px}
+.btn.renew{flex:0 0 auto; min-height:40px; padding:0 12px; font-size:11.5px; font-weight:800; background:var(--accent); color:#fff; border:0; border-radius:8px; box-shadow:0 8px 18px -12px rgba(11,94,215,.8); cursor:pointer}
+.btn.renew:hover{background:var(--accent-d)}
+.pp-undo{flex:0 0 auto; min-height:32px; padding:0 9px; border:1px solid var(--line2); border-radius:7px; background:#fff; color:var(--muted); font-size:10.5px; font-weight:700; cursor:pointer}
+.pp-undo:hover{background:#f3f6fa; color:var(--navy)}
+.pp-sec-h{display:flex; align-items:baseline; justify-content:space-between; gap:8px; margin:12px 0 6px; padding-top:10px; border-top:1px solid var(--line)}
+.pp-sec-h b{font-size:12px; font-weight:800; color:var(--navy)}
+.pp-sec-h span{font-size:9.5px; color:var(--faint); font-weight:700; font-family:'JetBrains Mono',monospace; white-space:nowrap}
+.pp-sched-wrap{overflow-x:auto; max-width:100%; min-width:0; border:1px solid var(--line); border-radius:8px; -webkit-overflow-scrolling:touch}
+.pp-sched{width:100%; border-collapse:collapse; font-size:10.5px; min-width:440px}
+.pp-sched .perf{font-size:9.6px; color:#33475d; line-height:1.55; white-space:nowrap; font-variant-numeric:tabular-nums}
+.pp-sched th{background:#f1f5f9; color:#33475d; font-weight:800; text-align:left; padding:6px 6px; border-bottom:1px solid var(--line); white-space:nowrap; font-size:9.8px}
+.pp-sched td{padding:6px 6px; border-bottom:1px solid #e8edf3; vertical-align:top; color:#2a3e54; line-height:1.45}
+.pp-sched tr:last-child td{border-bottom:0}
+.pp-sched .dir{font-weight:800; color:var(--navy); font-family:'JetBrains Mono',monospace; font-size:12px}
+.pp-sched .num{text-align:right; font-variant-numeric:tabular-nums; white-space:nowrap}
+.pp-sched em{font-style:normal; color:var(--muted); font-size:9.5px}
+.pp-sched .op-id{font-family:'JetBrains Mono',monospace; font-size:9.3px; font-weight:700; color:#1c4b8a; background:#eef4fd; border-radius:3px; padding:0 4px}
+.pp-note{font-size:10px; color:var(--muted); line-height:1.5; margin-top:6px}
+.pp-st{display:inline-block; font-size:9px; font-weight:800; padding:1px 6px; border-radius:999px; white-space:nowrap}
+.pp-st.good{background:#e8f6f0; color:#0c6b53}
+.pp-st.worn{background:#fdf3e2; color:#8a5a08}
+.pp-st.seal{background:#fdeceb; color:#a12c22}
+.pp-assembly{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:6px}
+.pp-asm{border:1px solid var(--line); border-radius:8px; padding:7px 9px; background:#fff; min-width:0}
+.pp-asm h4{display:flex; align-items:center; justify-content:space-between; gap:5px; font-size:10.5px; font-weight:800; color:var(--navy); margin:0 0 4px}
+.pp-asm p{font-size:10.5px; color:#33475d; line-height:1.5; margin:0}
+.pp-asm p.pp-asm-h{margin-top:4px; padding-top:4px; border-top:1px dashed var(--line); color:var(--muted); font-size:10px}
+.pp-asm b{color:var(--navy)}
+.pp-hvac-box{border:1px solid var(--line); border-radius:8px; padding:4px 9px 7px; background:#fff}
+.pp-hvac-row{display:flex; align-items:baseline; justify-content:space-between; gap:8px; padding:5px 0; border-top:1px solid var(--line); font-size:10.5px; line-height:1.45}
+.pp-hvac-row:first-child{border-top:0}
+.pp-hvac-row span{flex:0 0 auto; color:var(--muted); font-weight:700}
+.pp-hvac-row b{color:var(--navy); font-weight:800; text-align:right}
+.pp-log{display:flex; flex-direction:column; gap:5px}
+.pp-log-row{display:flex; align-items:baseline; gap:6px; font-size:10.3px; color:#33475d; line-height:1.45}
+.pp-log-row .v{flex:0 0 auto; font-family:'JetBrains Mono',monospace; font-weight:800; color:var(--navy); font-size:9.3px; background:#eef2f7; border-radius:4px; padding:1px 5px}
+.pp-log-row em{flex:0 0 auto; font-style:normal; color:var(--muted); font-family:'JetBrains Mono',monospace; font-size:9.3px; white-space:nowrap}
+.pp-log-row.auto .v{background:#e3f1ff; color:#0a4fb5}
+.pp-log-row .auto-tag{font-size:8px; font-weight:800; color:#0a4fb5; border:1px solid #b9d7f7; border-radius:3px; padding:0 3px; letter-spacing:.03em}
+
+/* Level 1 — 건물 관리 배지 (목록·툴팁·지표) */
+.bl-tags{display:flex; flex-wrap:wrap; gap:3px; margin-top:3px}
+.btag{display:inline-block; font-size:8.6px; font-weight:800; padding:1px 5px; border-radius:4px; line-height:1.45; white-space:nowrap}
+.btag.ver.ok{background:#e8f6f0; color:#0c6b53}
+.btag.ver.wait{background:#fdf3e2; color:#8a5a08}
+.btag.roof.done{background:#eaf3fb; color:#1c4b8a}
+.btag.roof.wait{background:#fdeceb; color:#a12c22}
+.btag.win.good{background:#e8f6f0; color:#0c6b53}
+.btag.win.mid{background:#fdf3e2; color:#8a5a08}
+.btag.win.worn{background:#fdeceb; color:#a12c22}
+.campus-tip .ct-tags{display:flex; flex-wrap:wrap; gap:3px; margin-top:5px}
+
+/* Level 3 — 존 인스펙터 건축 부재 데이터 */
+.insp-open-wrap{overflow-x:auto; max-width:100%; min-width:0; border:1px solid var(--line); border-radius:8px; -webkit-overflow-scrolling:touch}
+.insp-open-t{width:100%; border-collapse:collapse; font-size:10px; min-width:330px}
+.insp-open-t th{background:#f1f5f9; color:#33475d; font-weight:800; text-align:left; padding:4px 5px; border-bottom:1px solid var(--line); white-space:nowrap; font-size:9.3px}
+.insp-open-t td{padding:4px 5px; border-bottom:1px solid #e8edf3; vertical-align:top; line-height:1.4}
+.insp-open-t tr:last-child td{border-bottom:0}
+.insp-open-t .num{text-align:right; white-space:nowrap}
+.insp-open-t .oid{font-family:'JetBrains Mono',monospace; font-size:9px; font-weight:700; color:#1c4b8a; white-space:nowrap}
+.insp-doclinks{display:flex; flex-wrap:wrap; gap:5px}
+.doc-link{min-height:36px; padding:0 9px; border:1px solid var(--line2); border-radius:7px; background:#fff; color:var(--accent); font-size:10.5px; font-weight:800; cursor:pointer}
+.doc-link:hover{background:#f0f6ff; border-color:#9dc0ef}
+.dossier-act{margin-top:8px}
+.dossier-act .btn{min-height:40px; padding:0 12px; font-size:11.5px}
+.dossier.flash{box-shadow:0 0 0 2px var(--accent), 0 0 0 7px rgba(11,94,215,.14)}
+.dossier{transition:box-shadow .3s}
+@media (max-width:1060px){
+  .passport{order:5}
+  .dossier{order:6}
+  .tools{order:7}
+  .assume{order:8}
+}
+@media (max-width:720px){
+  .pp-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .pp-assembly{grid-template-columns:1fr}
+  .pp-cell b{font-size:11.5px}
+  .pp-hvac-row{flex-direction:column; gap:1px}
+  .pp-hvac-row b{text-align:left}
+  .btn.renew{flex:1 1 100%; min-height:44px}
+  .doc-link{min-height:40px}
+  .insp-open-t{min-width:300px}
+}
+
 /* ── 반응형 ── */
 @media (max-width:1120px){
   .campus-grid{grid-template-columns:minmax(0,1fr) 300px}
@@ -1337,6 +1443,23 @@ button:focus-visible, a:focus-visible{outline:2px solid var(--accent); outline-o
         </div>
       </section>
 
+      <!-- 건물 데이터 패스포트 (Stammdaten) -->
+      <section class="panel passport" id="passportPanel" aria-label="건물 데이터 패스포트">
+        <div class="p-head"><h2>건물 데이터 패스포트 <span class="p-sub">Stammdaten · Building Passport</span></h2><span class="pp-ver" id="ppVer">v2.4</span></div>
+        <p class="pp-meta" id="ppMeta">—</p>
+        <div class="pp-grid" id="ppBasics"></div>
+        <div class="pp-renew" id="ppRenew"></div>
+        <div class="pp-sec-h"><b>외피·창호 일람표</b><span>Window &amp; Envelope Schedule</span></div>
+        <div class="pp-sched-wrap"><table class="pp-sched" id="ppSched" aria-label="방위별 창호 개구부 일람표"></table></div>
+        <p class="pp-note">방위별 개구부 수량·치수·유리/프레임 사양·열관류율(U_w, W/㎡·K)·선형 열교(Ψ_g, W/m·K)·기밀등급(EN 12207, 1등급 최우수)·점검 상태를 건축·외피 문서 기준으로 정리했습니다.</p>
+        <div class="pp-sec-h"><b>지붕·외벽 단열 구성</b><span>Roof &amp; Wall Assembly</span></div>
+        <div class="pp-assembly" id="ppAssembly"></div>
+        <div class="pp-sec-h"><b>설비·열원 정적 제원</b><span>HVAC · Heat source</span></div>
+        <div class="pp-hvac" id="ppHvac"></div>
+        <div class="pp-sec-h"><b>데이터 버전 이력</b><span>Changelog</span></div>
+        <div class="pp-log" id="ppLog"></div>
+      </section>
+
       <!-- 건물 문서함 (Dossier) -->
       <section class="panel dossier" id="dossierPanel" aria-label="건물 문서함">
         <div class="p-head"><h2>건물 문서함 · Dossier</h2><span class="pill" id="dossierCount">—</span></div>
@@ -1510,7 +1633,7 @@ var DEFAULTS = {
   viewMode:'arch', sunSeason:'summer', sunHour:14,
   level:'campus', campus:'feuerbach', bldId:null, floor:1, zone:null,
   metric:'priority', zoneUnit:'total', campusTab:'overview', coords:false, minimap:true,
-  gasPrice:78, elecPrice:187, roiBasis:'extra'
+  gasPrice:78, elecPrice:187, roiBasis:'extra', renewed:''
 };
 
 var state = clone(DEFAULTS);
@@ -1531,7 +1654,7 @@ function lsDel(k){ try { localStorage.removeItem('we.'+k); } catch(e){ STORE_OK=
 /* ── 공유 링크(URL 상태) ── */
 var ORIENT_CODE = { '남':'S', '동':'E', '서':'W', '북':'N' };
 var ORIENT_FROM_CODE = { S:'남', E:'동', W:'서', N:'북', '남':'남', '동':'동', '서':'서', '북':'북' };
-var SHARE_KEYS = ['lv','cp','bg','fl','zn','mt','zu','ct','mm','cbt','bld','floors','w','d','wwr','reg','orient','base','tgt','view','mode','season','hour','face','yaw','pitch','zoom','pp','gp','ep','rb'];
+var SHARE_KEYS = ['lv','cp','bg','fl','zn','mt','zu','ct','mm','cbt','bld','floors','w','d','wwr','reg','orient','base','tgt','view','mode','season','hour','face','yaw','pitch','zoom','pp','gp','ep','rb','rn'];
 var lastSharedUrl = '';
 var urlTimer = 0;
 
@@ -1604,6 +1727,7 @@ function applyShareState(qp){
   if(qp.gp !== undefined && qp.gp !== '') s.gasPrice = clamp(Math.round(num(qp.gp, s.gasPrice)), 10, 2000);
   if(qp.ep !== undefined && qp.ep !== '') s.elecPrice = clamp(Math.round(num(qp.ep, s.elecPrice)), 10, 2000);
   if((v = qp.rb) && /^(extra|total)$/.test(v)) s.roiBasis = v;
+  if(qp.rn !== undefined) s.renewed = sanitizeRenewed(qp.rn);
 
   /* 공유 링크가 있으면 시공 단가도 링크 기준(기본 단가 + pp)으로 초기화해 KPI를 그대로 재현 */
   prices = {};
@@ -1643,6 +1767,7 @@ function buildShareQuery(){
   p.push('mm=' + (state.minimap ? 1 : 0));
   p.push('cbt=' + state.campusTab);
   p.push('rb=' + (state.roiBasis === 'total' ? 'total' : 'extra'));
+  if(state.renewed) p.push('rn=' + encodeURIComponent(state.renewed));
   p.push('gp=' + state.gasPrice);
   p.push('ep=' + state.elecPrice);
   p.push('bld=' + encodeURIComponent(state.preset));
@@ -1722,6 +1847,7 @@ function loadState(){
   r = lsGet('gasPrice'); if(r !== null) s.gasPrice = clamp(Math.round(num(r, s.gasPrice)), 10, 2000);
   r = lsGet('elecPrice'); if(r !== null) s.elecPrice = clamp(Math.round(num(r, s.elecPrice)), 10, 2000);
   if((r = lsGet('roiBasis')) && /^(extra|total)$/.test(r)) s.roiBasis = r;
+  r = lsGet('renewed'); if(r) s.renewed = sanitizeRenewed(r);
   state = s;
   state.face = null;
   state.floor = clamp(state.floor, 1, state.floors);
@@ -3450,7 +3576,8 @@ function renderAll(){
   } else {
     paintBuildingKpis(ev, 520);
     renderComfort(ev);
-    renderDossier();
+    renderPassport(ev);
+    renderDossier(ev);
     if(state.level === 'floor') renderFloorView(ev);
     renderMinimap();
   }
@@ -3470,6 +3597,7 @@ function renderLight(){
   renderComfort(ev);
   updateViewerChrome(ev);
   renderFaceInfo();
+  renderPassport(ev);
   if(state.level === 'floor') renderFloorView(ev);
   renderMinimap();
   requestDraw();
@@ -3491,7 +3619,9 @@ var METRICS = [
   { key:'loss',     label:'창호 열손실',     en:'Loss',     unit:'kWh/년' },
   { key:'save',     label:'절감 잠재력',     en:'Savings',  unit:'원/년' },
   { key:'co2',      label:'CO₂ 배출',        en:'CO₂',      unit:'kg/년' },
-  { key:'priority', label:'개보수 우선순위', en:'Priority', unit:'점' }
+  { key:'priority', label:'개보수 우선순위', en:'Priority', unit:'점' },
+  { key:'age',      label:'외피 노후도',     en:'Age',      unit:'' },
+  { key:'data',     label:'데이터 완비율',   en:'Data',     unit:'' }
 ];
 var METRIC_BY_KEY = {};
 for (var __mi = 0; __mi < METRICS.length; __mi++) METRIC_BY_KEY[METRICS[__mi].key] = METRICS[__mi];
@@ -3626,12 +3756,16 @@ function metricRaw(it, key){
   if(key === 'loss') return it.loss;
   if(key === 'save') return it.save;
   if(key === 'co2') return it.co2;
+  if(key === 'age') return it.age;
+  if(key === 'data') return it.dataScore;
   return it.score;
 }
 function fmtMetricVal(key, v){
   if(key === 'energy' || key === 'save') return fmtWonShort(v) + '/년';
   if(key === 'loss') return fmtKwh(v) + ' kWh/년';
   if(key === 'co2') return fmtCo2(v);
+  if(key === 'age') return Math.round(v) + '년';
+  if(key === 'data') return Math.round(v) + '%';
   return Math.round(v) + '점';
 }
 function fmtMetricShort(key, v){
@@ -3650,6 +3784,8 @@ function fmtMetricShort(key, v){
     if(v >= 1e3) return (v/1e3).toFixed(0) + 't';
     return Math.round(v) + 'kg';
   }
+  if(key === 'age') return Math.round(v) + '년';
+  if(key === 'data') return Math.round(v) + '%';
   return Math.round(v) + '점';
 }
 
@@ -3663,6 +3799,7 @@ function evalCampus(campus){
     var loss = ev.base.qCondH + ev.base.qInfH;
     var it = { b:b, def:def, ev:ev, area:ev.target.floorArea, cost:ev.base.cost, save:ev.saveCost, rate:ev.rate,
                co2:ev.base.co2, loss:loss, extra:ev.extraCost, roi:ev.roi, age:Math.max(0, 2026 - (b.year || 1990)) };
+    it.pending = roofPending(b); it.verText = bldVersionText(b); it.dataScore = bldDataScore(b);
     it.savePerM2 = it.area > 0 ? it.save / it.area : 0;
     it.lossPerM2 = it.area > 0 ? it.loss / it.area : 0;
     items.push(it);
@@ -3884,6 +4021,14 @@ function drawCampusBuilding(g, pj, it, col, hovered, metric){
   g.lineWidth = hovered ? 2.5 : 1.15; g.stroke();
   polys.push(top);
 
+  /* 갱신 대기(Dachsanierung) 건물 모서리 마커 */
+  if(b.roof === 'flat' && !renewalOf(b.id)){
+    var mkx = top[1].x + (cxr - top[1].x) * 0.14, mky = top[1].y + (cyr - top[1].y) * 0.14;
+    g.beginPath(); g.arc(mkx, mky, 4.4, 0, 6.2832);
+    g.fillStyle = '#d98c0b'; g.fill();
+    g.strokeStyle = '#ffffff'; g.lineWidth = 1.4; g.stroke();
+  }
+
   g.save();
   g.textAlign = 'center'; g.textBaseline = 'middle';
   var showVal = (cw.tab === 'metric' || hovered);
@@ -4007,6 +4152,7 @@ function drawCampusScene(){
   for(var oi2=0; oi2<order.length; oi2++){
     var it = order[oi2];
     var t = mx > mn ? (metricRaw(it, metric) - mn) / (mx - mn) : 0.5;
+    if(metric === 'data') t = 1 - t; /* 완비율은 높을수록 양호(녹색) */
     var col = heatRGB(t);
     drawCampusBuilding(g, pj, it, col, cw.hover === it.b.id, metric);
   }
@@ -4028,6 +4174,8 @@ function pickCampusAt(px, py){
 function renderCampusKpis(campus, ce){
   var n = campus.buildings.length;
   var sum = ce.sum;
+  var pendN = 0;
+  for(var pi=0; pi<ce.items.length; pi++) if(ce.items[pi].pending) pendN++;
   ui.kLab1.textContent = '단지 총 연면적';
   ui.kLab2.textContent = '전체 교체 시 연간 절감액';
   ui.kLab3.textContent = '종합 절감률';
@@ -4040,7 +4188,7 @@ function renderCampusKpis(campus, ce){
   /* 슬롯 1 — 단지 총 연면적 */
   ui.kSaveVal.textContent = fmtNum(sum.area);
   ui.kSaveUnit.textContent = '㎡';
-  ui.kSaveSub.textContent = n + '개 동 · 평균 ' + fmtNum(sum.area / Math.max(1, n)) + '㎡/동 · 창호 열손실 ' + fmtKwh(sum.loss) + ' kWh/년';
+  ui.kSaveSub.textContent = n + '개 동 · 평균 ' + fmtNum(sum.area / Math.max(1, n)) + '㎡/동 · 창호 열손실 ' + fmtKwh(sum.loss) + ' kWh/년 · 지붕 갱신 대기 ' + pendN + '동';
 
   /* 슬롯 2 — 전체 교체 시 연간 절감액 */
   var sAbs = Math.abs(sum.save);
@@ -4094,8 +4242,9 @@ function renderCampusChrome(campus, ce){
   }
   if(!isFinite(mn)){ mn = 0; mx = 1; }
   var suf = state.metric === 'priority' ? '' : METRIC_BY_KEY[state.metric].unit;
-  if(ui.mlMin) ui.mlMin.textContent = fmtMetricShort(state.metric, mn) + ' ' + suf;
-  if(ui.mlMax) ui.mlMax.textContent = fmtMetricShort(state.metric, mx) + ' ' + suf;
+  var invLeg = (state.metric === 'data');
+  if(ui.mlMin) ui.mlMin.textContent = (fmtMetricShort(state.metric, invLeg ? mx : mn) + ' ' + suf).trim();
+  if(ui.mlMax) ui.mlMax.textContent = (fmtMetricShort(state.metric, invLeg ? mn : mx) + ' ' + suf).trim();
 
   ui.campusCount.textContent = campus.buildings.length;
   var t3 = '';
@@ -4111,9 +4260,13 @@ function renderCampusChrome(campus, ce){
   var lh = '';
   for(i=0; i<ce.ranked.length; i++){
     var it2 = ce.ranked[i];
+    var rtag = roofTagInfo(it2.b), wtag = winTagInfo(it2.b.base);
     lh += '<button type="button" class="bl-row" data-bld="' + esc(it2.b.id) + '">'
       + '<span class="bl-code">' + esc(it2.b.id) + '</span>'
-      + '<span class="bl-name"><b>' + esc(it2.b.name) + '</b><em>' + it2.b.floors + 'F · ' + fmtArea(it2.area) + '㎡ · ' + esc(byId(it2.b.base).short) + '</em></span>'
+      + '<span class="bl-name"><b>' + esc(it2.b.name) + '</b><em>' + (it2.b.year || '—') + '년 준공 · ' + it2.b.floors + 'F · ' + fmtArea(it2.area) + '㎡ · ' + esc(byId(it2.b.base).short) + '</em>'
+      + '<span class="bl-tags"><span class="btag ver ' + (it2.pending ? 'wait' : 'ok') + '">' + it2.verText + (it2.pending ? ' 갱신대기' : ' 최신') + '</span>'
+      + '<span class="btag roof ' + rtag.cls + '">' + rtag.txt + '</span>'
+      + '<span class="btag win ' + wtag.cls + '">' + wtag.txt + '</span></span></span>'
       + '<span class="bl-val">' + fmtMetricShort(state.metric, metricRaw(it2, state.metric)) + '</span>'
       + '</button>';
   }
@@ -4160,15 +4313,22 @@ function updateCampusHover(e){
 }
 function fillCampusTip(hit){
   var it = hit.it, b = hit.b;
+  var rtag = roofTagInfo(b), wtag = winTagInfo(b.base);
+  var bw = byId(b.base);
   ui.campusHover.innerHTML = '<div class="ct-head"><b class="ct-code">' + esc(b.id) + '</b><span class="ct-use">' + esc(b.use) + '</span></div>'
-    + '<div style="font-weight:700;color:#20354c">' + esc(b.name) + ' · ' + b.floors + 'F · ' + esc(b.orient) + '향 · ' + (b.year || '—') + '년</div>'
+    + '<div style="font-weight:700;color:#20354c">' + esc(b.name) + ' · ' + (b.year || '—') + '년 준공 · 지상 ' + b.floors + 'F' + (bldBasement(b) ? ' / 지하 B' + bldBasement(b) : '') + ' · ' + esc(b.orient) + '향</div>'
+    + '<div class="ct-tags">'
+    + '<span class="btag ver ' + (it.pending ? 'wait' : 'ok') + '">' + it.verText + (it.pending ? ' · 갱신대기' : ' · 최신') + '</span>'
+    + '<span class="btag roof ' + rtag.cls + '">' + rtag.txt + '</span>'
+    + '<span class="btag win ' + wtag.cls + '">' + wtag.txt + '</span>'
+    + '</div>'
     + '<div class="ct-grid">'
-    + '<div><span>연면적</span><b>' + fmtArea(it.area) + '㎡</b></div>'
-    + '<div><span>현재 창호</span><b>' + esc(byId(b.base).short) + '</b></div>'
+    + '<div><span>연면적 · 구조</span><b>' + fmtArea(it.area) + '㎡ · ' + esc(bldStructure(b)) + '</b></div>'
+    + '<div><span>현재 창호 · U</span><b>' + esc(bw.short) + ' · ' + bw.u.toFixed(2) + '</b></div>'
     + '<div><span>연간 창호 열손실</span><b>' + fmtKwh(it.loss) + ' kWh</b></div>'
     + '<div><span>연간 절감액</span><b>' + fmtWonShort(it.save) + '</b></div>'
     + '</div>'
-    + '<div class="ct-go">개보수 우선순위 ' + it.rank + '위 · ' + fmtMetricVal(state.metric, metricRaw(it, state.metric)) + ' · 클릭 → 3D 분석</div>';
+    + '<div class="ct-go">문서 완비 ' + it.dataScore + '% · 다음 정기 갱신 ' + bldDataInfo(b).nextAnnual + '<br>개보수 우선순위 ' + it.rank + '위 · ' + fmtMetricVal(state.metric, metricRaw(it, state.metric)) + ' · 클릭 → 3D 분석</div>';
   cw.hoverTipFor = b.id;
 }
 
@@ -4671,6 +4831,39 @@ function renderInspector(ev, fl){
       + '<div class="cond-row"><i>개선 후</i><div class="cbar"><u class="' + riskClass(m.condTgt) + '" style="width:' + m.condTgt + '%"></u></div><em>' + riskLabel(m.condTgt) + ' ' + m.condTgt + '%</em></div></div>'
     : '<div class="cond-wrap"><div class="cond-top"><b>결로 위험도</b><span>내부 구역 · 외피 비노출</span></div><div class="cond-row"><i>상태</i><em style="flex:1 1 auto;text-align:left;color:#586a7e">결로 위험 없음</em></div></div>';
 
+  /* 건축 부재 데이터 — 창호 개구부 일람 · 외벽/바닥 구조 · 연결 문서 */
+  var bldCtx = currentBldCtx(), bldB = bldCtx.b;
+  var elemBlock = '';
+  if(m.isWindow){
+    var opRows = zoneOpeningSchedule(bldB, fl, z.dir, m.winArea, m.faceLen);
+    var opHtml = '<table class="insp-open-t"><thead><tr><th>개구부 ID</th><th>치수 (m)</th><th class="num">수량</th><th>프레임·실링 점검</th></tr></thead><tbody>';
+    for(i=0;i<opRows.length;i++){
+      var op = opRows[i];
+      opHtml += '<tr><td class="oid">' + esc(op.id) + '</td><td>' + esc(op.dims) + '</td><td class="num">' + op.qty + '개</td>'
+        + '<td><span class="pp-st ' + op.status + '">' + sealShort(op.status) + '</span> ' + esc(op.result) + '</td></tr>';
+    }
+    opHtml += '</tbody></table>';
+    elemBlock += '<div class="insp-sec"><div class="insp-sec-h"><b>창호 개구부 일람</b><span>' + z.dir + '측 · 이 층 ' + opRows.length + '종 · 기밀 ' + m.baseWin.air + '등급 (EN 12207)</span></div>'
+      + '<div class="insp-open-wrap">' + opHtml + '</div></div>';
+  }
+  var wallI = bldWallAssembly(bldB), roofI = bldRoofAssembly(bldB);
+  var isTopI = (fl === bldB.floors && bldB.floors > 1);
+  var structRows = [];
+  if(m.isWindow) structRows.push(['외벽 구조', wallI.sys + ' <em>U ' + wallI.u.toFixed(2) + '</em>']);
+  else structRows.push(['내부 파티션', '경량 석고보드 125 mm <em>차음 STC 45</em>']);
+  structRows.push(['바닥 슬래브', 'RC 180 mm + 마감 50 mm' + (fl === 1 ? ' + 지반 단열 60 mm' : '')]);
+  structRows.push(['천장·상부', isTopI ? (roofI.sys + ' · ' + roofI.insul + ' <em>U ' + roofI.u.toFixed(2) + '</em>') : 'RC 180 mm + 층간 차음재 30 mm']);
+  var stHtml = '';
+  for(i=0;i<structRows.length;i++) stHtml += '<div class="insp-spec-row"><span>' + structRows[i][0] + '</span><b>' + structRows[i][1] + '</b></div>';
+  elemBlock += '<div class="insp-sec"><div class="insp-sec-h"><b>외벽·바닥 구조</b><span>Building Assembly</span></div>' + stHtml + '</div>';
+
+  var docsLinks = [['cad', 'CAD 도면'], ['aufmass', '창호 실측']];
+  if(isTopI) docsLinks.push(['dach', '지붕 상세']); else docsLinks.push(['wartung', '유지관리']);
+  docsLinks.push(['scan', '3D 스캔']);
+  var dlHtml = '';
+  for(i=0;i<docsLinks.length;i++) dlHtml += '<button type="button" class="doc-link" data-act="opendoc" data-doc-id="' + docsLinks[i][0] + '">' + docsLinks[i][1] + ' ↗</button>';
+  elemBlock += '<div class="insp-sec"><div class="insp-sec-h"><b>연결된 건물 문서</b><span>문서함 바로가기</span></div><div class="insp-doclinks">' + dlHtml + '</div></div>';
+
   var pinIds = '';
   for(i=0; i<z.pins.length; i++) pinIds += (i ? ' · ' : '') + z.pins[i].id;
   var html = '<div class="insp-head"><div><span class="insp-kicker">' + esc(kindTxt) + ' · 바닥 ' + fmtArea(m.floorArea) + '㎡' + (pinIds ? ' · ' + esc(pinIds) : '') + '</span><h3>' + esc(z.name) + '</h3></div>'
@@ -4688,6 +4881,7 @@ function renderInspector(ev, fl){
     + '<div class="ig"><span>바닥 면적</span><b>' + fmtArea(m.floorArea) + '<small>㎡</small></b></div>'
     + '</div>'
     + specWin
+    + elemBlock
     + '<div class="insp-sec"><div class="insp-sec-h"><b>24시간 부하 추이</b><span>' + (unitM2 ? 'kWh/㎡·h' : 'kWh/h') + ' · ' + SUN_NAMES[state.sunSeason] + '</span></div>'
     + chartSvg(m, state.zoneUnit, state.sunHour, state.sunSeason) + '</div>'
     + saveBlock
@@ -4815,41 +5009,377 @@ function renderFloorView(ev){
 }
 
 /* =========================================================
+   8-4b. 건물 데이터 패스포트 (Stammdaten) · 외피·창호 일람표 · 자동 버전 갱신
+   ========================================================= */
+var WINDOW_VER = 2.4;
+var DIR_CODE = { '남':'S', '동':'E', '서':'W', '북':'N' };
+var GLASS_FRAME = {
+  al:   { glass:'5 mm 단유리 (투명)', frame:'알루미늄 비단열 (열교 차단재 없음)', psi:0.14 },
+  dg:   { glass:'4+12+4 mm 복층 (공기층)', frame:'알루미늄 단열 프레임', psi:0.10 },
+  lowe: { glass:'5+16Ar+5 mm Low-E 복층', frame:'알루미늄 단열 프레임 (24 mm)', psi:0.07 },
+  tri:  { glass:'5+14Ar+5+14Ar+5 mm Low-E 삼중', frame:'알루미늄·PVC 3중 시스템 (43 mm)', psi:0.04 },
+  bipv: { glass:'5+12Ar+5 mm 전기변색·BIPV', frame:'철골 커튼월 프레임', psi:0.06 }
+};
+
+function bHash(str){
+  var h = 2166136261, i;
+  str = String(str);
+  for(i=0;i<str.length;i++){ h ^= str.charCodeAt(i); h = (h * 16777619) >>> 0; }
+  return h;
+}
+function bPad2(n){ return (n < 10 ? '0' : '') + n; }
+function parseRenewed(str){
+  var out = {}, parts = String(str || '').split('|'), i;
+  for(i=0;i<parts.length;i++){
+    if(!parts[i]) continue;
+    var seg = parts[i].split(':');
+    if(seg.length < 3) continue;
+    if(seg[0] !== 'CUSTOM' && !findCampusBld(seg[0])) continue;
+    var vv = Number(seg[1]); if(!isFinite(vv) || vv < 2.4 || vv > 9) vv = 2.5;
+    var dt = String(seg[2]);
+    var at = dt.replace(/^(\d{4})(\d{2})(\d{2})T(\d{2})(\d{2})$/, '$1-$2-$3 $4:$5');
+    out[seg[0]] = { ver: vv, at: at, raw: dt };
+  }
+  return out;
+}
+function sanitizeRenewed(str){
+  var map = parseRenewed(str), parts = [], k;
+  for(k in map) if(hasOwn(map, k)) parts.push(k + ':' + map[k].ver.toFixed(1) + ':' + map[k].raw);
+  return parts.join('|');
+}
+var _renKey = null, _renMap = {};
+function renewedMap(){
+  var s = (state && state.renewed) ? state.renewed : '';
+  if(_renKey !== s){ _renKey = s; _renMap = parseRenewed(s); }
+  return _renMap;
+}
+function renewalOf(id){ return renewedMap()[id] || null; }
+function bldVersion(b){ var rn = renewalOf(b.id); return rn ? rn.ver : WINDOW_VER; }
+function bldVersionText(b){ return 'v' + bldVersion(b).toFixed(1); }
+function roofPending(b){ return b.roof === 'flat' && !renewalOf(b.id); }
+function roofDone(b){ return b.roof === 'solar' || b.roof === 'green' || !!renewalOf(b.id); }
+function bldDataScore(b){ return roofDone(b) ? 100 : 88; }
+
+function currentBldCtx(){
+  var fb = state.bldId ? findCampusBld(state.bldId) : null;
+  if(fb) return { b:fb.b, campus:fb.campus, synthetic:false };
+  var p = PRESETS[state.preset];
+  var yr = 1998;
+  if(p){ if(p.key === 'apt') yr = 2005; else if(p.key === 'retail') yr = 2010; else if(p.key === 'house') yr = 2018; }
+  return { b:{ id:'CUSTOM', name:presetName(), use:'프리셋 건물', year:yr, roof:'flat', floors:state.floors, w:state.width, d:state.depth, orient:state.orient, wwr:state.wwr, base:state.base, target:state.target, x:0, z:0 }, campus:null, synthetic:true };
+}
+
+function bldStructure(b){
+  var h = bHash(b.id + 'S');
+  if(b.wwr >= 0.56) return '철골 + 알루미늄 커튼월';
+  if(b.floors >= 10) return b.year >= 2000 ? 'RC + 철골 복합 (코어 벽식)' : 'RC 라멘 + 전단벽 코어';
+  if(b.year < 1985) return (h % 2 === 1) ? 'RC 라멘 (내진 보강 2012)' : 'RC 프리캐스트 패널';
+  if(b.year < 2005) return 'RC 라멘 구조';
+  return 'RC + 철골 복합 구조';
+}
+function bldBasement(b){
+  if(b.year < 1980) return b.floors >= 4 ? 1 : 0;
+  if(b.floors >= 5) return 2;
+  if(b.floors >= 3) return 1;
+  return 0;
+}
+function bldDataInfo(b){
+  var seed = bHash(b.id + 'D');
+  var months = [2, 3, 4, 5];
+  var am = months[seed % months.length];
+  var rn = renewalOf(b.id);
+  return {
+    baseDate:'2025-11-18',
+    lastUpdate: rn ? rn.at.slice(0, 10) : '2026-03-15',
+    nextAnnual:'2027-' + bPad2(am) + '-15',
+    scanSource:'NavVis IVION · E57 (' + (2025 - (seed % 2)) + '-11) + BIM IFC 4',
+    annualMonth: am
+  };
+}
+function bldWallAssembly(b){
+  var yr = b.year || 1990;
+  if(yr < 1985) return { sys:'RC 200 mm + 외단열 EPS 60 mm + 석재 마감', insul:'EPS 60 mm', u:0.48, finish:'석재 패널' };
+  if(yr < 2005) return { sys:'RC 200 mm + 외단열 EPS 100 mm + 메탈 패널', insul:'EPS 100 mm', u:0.35, finish:'알루미늄 메탈 패널' };
+  return { sys:'RC 200 mm + 외단열 PIR 120 mm + 복합 패널', insul:'PIR 120 mm', u:0.24, finish:'복합·커튼월 패널' };
+}
+function bldRoofAssembly(b){
+  var rn = renewalOf(b.id);
+  if(b.roof === 'solar') return { sys:'태양광(PV) 일체형 지붕', water:'EPDM 시트 방수 2겹', insul:'경질 우레탄폼(PUR) 140 mm', u:0.16, hist:'2025-08 PV 지붕 준공 · Rev.3', st:'done', stT:'완료', rev:3 };
+  if(b.roof === 'green') return { sys:'녹화(Extensive) 지붕', water:'TPO 시트 방수', insul:'압출법 보온판(XPS) 160 mm', u:0.15, hist:'2024-06 녹화 지붕 준공 · Rev.3', st:'done', stT:'완료', rev:3 };
+  if(rn) return { sys:'평지붕 · Dachsanierung 완료', water:'EPDM 시트 방수 2겹 (신규)', insul:'경질 우레탄폼(PIR) 160 mm', u:0.14, hist:rn.at + ' 지붕 방수·단열 교체 완료 · Rev.3', st:'done', stT:'완료', rev:3 };
+  return { sys:'평지붕 · Dachsanierung 대기', water:'EPDM 시트 방수 2겹 (노후)', insul:'경질 우레탄폼(PUR) 100 mm', u:0.22, hist:'2011-09 방수 부분 보수 · Rev.2 · 완료 보고 대기', st:'wait', stT:'갱신 대기', rev:2 };
+}
+function bldHvac(b, ev){
+  var use = b.use || '';
+  var gfa = ev.base.floorArea;
+  var seed = bHash(b.id + 'H');
+  var type, cool = Math.max(8, Math.round(gfa * 0.065 / 5) * 5), heat = Math.max(8, Math.round(gfa * 0.055 / 5) * 5);
+  if(/데이터/.test(use)){ type = '칠러 2대 (이중화) + 항온항습 AHU'; cool = Math.max(20, Math.round(gfa * 0.16 / 5) * 5); heat = Math.max(10, Math.round(gfa * 0.05 / 5) * 5); }
+  else if(/제조|물류|창고|주차|정비/.test(use)){ type = '가스 복사난방 + 루프탑 AHU'; cool = Math.max(5, Math.round(gfa * 0.03 / 5) * 5); heat = Math.max(10, Math.round(gfa * 0.07 / 5) * 5); }
+  else { type = '가스 응축 보일러 + 냉수 칠러·팬코일 유닛 (FCU)'; }
+  var installed = clamp((b.year || 1990) + 10 + (seed % 6), 1996, 2022);
+  var cycle = 18 + (seed % 4);
+  var rawNext = installed + cycle;
+  return { type:type, cool:cool, heat:heat, installed:installed, age:Math.max(0, 2026 - installed), cycle:cycle, next:rawNext, nextTxt:(rawNext > 2026 ? ('교체 예정 ' + rawNext + '년') : ('교체 기한 ' + rawNext + '년 · ' + (2026 - rawNext) + '년 경과')), vent:'열회수형 환기(HRV 70%) · ' + (/제조|물류|창고/.test(use) ? '자연환기 병행' : '기계환기 ' + CFG.ventAch + ' ACH') };
+}
+function openingModule(b, floorWinArea, faceLen){
+  var spacing = b.wwr >= 0.56 ? 2.0 : (/창고|물류|주차|정비/.test(b.use || '') ? 4.2 : 3.3);
+  var count = Math.max(1, Math.round(faceLen / spacing));
+  var h = b.wwr >= 0.56 ? 2.85 : 1.65;
+  var unit = floorWinArea / count;
+  var wb = unit / h;
+  if(count < 4){
+    var w0 = Math.max(0.6, Math.round(wb / 0.05) * 0.05);
+    return { count:count, h:h, single:true, wA:w0, nA:count, wB:0, nB:0, spacing:spacing };
+  }
+  var nA = Math.ceil(count / 2), nB = count - nA;
+  return { count:count, h:h, single:false,
+    wA:Math.max(0.6, Math.round(wb * 1.1 / 0.05) * 0.05), nA:nA,
+    wB:Math.max(0.6, Math.round(wb * 0.9 / 0.05) * 0.05), nB:nB, spacing:spacing };
+}
+function bldWindowStatus(b, dir){
+  var age = Math.max(0, 2026 - (b.year || 1990));
+  var h = bHash(b.id + '|' + dir + '|W') % 100;
+  if(age >= 38) return h < 40 ? 'seal' : (h < 82 ? 'worn' : 'good');
+  if(age >= 24) return h < 12 ? 'seal' : (h < 46 ? 'worn' : 'good');
+  return h < 3 ? 'seal' : (h < 20 ? 'worn' : 'good');
+}
+function sealShort(st){ return st === 'seal' ? '실링 불량' : (st === 'worn' ? '노후' : '양호'); }
+function sealDetail(st){ return st === 'seal' ? '재시공 필요' : (st === 'worn' ? '보완 권장' : '프레임·실링 정상'); }
+
+function bldWindowSchedule(b, ev){
+  var cmp = compassMap(b.orient), faceOf = {}, k;
+  for(k in cmp) if(hasOwn(cmp, k) && DIR_CODE[cmp[k]]) faceOf[DIR_CODE[cmp[k]]] = k;
+  var dirs = ['N', 'E', 'S', 'W'], out = [], baseW = byId(b.base), gf = GLASS_FRAME[baseW.id] || GLASS_FRAME.al;
+  for(var i=0;i<dirs.length;i++){
+    var d = dirs[i], fk = faceOf[d];
+    if(!fk) continue;
+    var ff = ev.base.faces[fk];
+    var mod = openingModule(b, ff.winArea / b.floors, ff.len);
+    var st = bldWindowStatus(b, d);
+    out.push({
+      dir: d, face: fk, len: ff.len, winArea: ff.winArea, u: baseW.u, psi: gf.psi, air: baseW.air,
+      glass: gf.glass, frame: gf.frame, status: st, statusT: sealShort(st),
+      rows: mod.single
+        ? [{ id:'W-' + d + '-A', dims: mod.wA.toFixed(2) + ' × ' + mod.h.toFixed(2), n:mod.nA * b.floors, perFloor:mod.nA }]
+        : [{ id:'W-' + d + '-A', dims: mod.wA.toFixed(2) + ' × ' + mod.h.toFixed(2), n:mod.nA * b.floors, perFloor:mod.nA },
+           { id:'W-' + d + '-B', dims: mod.wB.toFixed(2) + ' × ' + mod.h.toFixed(2), n:mod.nB * b.floors, perFloor:mod.nB }]
+    });
+  }
+  return out;
+}
+
+function zoneOpeningSchedule(b, fl, dir, zoneWinArea, faceLen){
+  var mod = openingModule(b, zoneWinArea, faceLen);
+  var st = bldWindowStatus(b, dir);
+  var out = [];
+  if(mod.single){
+    out.push({ id:'W-' + dir + '-' + fl + 'F-A', dims:mod.wA.toFixed(2) + ' × ' + mod.h.toFixed(2) + ' m', qty:mod.nA, area:mod.nA * mod.wA * mod.h, status:st, result:sealDetail(st) });
+  } else {
+    out.push({ id:'W-' + dir + '-' + fl + 'F-A', dims:mod.wA.toFixed(2) + ' × ' + mod.h.toFixed(2) + ' m', qty:mod.nA, area:mod.nA * mod.wA * mod.h, status:st, result:sealDetail(st) });
+    var st2 = (st === 'seal') ? 'worn' : 'good';
+    out.push({ id:'W-' + dir + '-' + fl + 'F-B', dims:mod.wB.toFixed(2) + ' × ' + mod.h.toFixed(2) + ' m', qty:mod.nB, area:mod.nB * mod.wB * mod.h, status:st2, result:sealDetail(st2) });
+  }
+  return out;
+}
+
+function bldChangelog(b){
+  var rn = renewalOf(b.id), list = [];
+  if(rn) list.push({ ver:'v' + rn.ver.toFixed(1), date:rn.at, txt:'Dachsanierung 완료 보고 등록 → 지붕 상세 Rev.3 · 버전 자동 갱신', auto:true });
+  list.push({ ver:'v2.4', date:'2026-03-15', txt:'연례 정기 데이터 갱신 · Energieausweis 2024·외피 문서 재검증' });
+  list.push({ ver:'v2.3', date:'2025-11-18', txt:'NavVis IVION 3D 스캔·E57 측량 반영 · 3D 좌표계 갱신' });
+  list.push({ ver:'v2.2', date:'2025-03-20', txt:'BIM IFC 4 모델 갱신 · 창호 일람표 대조' });
+  return list;
+}
+
+function passportFor(ev){
+  ev = ev || evaluate(state);
+  var ctx = currentBldCtx(), b = ctx.b;
+  var info = bldDataInfo(b), rn = renewalOf(b.id);
+  var roof = bldRoofAssembly(b), wall = bldWallAssembly(b), hvac = bldHvac(b, ev);
+  var pending = roofPending(b);
+  return {
+    ctx:ctx, b:b, info:info, rn:rn, sched:bldWindowSchedule(b, ev), roof:roof, wall:wall, hvac:hvac,
+    pending:pending, ver:bldVersion(b), verText:bldVersionText(b), lastUpdate:info.lastUpdate,
+    year:(b.year || 1995), age:Math.max(0, 2026 - (b.year || 1995)), structure:bldStructure(b),
+    below:bldBasement(b), floorHeight:CFG.floorHeight, clearHeight:(CFG.floorHeight - 0.3).toFixed(1),
+    gfa:ev.base.floorArea, envelope:ev.base.aFacade, roofArea:ev.base.roofArea, wwr:b.wwr, aWin:ev.base.aWin,
+    scanSource:info.scanSource, baseDate:info.baseDate, nextAnnual:info.nextAnnual,
+    dataScore:bldDataScore(b), baseWin:byId(b.base),
+    project: pending ? 'Dachsanierung (지붕 방수·단열 교체)' : null,
+    changelog: bldChangelog(b)
+  };
+}
+
+function roofTagInfo(b){
+  if(b.roof === 'solar') return { cls:'done', txt:'PV 지붕' };
+  if(b.roof === 'green') return { cls:'done', txt:'녹화 지붕' };
+  return renewalOf(b.id) ? { cls:'done', txt:'지붕 완료' } : { cls:'wait', txt:'지붕 갱신대기' };
+}
+function winTagInfo(bid){
+  var w = byId(bid);
+  if(w.id === 'al') return { cls:'worn', txt:'창호 노후' };
+  if(w.id === 'dg') return { cls:'mid', txt:'창호 보통' };
+  return { cls:'good', txt:'창호 양호' };
+}
+
+function renderPassport(ev){
+  if(!ui.passportPanel || !ui.ppBasics) return;
+  var pp = passportFor(ev);
+  var b = pp.b, i;
+  ui.ppVer.textContent = pp.verText + (pp.pending ? ' · 갱신 대기' : ' · 최신');
+  ui.ppVer.className = 'pp-ver ' + (pp.pending ? 'wait' : 'ok');
+  ui.ppMeta.innerHTML = '<b>' + esc(b.id) + ' ' + esc(b.name) + '</b> · ' + esc(pp.structure) + ' · ' + pp.year + '년 준공 (건령 ' + pp.age + '년)<br>데이터 기준일 ' + esc(pp.baseDate) + ' · 최근 갱신 ' + esc(pp.lastUpdate) + ' · 스캔 출처 ' + esc(pp.scanSource) + ' · 다음 연례 정기 갱신 <b>' + esc(pp.nextAnnual) + '</b>';
+
+  var cells = [
+    ['준공연도', pp.year + '년', '건령 ' + pp.age + '년'],
+    ['구조형식', pp.structure, b.use ? esc(b.use) : ''],
+    ['층수', '지상 ' + b.floors + 'F' + (pp.below ? ' / 지하 B' + pp.below : ' / 지하 없음'), '층고 ' + pp.floorHeight.toFixed(1) + ' m · 천장고 ' + pp.clearHeight + ' m'],
+    ['연면적 (GFA)', fmtNum(pp.gfa) + '㎡', '외피 ' + fmtNum(pp.envelope) + '㎡'],
+    ['지붕면적', fmtNum(pp.roofArea) + '㎡', '창면적비 WWR ' + Math.round(pp.wwr * 100) + '%'],
+    ['데이터 버전', pp.verText, pp.pending ? '다음 갱신 ' + pp.nextAnnual : '최신 · 다음 ' + pp.nextAnnual],
+    ['문서 완비율', pp.dataScore + '%', pp.pending ? 'Dachsanierung 1건 갱신 대기' : '8 / 8 문서 최신'],
+    ['데이터 기준일', pp.baseDate, '최근 갱신 ' + pp.lastUpdate]
+  ];
+  var h = '';
+  for(i=0;i<cells.length;i++){
+    h += '<div class="pp-cell"><span>' + cells[i][0] + '</span><b>' + cells[i][1] + '</b>' + (cells[i][2] ? '<em>' + cells[i][2] + '</em>' : '') + '</div>';
+  }
+  ui.ppBasics.innerHTML = h;
+
+  if(pp.pending){
+    ui.ppRenew.innerHTML = '<div class="pp-renew-box wait">'
+      + '<div class="pp-renew-tx"><b>갱신 대기 프로젝트 · ' + esc(pp.project) + '</b>'
+      + '<em>공사 완료 보고를 등록하면 지붕 상세 Rev.3 · 문서함 · 건물 데이터 버전(' + pp.verText + ' → v2.5)이 즉시 자동 갱신됩니다.</em></div>'
+      + '<button type="button" class="btn renew" data-act="renew" data-bld="' + esc(b.id) + '">공사 완료 보고 → 데이터 v2.5 자동 갱신</button>'
+      + '</div>';
+  } else {
+    var doneTxt = pp.rn ? ('Dachsanierung 완료 보고 등록 · ' + esc(pp.rn.at) + ' 자동 갱신 완료 (지붕 단열 PIR 160 mm · U 0.14)') :
+      (b.roof === 'solar' ? '지붕 태양광(PV) 준공 완료 · 갱신 대기 프로젝트 없음' : (b.roof === 'green' ? '지붕 녹화 준공 완료 · 갱신 대기 프로젝트 없음' : '갱신 대기 프로젝트 없음'));
+    ui.ppRenew.innerHTML = '<div class="pp-renew-box done"><div class="pp-renew-tx"><b>✓ ' + doneTxt + '</b>'
+      + '<em>데이터 최신 상태 · 다음 연례 정기 갱신 ' + esc(pp.nextAnnual) + '</em></div>'
+      + (pp.rn ? '<button type="button" class="pp-undo" data-act="unrenew" data-bld="' + esc(b.id) + '">갱신 기록 되돌리기</button>' : '')
+      + '</div>';
+  }
+
+  var sh = '<thead><tr><th>방위</th><th>개구부 (치수 m · 수량)</th><th class="num">창면적</th><th>유리 · 프레임 사양</th><th>성능 U_w · Ψ_g · 기밀</th><th>점검</th></tr></thead><tbody>';
+  for(i=0;i<pp.sched.length;i++){
+    var s = pp.sched[i], rowTxt = '';
+    for(var r=0;r<s.rows.length;r++){
+      rowTxt += (r ? '<br>' : '') + '<span class="op-id">' + esc(s.rows[r].id) + '</span> ' + esc(s.rows[r].dims) + ' × ' + s.rows[r].n + '개 <em>(' + s.rows[r].perFloor + '/층)</em>';
+    }
+    var share = pp.aWin > 0 ? Math.round(s.winArea / pp.aWin * 100) : 0;
+    sh += '<tr><td class="dir">' + s.dir + '</td><td>' + rowTxt + '</td>'
+      + '<td class="num">' + fmtArea(s.winArea) + '㎡<br><em>전체의 ' + share + '%</em></td>'
+      + '<td>' + esc(s.glass) + '<br><em>' + esc(s.frame) + '</em></td>'
+      + '<td class="perf">U ' + s.u.toFixed(2) + '<br>Ψ ' + s.psi.toFixed(2) + '<br>EN 12207 ' + s.air + '등급</td>'
+      + '<td><span class="pp-st ' + s.status + '">' + esc(s.statusT) + '</span></td></tr>';
+  }
+  sh += '</tbody>';
+  ui.ppSched.innerHTML = sh;
+
+  ui.ppAssembly.innerHTML =
+    '<div class="pp-asm"><h4>지붕 단열 구성 <span class="pp-st ' + (pp.roof.st === 'wait' ? 'worn' : 'good') + '">' + esc(pp.roof.stT) + '</span></h4>'
+    + '<p><b>' + esc(pp.roof.sys) + '</b><br>방수 ' + esc(pp.roof.water) + ' · 단열 ' + esc(pp.roof.insul) + ' · <b>U ' + pp.roof.u.toFixed(2) + '</b></p>'
+    + '<p class="pp-asm-h">최근 이력: ' + esc(pp.roof.hist) + '</p></div>'
+    + '<div class="pp-asm"><h4>외벽 단열 구성</h4>'
+    + '<p>' + esc(pp.wall.sys) + ' · <b>U ' + pp.wall.u.toFixed(2) + '</b><br>마감 ' + esc(pp.wall.finish) + ' · 외피면적 ' + fmtNum(pp.envelope) + '㎡</p>'
+    + '<p class="pp-asm-h">외벽 창면적비 WWR ' + Math.round(pp.wwr * 100) + '% (창면적 ' + fmtArea(pp.aWin) + '㎡)</p></div>';
+
+  ui.ppHvac.innerHTML = '<div class="pp-hvac-box">'
+    + '<div class="pp-hvac-row"><span>열원 · 공조 시스템</span><b>' + esc(pp.hvac.type) + '</b></div>'
+    + '<div class="pp-hvac-row"><span>설비 용량 (정적 제원)</span><b>난방 ' + fmtNum(pp.hvac.heat) + ' kW · 냉방 ' + fmtNum(pp.hvac.cool) + ' kW</b></div>'
+    + '<div class="pp-hvac-row"><span>설치 · 연식</span><b>' + pp.hvac.installed + '년 (' + pp.hvac.age + '년 경과) · 교체 주기 ' + pp.hvac.cycle + '년 · ' + pp.hvac.nextTxt + '</b></div>'
+    + '<div class="pp-hvac-row"><span>환기</span><b>' + esc(pp.hvac.vent) + '</b></div>'
+    + '<p class="pp-note">실시간 전력·운전 계측이 아닌 준공 도서·설비 대장 기반 정적 제원입니다. 에너지 개략 계산은 표준 외피 U(외벽 ' + CFG.wallU + ' · 지붕 ' + CFG.roofU + ') 기준입니다.</p></div>';
+
+  var lg = '';
+  for(i=0;i<pp.changelog.length;i++){
+    var c = pp.changelog[i];
+    lg += '<div class="pp-log-row' + (c.auto ? ' auto' : '') + '"><span class="v">' + esc(c.ver) + '</span><em>' + esc(c.date) + '</em><span>' + esc(c.txt) + (c.auto ? ' <b class="auto-tag">AUTO</b>' : '') + '</span></div>';
+  }
+  ui.ppLog.innerHTML = lg;
+}
+
+function doRenew(bid){
+  var ctx = currentBldCtx();
+  var fb = (bid === 'CUSTOM') ? null : findCampusBld(bid);
+  var b = fb ? fb.b : (ctx.b.id === 'CUSTOM' ? ctx.b : null);
+  if(!b){ toast('갱신할 건물을 찾을 수 없습니다.'); return; }
+  if(!roofPending(b)) return;
+  var now = new Date();
+  var raw = now.getFullYear() + bPad2(now.getMonth()+1) + bPad2(now.getDate()) + 'T' + bPad2(now.getHours()) + bPad2(now.getMinutes());
+  var prevVer = bldVersion(b);
+  var nextVer = Math.round((prevVer + 0.1) * 10) / 10;
+  var cur = [], parts = state.renewed ? state.renewed.split('|') : [];
+  for(var i=0;i<parts.length;i++){ if(parts[i] && parts[i].split(':')[0] !== b.id) cur.push(parts[i]); }
+  cur.push(b.id + ':' + nextVer.toFixed(1) + ':' + raw);
+  setState({ renewed: cur.join('|') });
+  var at = now.getFullYear() + '-' + bPad2(now.getMonth()+1) + '-' + bPad2(now.getDate()) + ' ' + bPad2(now.getHours()) + ':' + bPad2(now.getMinutes());
+  toast('Dachsanierung 완료 보고 등록 · ' + b.id + ' 데이터 v' + prevVer.toFixed(1) + ' → v' + nextVer.toFixed(1) + ' 자동 갱신 (' + at + ')');
+}
+function undoRenew(bid){
+  var parts = state.renewed ? state.renewed.split('|') : [], out = [];
+  for(var i=0;i<parts.length;i++){ if(parts[i] && parts[i].split(':')[0] !== bid) out.push(parts[i]); }
+  setState({ renewed: out.join('|') });
+  toast('갱신 기록을 되돌렸습니다 · ' + bid + ' 데이터 v2.4');
+}
+function openDossierDoc(did){
+  dossierState.cat = '전체';
+  dossierState.sel = did;
+  setState({ level:'building' });
+  renderDossier();
+  setTimeout(function(){
+    if(ui.dossierPanel && ui.dossierPanel.scrollIntoView){
+      try { ui.dossierPanel.scrollIntoView({ behavior:'smooth', block:'center' }); } catch(e){ try { ui.dossierPanel.scrollIntoView(); } catch(e2){} }
+    }
+    if(ui.dossierPanel){
+      ui.dossierPanel.classList.add('flash');
+      setTimeout(function(){ ui.dossierPanel.classList.remove('flash'); }, 1500);
+    }
+  }, 70);
+  toast('건물 문서함 · 연결 문서를 열었습니다');
+}
+
+/* =========================================================
    8-5. 건물 문서함 (Dossier) — 건축·외피·문서 데이터 중심
    ========================================================= */
 var dossierState = { cat:'전체', sel:null };
 var DOC_CATS = ['전체', '행정·허가', '도면·모델', '지붕·외피', '관리·유지', '에너지·창호'];
 function dossierDocs(){
-  var fb = state.bldId ? findCampusBld(state.bldId) : null;
-  var b = fb ? fb.b : { id:'BLD', name:presetName(), year:1995, roof:'flat', floors:state.floors };
+  var ctx = currentBldCtx();
+  var b = ctx.b;
   var fl = state.floors;
-  var roofDone = (b.roof === 'solar' || b.roof === 'green');
+  var done = roofDone(b);
+  var rn = renewalOf(b.id);
   return [
-    { cat:'행정·허가', name:'Baugenehmigung (건축허가증)', meta:'PDF · Rev. ' + (b.year || 1995) + ' · 최초 승인', st:'ok', stT:'최신',
+    { id:'baugenehmigung', cat:'행정·허가', name:'Baugenehmigung (건축허가증)', meta:'PDF · Rev. ' + (b.year || 1995) + ' · 최초 승인', st:'ok', stT:'최신',
       note:'건축 허가 및 용도 변경 이력 원문입니다. 행정 문서는 발급·변경 시에만 갱신됩니다.' },
-    { cat:'행정·허가', name:'Energieausweis (에너지 성적서)', meta:'PDF · 2024-09 · 유효기간 10년', st:'ok', stT:'최신',
+    { id:'energieausweis', cat:'행정·허가', name:'Energieausweis (에너지 성적서)', meta:'PDF · 2024-09 · 유효기간 10년', st:'ok', stT:'최신',
       note:'건물 에너지 등급 및 외피 성능 기준값. 현재 창호 시나리오의 기준 데이터로 연결됩니다.' },
-    { cat:'도면·모델', name:'Grundriss CAD (1F–' + fl + 'F)', meta:'DWG · IFC · 2025-03', st:'ok', stT:'최신',
-      note:'층별 CAD 평면도. Level 3 평면도 뷰의 기준 도면입니다.' },
-    { cat:'도면·모델', name:'3D Scan (NavVis · E57)', meta:'E57 · 2025-11 · 1–' + fl + 'F', st:'ok', stT:'최신',
+    { id:'cad', cat:'도면·모델', name:'Grundriss CAD (1F–' + fl + 'F)', meta:'DWG · IFC · 2025-03', st:'ok', stT:'최신',
+      note:'층별 CAD 평면도. Level 3 평면도 뷰의 기준 도면이며 존·개구부 일람과 연결됩니다.' },
+    { id:'scan', cat:'도면·모델', name:'3D Scan (NavVis · E57)', meta:'E57 · 2025-11 · 1–' + fl + 'F', st:'ok', stT:'최신',
       note:'실내 3D 스캔 점군. 3D 좌표(x, y, z m) 및 미니맵 기준 좌표계와 연동됩니다.' },
-    { cat:'지붕·외피', name:'Dachsanierung Protokoll (지붕 상세)', meta: roofDone ? 'PDF · 2026-08 완료 · Rev. 3' : 'PDF · 시공 완료 보고 대기', st: roofDone ? 'ok' : 'wait', stT: roofDone ? '최신' : '갱신 대기',
-      note: roofDone ? '지붕 공사(태양광·녹화 포함) 완료 보고 등록 시 새 버전으로 자동 갱신되었습니다.' : '지붕공사 완료 보고가 등록되면 도면·모델·지표가 자동으로 새 버전으로 갱신됩니다.' },
-    { cat:'관리·유지', name:'Wartungsplan Fassade & Fenster', meta:'XLSX · 2026-01 · 연간 계획', st:'ok', stT:'최신',
-      note:'외피·창호 유지관리 점검 주기와 담당자, 결로·누수 점검 이력입니다.' },
-    { cat:'관리·유지', name:'Fensteraufmaß (창호 실측)', meta:'PDF · 2026-10 · ' + fl + 'F', st:'ok', stT:'최신',
-      note:'창호 치수 실측값과 기밀등급. 창호 교체 견적의 기준 물량입니다.' },
-    { cat:'에너지·창호', name:'U-Wert Nachweis · Förderung', meta:'PDF · 2026-11 · 검토 중', st:'review', stT:'검토 중',
+    { id:'dach', cat:'지붕·외피', name:'Dachsanierung Protokoll (지붕 상세)', meta: done ? ('PDF · ' + (rn ? rn.at.slice(0,10) + ' 완료 보고' : '2026-08 완료') + ' · Rev.3') : 'PDF · 시공 완료 보고 대기 · Rev.2', st: done ? 'ok' : 'wait', stT: done ? '최신' : '갱신 대기', act: done ? null : 'renew', bld: b.id,
+      note: done ? ('지붕 공사(방수·단열' + (b.roof === 'solar' ? '·태양광' : (b.roof === 'green' ? '·녹화' : '')) + ') 완료 보고 등록 시 새 버전(v' + (rn ? rn.ver.toFixed(1) : '2.4') + ')으로 자동 갱신되었습니다.') : '지붕공사(Dachsanierung) 완료 보고가 등록되면 지붕 상세 Rev.3 · 문서함 · 건물 데이터 버전(v2.4 → v2.5)이 자동으로 갱신됩니다.' },
+    { id:'wartung', cat:'관리·유지', name:'Wartungsplan Fassade & Fenster', meta:'XLSX · 2026-01 · 연간 계획', st:'ok', stT:'최신',
+      note:'외피·창호 유지관리 점검 주기와 담당자, 결로·누수·실링 점검 이력입니다.' },
+    { id:'aufmass', cat:'관리·유지', name:'Fensteraufmaß (창호 실측)', meta:'PDF · 2026-10 · ' + fl + 'F', st:'ok', stT:'최신',
+      note:'창호 치수 실측값과 기밀등급(EN 12207). 창호 교체 견적의 기준 물량입니다.' },
+    { id:'energie', cat:'에너지·창호', name:'U-Wert Nachweis · Förderung', meta:'PDF · 2026-11 · 검토 중', st:'review', stT:'검토 중',
       note:'개선 창호 U값·SHGC 산정 근거와 보조금(Förderung) 신청 검토 문서입니다.' }
   ];
 }
-function renderDossier(){
+function renderDossier(ev){
   if(!ui.dossierList) return;
+  ev = ev || evaluate(state);
   var docs = dossierDocs(), i;
-  var fb = state.bldId ? findCampusBld(state.bldId) : null;
-  var nm = fb ? (fb.campus.name + ' · ' + fb.b.id + ' ' + fb.b.name) : (presetName() + ' (건물 프리셋)');
-  ui.dossierMeta.textContent = nm + ' · 건축·외피·문서 데이터 중심 (실시간 전력 계측은 범위 외) · 정기 갱신 연 1회 + 지붕·외피 공사 완료 시 자동 버전 갱신';
-  ui.dossierCount.textContent = '문서 ' + docs.length + '건 · 자동 갱신';
+  var ctx = currentBldCtx(), b = ctx.b;
+  var pp = passportFor(ev);
+  var nm = ctx.campus ? (ctx.campus.name + ' · ' + b.id + ' ' + b.name) : (presetName() + ' (건물 프리셋)');
+  ui.dossierMeta.textContent = nm + ' · 데이터 ' + pp.verText + (pp.pending ? ' (갱신 대기 1건)' : ' (최신)') + ' · 건축·외피·문서 데이터 중심 (실시간 전력 계측은 범위 외) · 정기 갱신 연 1회 + 지붕·외피 공사 완료 시 자동 버전 갱신';
+  ui.dossierCount.textContent = '문서 ' + docs.length + '건 · ' + (pp.pending ? '갱신 대기 1' : '자동 갱신');
   var th = '';
   for(i=0; i<DOC_CATS.length; i++){
     th += '<button type="button" data-cat="' + esc(DOC_CATS[i]) + '" class="' + (dossierState.cat === DOC_CATS[i] ? 'on' : '') + '">' + esc(DOC_CATS[i]) + '</button>';
@@ -4859,18 +5389,19 @@ function renderDossier(){
   for(i=0; i<docs.length; i++){
     var d = docs[i];
     if(dossierState.cat !== '전체' && d.cat !== dossierState.cat) continue;
-    var sel = (dossierState.sel === d.name);
+    var sel = (dossierState.sel === d.id);
     var fmtTxt = /PDF/.test(d.meta) ? 'PDF' : (/DWG|IFC/.test(d.meta) ? 'CAD' : (/XLSX/.test(d.meta) ? 'XLS' : '3D'));
-    lh += '<button type="button" class="doc' + (sel ? ' sel' : '') + '" data-doc="' + esc(d.name) + '">'
+    lh += '<button type="button" class="doc' + (sel ? ' sel' : '') + '" data-doc-id="' + esc(d.id) + '" data-doc="' + esc(d.name) + '">'
       + '<span class="doc-ic" aria-hidden="true">' + fmtTxt + '</span>'
       + '<span class="doc-body"><b>' + esc(d.name) + '</b><em>' + esc(d.cat) + ' · ' + esc(d.meta) + '</em></span>'
       + '<span class="doc-st ' + d.st + '">' + esc(d.stT) + '</span></button>';
   }
   ui.dossierList.innerHTML = lh || '<div class="scn-empty">이 분류의 문서가 없습니다.</div>';
   var cur = null;
-  for(i=0; i<docs.length; i++) if(docs[i].name === dossierState.sel) cur = docs[i];
+  for(i=0; i<docs.length; i++) if(docs[i].id === dossierState.sel) cur = docs[i];
   if(cur){
-    ui.dossierDetail.innerHTML = '<b>' + esc(cur.name) + '</b> · ' + esc(cur.meta) + '<br>' + esc(cur.note);
+    ui.dossierDetail.innerHTML = '<b>' + esc(cur.name) + '</b> · ' + esc(cur.meta) + '<br>' + esc(cur.note)
+      + (cur.act === 'renew' ? '<div class="dossier-act"><button type="button" class="btn renew" data-act="renew" data-bld="' + esc(cur.bld) + '">공사 완료 보고 → 건물 데이터 v2.5 자동 갱신</button></div>' : '');
   } else {
     ui.dossierDetail.innerHTML = '문서를 누르면 상세가 표시됩니다. 문서함은 행정·허가 / 도면·모델 / 지붕·외피 / 관리·유지 / 에너지·창호로 분류됩니다.';
   }
@@ -5078,6 +5609,10 @@ function bindTwinUI(){
       setState(p);
       if(f) ensureFaceVisible(f);
     }
+    else if(act === 'opendoc'){
+      var did = ab.getAttribute('data-doc-id');
+      if(did) openDossierDoc(did);
+    }
   });
 
   /* 문서함 */
@@ -5088,11 +5623,22 @@ function bindTwinUI(){
     renderDossier();
   });
   ui.dossierList.addEventListener('click', function(e){
-    var b = e.target.closest ? e.target.closest('button[data-doc]') : null;
+    var b = e.target.closest ? e.target.closest('button[data-doc-id]') : null;
     if(!b) return;
-    dossierState.sel = b.getAttribute('data-doc');
+    dossierState.sel = b.getAttribute('data-doc-id');
     renderDossier();
   });
+  /* 건물 데이터 자동 버전 갱신 (패스포트·문서함 공통) */
+  function onRenewClick(e){
+    var b = e.target.closest ? e.target.closest('button[data-act]') : null;
+    if(!b) return;
+    var act = b.getAttribute('data-act');
+    var bid = b.getAttribute('data-bld') || state.bldId || 'CUSTOM';
+    if(act === 'renew') doRenew(bid);
+    else if(act === 'unrenew') undoRenew(bid);
+  }
+  ui.passportPanel.addEventListener('click', onRenewClick);
+  ui.dossierDetail.addEventListener('click', onRenewClick);
 }
 
 /* =========================================================
@@ -5351,6 +5897,9 @@ function buildReport(){
   L.push('■ 건물 조건');
   L.push('- 유형: ' + presetName() + ' · ' + state.floors + '층 · ' + state.width + '×' + state.depth + 'm · WWR ' + Math.round(state.wwr*100) + '% · ' + state.orient + '향');
   L.push('- 지역: ' + R.name + ' (' + R.zone + ') · 연면적 ' + fmtArea(ev.target.floorArea) + '㎡ · 창면적 ' + fmtArea(ev.target.aWin) + '㎡');
+  var ppRep = passportFor(ev);
+  L.push('- 데이터 패스포트: ' + ppRep.verText + ' (' + (ppRep.pending ? '갱신 대기 · ' + ppRep.project : '최신') + ') · ' + ppRep.year + '년 준공 · ' + ppRep.structure + ' · 지상 ' + state.floors + 'F' + (ppRep.below ? ' / 지하 B' + ppRep.below : '') + ' · 외피 ' + fmtArea(ppRep.envelope) + '㎡ · 지붕 ' + fmtArea(ppRep.roofArea) + '㎡ · 문서 완비율 ' + ppRep.dataScore + '%');
+  L.push('- 데이터 기준일 ' + ppRep.baseDate + ' · 스캔 ' + ppRep.scanSource + ' · 다음 연례 정기 갱신 ' + ppRep.nextAnnual);
   L.push('- 에너지 요금: 도시가스 ' + nf.format(state.gasPrice) + '원/kWh · 전기 ' + nf.format(state.elecPrice) + '원/kWh');
   L.push('');
   L.push('■ 창호 비교 (교체 전 → 후)');
@@ -5533,6 +6082,7 @@ function buildPrintHTML(ev){
   var roiCost = ev.roiBasis === 'total' ? ev.installCost : ev.extraCost;
   var roiLabel = ev.roiBasis === 'total' ? '전체 시공비' : '기준 대비 추가 투자';
   var modeName = b.viewMode === 'arch' ? '건축 실물' : (b.viewMode === 'ir' ? '열화상 IR' : '일사·열류');
+  var ppP = passportFor(ev);
   var viewName = b.view === 'base' ? '기준 창호' : '개선 창호';
 
   var chg = function(baseV, tgtV){
@@ -5590,6 +6140,8 @@ function buildPrintHTML(ev){
     + '<tr><th>규모</th><td>' + b.width + ' × ' + b.depth + ' m · 연면적 ' + fmtArea(ev.target.floorArea) + '㎡</td></tr>'
     + '<tr><th>창면적 · WWR</th><td>' + fmtArea(ev.target.aWin) + '㎡ · ' + Math.round(b.wwr*100) + '%</td></tr>'
     + '<tr><th>지역 · 주향</th><td>' + R.zone + '(' + R.name + ') · ' + b.orient + '향 · HDD ' + fmtNum(R.hdd) + '</td></tr>'
+    + '<tr><th>건축 제원</th><td>' + ppP.year + '년 준공 · ' + esc(ppP.structure) + ' · 지상 ' + b.floors + 'F' + (ppP.below ? ' / 지하 B' + ppP.below : '') + ' · 층고 ' + ppP.floorHeight.toFixed(1) + ' m · 외피 ' + fmtArea(ppP.envelope) + '㎡</td></tr>'
+    + '<tr><th>데이터 패스포트</th><td>' + ppP.verText + ' (' + (ppP.pending ? '갱신 대기' : '최신') + ') · 스캔 ' + esc(ppP.scanSource) + ' · 다음 정기 갱신 ' + ppP.nextAnnual + '</td></tr>'
     + '<tr><th>에너지 요금</th><td>도시가스 ' + nf.format(b.gasPrice) + '원/kWh · 전기 ' + nf.format(b.elecPrice) + '원/kWh</td></tr>'
     + '</tbody></table></div>';
   h += '</div>';
@@ -5693,6 +6245,7 @@ function setState(patch){
     if(hasOwn(p, k) && state[k] !== p[k]){
       state[k] = p[k];
       if(k !== 'face' && k !== 'view') lsSet(k, p[k]);
+      if(k === 'renewed'){ campusEvalCache = null; cw.hoverTipFor = null; }
     }
   }
   if(patch.preset === undefined && (p.floors !== undefined || p.width !== undefined || p.depth !== undefined || p.wwr !== undefined)){
@@ -6001,6 +6554,7 @@ function buildAssume(){
     + 'U·SHGC·VLT·시공단가는 국내 실무 참고값이며 실제 견적은 층고·철거·양중 조건에 따라 달라집니다.</p>'
     + '<p><b>지역별 기본 단가</b> 독일 Stuttgart-Feuerbach(HDD 3,450 · CDD 360 · 일사계수 0.84)는 도시가스 165원(€0.11)·전력 480원(€0.32)/kWh(1€=1,500원 환산, CO₂ 0.201·0.380 kg/kWh), 국내 4개 지역은 가스 78원·전력 187원/kWh을 기본값으로 쓰며, <b>건물 조건의 에너지 요금 입력</b>으로 바로 바꿀 수 있습니다.</p>'
     + '<p><b>캠퍼스 디지털 트윈</b> Level 1 단지는 마스터플랜 동 번호·배치를 반영한 예시 시나리오이며 모든 동에 동일 계산 엔진(analyze)을 적용합니다. 개보수 우선순위는 면적당 절감액 50% · 면적당 창호 열손실 30% · 노후도 20%를 0~100점으로 정규화한 값입니다. Level 3 존별 부하는 24시간 대표일 프로파일을 연간 부하에 맞춰 보정한 개략치입니다.</p>'
+    + '<p><b>건물 데이터 패스포트</b> 준공연도·구조·층수·외피/지붕 면적·방위별 창호 개구부 일람(치수·수량·유리/프레임·U_w·Ψ_g·EN 12207 기밀등급·점검 상태)·지붕/외벽 단열 구성·설비 정적 제원은 건축·외피 문서와 3D 스캔(NavVis · E57)·BIM(IFC 4) 기준의 건물 고정 데이터입니다. 실시간 전력 계측은 포함하지 않으며, 에너지 개략 계산은 표준 외피 U(외벽 ' + CFG.wallU + ' · 지붕 ' + CFG.roofU + ')를 사용합니다. 지붕공사(Dachsanierung) 완료 보고 등록 시 건물 데이터 버전이 v2.4 → v2.5로 자동 갱신됩니다.</p>'
     + '<p><b>한계</b> 개략 검토용입니다(±20~30%). 내부 발열·축열·차양·열교는 모델에 없으며, 정밀 진단은 현장 실측과 ECO2·EnergyPlus 같은 시뮬레이션이 필요합니다.</p>';
 }
 
@@ -6100,6 +6654,7 @@ function init(){
   ui.coordHud = $('coordHud'); ui.coordX = $('coordX'); ui.coordY = $('coordY'); ui.coordZ = $('coordZ'); ui.coordDelta = $('coordDelta');
   ui.coordReticle = $('coordReticle'); ui.coordMarks = $('coordMarks'); ui.coordSvg = $('coordSvg');
   ui.minimap = $('minimap'); ui.minimapCanvas = $('minimapCanvas'); ui.minimapLabel = $('minimapLabel'); ui.minimapSub = $('minimapSub');
+  ui.passportPanel = $('passportPanel'); ui.ppVer = $('ppVer'); ui.ppMeta = $('ppMeta'); ui.ppBasics = $('ppBasics'); ui.ppRenew = $('ppRenew'); ui.ppSched = $('ppSched'); ui.ppAssembly = $('ppAssembly'); ui.ppHvac = $('ppHvac'); ui.ppLog = $('ppLog');
   ui.dossierPanel = $('dossierPanel'); ui.dossierCount = $('dossierCount'); ui.dossierMeta = $('dossierMeta'); ui.dossierTabs = $('dossierTabs'); ui.dossierList = $('dossierList'); ui.dossierDetail = $('dossierDetail');
   ui.floorMain = $('floorMain'); ui.floorTitle = $('floorTitle'); ui.floorSub = $('floorSub'); ui.floorSeg = $('floorSeg'); ui.floorWinSel = $('floorWinSel'); ui.inspectorToggle = $('inspectorToggle'); ui.floorWrap = $('floorWrap'); ui.planStage = $('planStage'); ui.planSvg = $('planSvg'); ui.inspector = $('inspector');
 
@@ -6175,6 +6730,14 @@ function init(){
   window.__wi.getFloorZones = function(){ return floorZonesCache; };
   window.__wi.getCampusEval = function(){ return campusEvalCache; };
   window.__wi.getCoordPts = function(){ return coordPts; };
+  window.__wi.passportFor = passportFor;
+  window.__wi.doRenew = doRenew;
+  window.__wi.undoRenew = undoRenew;
+  window.__wi.renewalOf = renewalOf;
+  window.__wi.roofPending = roofPending;
+  window.__wi.bldVersionText = bldVersionText;
+  window.__wi.zoneOpeningSchedule = zoneOpeningSchedule;
+  window.__wi.openDossierDoc = openDossierDoc;
 }
 
 if(document.readyState === 'loading'){
