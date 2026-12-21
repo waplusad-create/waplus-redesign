@@ -1192,6 +1192,163 @@ button:focus-visible, a:focus-visible{outline:2px solid var(--accent); outline-o
   .dp-sign-box{flex:1 1 100%}
 }
 
+
+/* ═══════════════════════════════════════════
+   Level 1 — 상태 하이라이트 필터 · 전체 건물 비교 분석 드로어
+   ═══════════════════════════════════════════ */
+.campus-filters{display:flex; align-items:center; justify-content:space-between; gap:7px 10px; flex-wrap:wrap; margin:0 0 10px}
+.cf-groups{display:flex; align-items:center; gap:6px; flex-wrap:wrap; min-width:0}
+.cf-group{display:flex; align-items:center; gap:5px; flex-wrap:wrap}
+.cf-sep{width:1px; height:22px; background:var(--line2); margin:0 2px}
+.cf-lab{font-size:10.5px; font-weight:800; color:var(--muted); margin-right:1px}
+.campus-filters button[data-cfilter]{
+  display:inline-flex; align-items:center; gap:5px; min-height:36px; padding:0 10px;
+  border:1px solid var(--line); border-radius:999px; background:#fff; color:#31465c;
+  font-size:11.5px; font-weight:800; cursor:pointer; white-space:nowrap;
+  transition:background .15s ease-out, color .15s ease-out, border-color .15s ease-out, transform .12s;
+}
+.campus-filters button[data-cfilter]:active{transform:scale(.97)}
+.campus-filters button[data-cfilter] i{font-style:normal; font-size:10px; font-weight:800; color:var(--muted); background:#eef2f7; border-radius:999px; padding:1px 6px; font-family:'JetBrains Mono',monospace}
+.campus-filters button[data-cfilter] b{font-weight:800}
+.campus-filters button[data-cfilter]:hover{border-color:#8fb7ef; background:#f5f9ff}
+.campus-filters button[data-cfilter].on{background:var(--navy); border-color:var(--navy); color:#fff; box-shadow:0 5px 12px -9px rgba(15,41,66,.9)}
+.campus-filters button[data-cfilter].on i{background:rgba(255,255,255,.2); color:#fff}
+.campus-filters button[data-cfilter="urgent"].on{background:#c92f2f; border-color:#c92f2f}
+.campus-filters button[data-cfilter="docs"].on{background:#b8730a; border-color:#b8730a}
+.campus-filters button[data-cfilter="roof"].on{background:#b45309; border-color:#b45309}
+.campus-filters button[data-cfilter^="use:"]{min-height:32px; padding:0 9px; font-size:11px; background:#f7f9fc}
+.campus-filters button[data-cfilter^="use:"].on{background:var(--accent); border-color:var(--accent)}
+.cf-right{display:flex; align-items:center; gap:8px; flex-wrap:wrap; min-width:0}
+.cf-status{font-size:10.5px; font-weight:700; color:var(--muted); white-space:nowrap}
+.cf-status b{color:var(--navy)}
+.cf-insight-btn{
+  display:inline-flex; align-items:center; gap:6px; min-height:36px; padding:0 12px;
+  border:1px solid var(--accent); border-radius:8px; background:var(--accent); color:#fff;
+  font-size:11.5px; font-weight:800; cursor:pointer; white-space:nowrap;
+  box-shadow:0 6px 14px -10px rgba(11,94,215,.9);
+}
+.cf-insight-btn:hover{background:var(--accent-d)}
+.cf-insight-btn:active{transform:scale(.98)}
+body.cins-open{overflow:hidden}
+.cins-backdrop{position:fixed; inset:0; z-index:59; background:rgba(8,18,32,.52); -webkit-backdrop-filter:blur(2px); backdrop-filter:blur(2px); opacity:0; visibility:hidden; transition:opacity .2s ease-out, visibility .2s}
+.cins-backdrop.show{opacity:1; visibility:visible}
+.cins-drawer{
+  position:fixed; top:0; right:0; bottom:0; z-index:60; width:min(620px, 100vw);
+  background:#f4f6f9; box-shadow:-24px 0 60px -30px rgba(15,41,66,.6);
+  display:flex; flex-direction:column; transform:translateX(104%); visibility:hidden;
+  transition:transform .24s ease, visibility .24s;
+}
+.cins-drawer.show{transform:none; visibility:visible}
+.cins-head{display:flex; align-items:flex-start; justify-content:space-between; gap:10px; padding:14px 16px 12px; background:#fff; border-bottom:1px solid var(--line)}
+.cins-head h3{font-size:16px; font-weight:800; color:var(--navy); letter-spacing:-.02em}
+.cins-head h3 span{display:inline-block; margin-left:6px; font-size:11px; font-weight:700; color:var(--muted)}
+.cins-head p{font-size:11px; color:var(--muted); margin-top:3px; line-height:1.5}
+.cins-head p b{color:var(--navy)}
+.cins-x{flex:0 0 auto; width:38px; height:38px; border-radius:9px; border:1px solid var(--line); background:#fff; color:var(--navy); font-size:15px; font-weight:800; cursor:pointer}
+.cins-body{flex:1 1 auto; overflow-y:auto; padding:12px 14px 24px; -webkit-overflow-scrolling:touch}
+.cins-summary{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:6px; margin-bottom:10px}
+.cs-card{background:#fff; border:1px solid var(--line); border-radius:9px; padding:8px 9px; min-width:0}
+.cs-card span{display:block; font-size:9.5px; font-weight:700; color:var(--muted); line-height:1.3}
+.cs-card b{display:block; font-family:'Barlow Condensed',Pretendard,sans-serif; font-size:22px; font-weight:800; color:var(--navy); line-height:1.1; margin-top:2px}
+.cs-card b small{font-size:10px; font-weight:700; color:var(--muted); margin-left:2px; font-family:Pretendard,sans-serif}
+.cs-card em{display:block; font-style:normal; font-size:9px; color:var(--muted); margin-top:2px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.cs-card.ok b{color:var(--emerald)}
+.cs-card.wait b{color:var(--amber)}
+.cs-card.soon b{color:var(--accent)}
+.cs-card.save b{font-size:19px; color:var(--navy)}
+.cins-sorts{display:flex; gap:5px; flex-wrap:wrap; margin-bottom:8px}
+.cins-sorts button{min-height:36px; padding:0 10px; border:1px solid var(--line); border-radius:999px; background:#fff; color:#31465c; font-size:11px; font-weight:800; cursor:pointer; white-space:nowrap}
+.cins-sorts button:hover{border-color:#8fb7ef}
+.cins-sorts button.on{background:var(--navy); border-color:var(--navy); color:#fff}
+.cins-list{display:flex; flex-direction:column; gap:5px}
+.cins-row{display:flex; align-items:stretch; gap:0; background:#fff; border:1px solid var(--line); border-radius:9px; overflow:hidden}
+.cins-row:hover{border-color:#8fb7ef}
+.cins-row-main{flex:1 1 auto; min-width:0; display:flex; align-items:center; gap:7px; padding:7px 4px 7px 7px; border:0; background:transparent; text-align:left; cursor:pointer; color:inherit}
+.cins-row-main:active{background:#f5f9ff}
+.cr-rank{flex:0 0 auto; width:24px; height:24px; border-radius:6px; background:#eef2f7; color:var(--navy); display:grid; place-items:center; font-family:'JetBrains Mono',monospace; font-size:10.5px; font-weight:800}
+.cins-row:nth-child(1) .cr-rank{background:#c92f2f; color:#fff}
+.cins-row:nth-child(2) .cr-rank{background:#d9622b; color:#fff}
+.cins-row:nth-child(3) .cr-rank{background:#b8730a; color:#fff}
+.cr-id{flex:1 1 110px; min-width:0; display:flex; flex-direction:column}
+.cr-id b{font-size:12px; font-weight:800; color:var(--navy); white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.cr-id em{font-style:normal; font-size:9.5px; color:var(--muted); white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.cr-health{flex:0 0 auto; min-width:34px; text-align:center; padding:2px 4px; border-radius:6px; font-family:'Barlow Condensed',Pretendard,sans-serif; font-size:17px; font-weight:800; line-height:1.1}
+.cr-health small{display:block; font-family:Pretendard,sans-serif; font-size:7.5px; font-weight:700; opacity:.85}
+.cr-health.g-excellent{background:#e7f6ef; color:#0b6b52}
+.cr-health.g-good{background:#eaf2fe; color:#0a4fb5}
+.cr-health.g-fair{background:#fdf3e2; color:#8a5a08}
+.cr-health.g-poor{background:#fdecec; color:#a61e1e}
+.cr-kv{flex:0 0 auto; min-width:56px; text-align:right; display:flex; flex-direction:column; justify-content:center}
+.cr-kv i{font-style:normal; font-size:8.5px; color:var(--faint); font-weight:700}
+.cr-kv b{font-size:10.8px; font-weight:800; color:var(--navy); white-space:nowrap}
+.cr-kv.hl b{color:var(--accent)}
+.cins-row-go{flex:0 0 auto; border:0; border-left:1px solid var(--line); background:#f8fafc; color:var(--accent); font-size:10px; font-weight:800; padding:0 9px; cursor:pointer; white-space:nowrap}
+.cins-row-go:hover{background:#eaf2fe}
+.cins-empty{padding:18px; text-align:center; color:var(--muted); font-size:12px}
+
+/* ═══════════════════════════════════════════
+   Level 2 — 건물 종합 진단 스코어카드
+   ═══════════════════════════════════════════ */
+.bldg-diag{margin:0 0 10px; padding:10px; border:1px solid #cfdbea; border-radius:11px; background:linear-gradient(180deg,#f7faff 0%,#eef4fc 100%)}
+.bd-head{display:grid; grid-template-columns:112px minmax(0,1fr); gap:10px; align-items:center}
+.bd-score{border-radius:10px; padding:8px 6px; text-align:center; background:#fff; border:1px solid var(--line); min-width:0}
+.bd-score span{display:block; font-size:9.3px; font-weight:800; color:var(--muted)}
+.bd-score b{display:block; font-family:'Barlow Condensed',Pretendard,sans-serif; font-size:38px; font-weight:800; line-height:1; color:var(--navy); letter-spacing:-.01em}
+.bd-score b small{font-size:11px; font-weight:700; color:var(--faint); font-family:Pretendard,sans-serif}
+.bd-score em{display:inline-block; margin-top:3px; padding:1px 8px; border-radius:999px; font-style:normal; font-size:10px; font-weight:800}
+.bd-score.g-excellent em{background:#e7f6ef; color:#0b6b52}
+.bd-score.g-good em{background:#eaf2fe; color:#0a4fb5}
+.bd-score.g-fair em{background:#fdf3e2; color:#8a5a08}
+.bd-score.g-poor em{background:#fdecec; color:#a61e1e}
+.bd-axes{display:flex; flex-direction:column; gap:5px; min-width:0}
+.bd-axis{display:grid; grid-template-columns:96px minmax(0,1fr) 26px; align-items:center; gap:6px}
+.bd-axis span{font-size:9.8px; font-weight:800; color:#33475d; line-height:1.2; white-space:normal}
+.bd-axis .bd-bar{height:8px; border-radius:5px; background:#e1e8f0; overflow:hidden}
+.bd-axis .bd-bar i{display:block; height:100%; border-radius:5px}
+.bd-axis b{font-family:'Barlow Condensed',Pretendard,sans-serif; font-size:15px; font-weight:800; color:var(--navy); text-align:right; line-height:1}
+.bd-bar i.s-hi{background:linear-gradient(90deg,#0e8f6e,#38b58c)}
+.bd-bar i.s-mid{background:linear-gradient(90deg,#0b5ed7,#4d93f0)}
+.bd-bar i.s-low{background:linear-gradient(90deg,#b8730a,#dc9a2f)}
+.bd-bar i.s-bad{background:linear-gradient(90deg,#c92a2a,#e26363)}
+.bd-acts{display:flex; flex-direction:column; gap:5px; margin-top:9px}
+.bd-act{display:flex; align-items:center; gap:8px; width:100%; text-align:left; padding:7px 9px; border:1px solid var(--line); border-radius:8px; background:#fff; cursor:pointer; color:inherit; min-height:40px}
+.bd-act:hover{border-color:#8fb7ef; background:#f5f9ff}
+.bd-act .ba-dot{flex:0 0 auto; width:8px; height:8px; border-radius:50%; background:var(--accent)}
+.bd-act.warn .ba-dot{background:var(--amber)}
+.bd-act.bad .ba-dot{background:var(--red)}
+.bd-act.ok .ba-dot{background:var(--emerald)}
+.bd-act .ba-tx{flex:1 1 auto; min-width:0}
+.bd-act .ba-tx b{display:block; font-size:11px; font-weight:800; color:var(--navy); line-height:1.35}
+.bd-act .ba-tx em{display:block; font-style:normal; font-size:10px; color:var(--muted); line-height:1.4; margin-top:1px}
+.bd-act .ba-go{flex:0 0 auto; font-size:9.5px; font-weight:800; color:var(--accent); white-space:nowrap}
+
+@media (max-width:720px){
+  .campus-filters{gap:6px}
+  .cf-groups{flex-wrap:nowrap; overflow-x:auto; -webkit-overflow-scrolling:touch; width:100%; padding-bottom:2px}
+  .cf-group{flex-wrap:nowrap}
+  .cf-sep{display:none}
+  .campus-filters button[data-cfilter]{min-height:38px}
+  .cf-right{width:100%; justify-content:space-between}
+  .cf-insight-btn{flex:1 1 auto; justify-content:center; min-height:42px}
+  .cins-drawer{width:100vw}
+  .cins-summary{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .cs-card.save{grid-column:1 / -1}
+  .cins-body{padding:10px 10px 20px}
+  .cins-row-main{flex-wrap:wrap; row-gap:4px; padding:6px 4px 6px 6px}
+  .cr-id{flex:1 1 140px; order:1}
+  .cr-id em{font-size:9px}
+  .cr-health{order:2}
+  .cr-kv{order:3; flex:1 1 28%; min-width:0; flex-direction:row; align-items:baseline; justify-content:flex-start; gap:3px; text-align:left}
+  .cr-kv i{font-size:8px}
+  .cr-kv b{font-size:10px}
+  .cr-kv.kv-opt:not(.hl){display:none}
+  .cins-row-go{padding:0 7px; font-size:9.5px}
+  .bd-head{grid-template-columns:88px minmax(0,1fr); gap:8px}
+  .bd-score b{font-size:32px}
+  .bd-axis{grid-template-columns:84px minmax(0,1fr) 24px; gap:4px}
+  .bd-axis span{font-size:9px}
+}
+
 /* ── 반응형 ── */
 @media (max-width:1120px){
   .campus-grid{grid-template-columns:minmax(0,1fr) 300px}
@@ -1369,8 +1526,8 @@ button:focus-visible, a:focus-visible{outline:2px solid var(--accent); outline-o
         <div class="c-controls">
           <div class="seg campus-seg" id="campusSeg" role="group" aria-label="캠퍼스 선택"></div>
           <div class="seg tab-seg" id="campusViewSeg" role="group" aria-label="맵 보기 방식">
-            <button type="button" data-cview="3d" class="on" aria-pressed="true">3D 캠퍼스</button>
-            <button type="button" data-cview="2d" aria-pressed="false">2D 도면</button>
+            <button type="button" data-cview="2d" class="on" aria-pressed="true">2D 전체 지도</button>
+            <button type="button" data-cview="3d" aria-pressed="false">3D 캠퍼스</button>
           </div>
           <div class="seg tab-seg" id="campusTab" role="group" aria-label="건물 표기">
             <button type="button" data-tab="overview" class="on" aria-pressed="true">개요</button>
@@ -1378,9 +1535,33 @@ button:focus-visible, a:focus-visible{outline:2px solid var(--accent); outline-o
           </div>
         </div>
       </div>
+      <div class="campus-filters" id="campusFilters" role="group" aria-label="건물 상태 하이라이트 필터">
+        <div class="cf-groups">
+          <div class="cf-group" id="cfMain" role="group" aria-label="상태별 필터">
+            <button type="button" data-cfilter="all" class="on" aria-pressed="true"><span>전체 <b id="cfAllN">99</b>동</span></button>
+            <button type="button" data-cfilter="urgent" aria-pressed="false">개보수 시급 <i id="cfUrgentN">0</i></button>
+            <button type="button" data-cfilter="docs" aria-pressed="false">서류 대기·만료임박 <i id="cfDocsN">0</i></button>
+            <button type="button" data-cfilter="roof" aria-pressed="false">지붕갱신 대기 <i id="cfRoofN">0</i></button>
+          </div>
+          <span class="cf-sep" aria-hidden="true"></span>
+          <div class="cf-group cf-uses" id="cfUses" role="group" aria-label="용도별 필터">
+            <span class="cf-lab">용도별</span>
+            <button type="button" data-cfilter="use:생산" aria-pressed="false">생산 <i>0</i></button>
+            <button type="button" data-cfilter="use:R&amp;D" aria-pressed="false">R&amp;D <i>0</i></button>
+            <button type="button" data-cfilter="use:사무" aria-pressed="false">사무 <i>0</i></button>
+            <button type="button" data-cfilter="use:물류" aria-pressed="false">물류 <i>0</i></button>
+            <button type="button" data-cfilter="use:주차" aria-pressed="false">주차 <i>0</i></button>
+            <button type="button" data-cfilter="use:기타" aria-pressed="false">기타 <i>0</i></button>
+          </div>
+        </div>
+        <div class="cf-right">
+          <span class="cf-status" id="cfStatus">전체 99동 표시</span>
+          <button type="button" class="cf-insight-btn" id="campusInsightBtn">📊 전체 건물 비교·분석 →</button>
+        </div>
+      </div>
       <div class="campus-grid">
         <div class="campus-stage" id="campusStage">
-          <canvas id="campusCanvas" role="img" aria-label="슈투트가르트 포이어바흐 캠퍼스 아이소메트릭 3D 마스터플랜"></canvas>
+          <canvas id="campusCanvas" role="img" aria-label="슈투트가르트 포이어바흐 캠퍼스 2D 전체 지도 · 3D 마스터플랜"></canvas>
           <div class="metric-box">
             <div class="mb-title">지표 <em>Indicadores</em></div>
             <div class="metric-list" id="metricList" role="group" aria-label="지표 필터"></div>
@@ -1603,6 +1784,7 @@ button:focus-visible, a:focus-visible{outline:2px solid var(--accent); outline-o
             <span class="pp-ver" id="ppVer">v2.4</span>
           </div>
         </div>
+        <div class="bldg-diag" id="bldgDiag" aria-label="건물 종합 진단 스코어카드"></div>
         <div class="hub-tabs" id="hubTabs" role="tablist" aria-label="건물 정보 분류">
           <button type="button" role="tab" data-htab="ops">운영 정보</button>
           <button type="button" role="tab" data-htab="docs">승인 서류<i class="ht-badge" id="hubDocsBadge">—</i></button>
@@ -1806,6 +1988,22 @@ button:focus-visible, a:focus-visible{outline:2px solid var(--accent); outline-o
   </div>
 </div>
 
+<div class="cins-backdrop" id="cinsBackdrop" aria-hidden="true"></div>
+<aside class="cins-drawer" id="campusInsight" role="dialog" aria-modal="true" aria-labelledby="cinsTitle" aria-hidden="true">
+  <div class="cins-head">
+    <div>
+      <h3 id="cinsTitle">단지 종합 분석 <span>전체 건물 비교·분석</span></h3>
+      <p id="cinsSub">—</p>
+    </div>
+    <button type="button" class="cins-x" id="cinsClose" aria-label="전체 건물 비교·분석 닫기">✕</button>
+  </div>
+  <div class="cins-body">
+    <div class="cins-summary" id="cinsSummary"></div>
+    <div class="cins-sorts" id="cinsSorts" role="group" aria-label="건물 정렬 기준"></div>
+    <div class="cins-list" id="cinsList"></div>
+  </div>
+</aside>
+
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 
@@ -1912,7 +2110,7 @@ var DEFAULTS = {
   region:'seoul', preset:'office', floors:12, width:28, depth:20,
   wwr:0.48, orient:'남', view:'target', base:'al', target:'lowe',
   viewMode:'arch', sunSeason:'summer', sunHour:14,
-  level:'campus', campus:'feuerbach', bldId:null, floor:1, zone:null, campusView:'3d',
+  level:'campus', campus:'feuerbach', bldId:null, floor:1, zone:null, campusView:'2d', campusFilter:'all',
   metric:'priority', zoneUnit:'total', campusTab:'overview', coords:false, minimap:true,
   gasPrice:78, elecPrice:187, roiBasis:'extra', renewed:'', hubTab:'ops'
 };
@@ -2050,7 +2248,7 @@ function buildShareQuery(){
   p.push('mm=' + (state.minimap ? 1 : 0));
   p.push('cbt=' + state.campusTab);
   p.push('ht=' + (HUB_TAB_KEYS[state.hubTab] ? state.hubTab : 'ops'));
-  p.push('pv=' + (state.campusView === '2d' ? '2d' : '3d'));
+  if(state.campusView === '3d') p.push('pv=3d');   /* 2D 전체 지도가 기본값이므로 3D 선택 시에만 명시 */
   p.push('rb=' + (state.roiBasis === 'total' ? 'total' : 'extra'));
   if(state.renewed) p.push('rn=' + encodeURIComponent(state.renewed));
   p.push('gp=' + state.gasPrice);
@@ -2128,7 +2326,7 @@ function loadState(){
   r = lsGet('zoneUnit'); if(r && /^(total|m2)$/.test(r)) s.zoneUnit = r;
   r = lsGet('campusTab'); if(r && /^(overview|metric)$/.test(r)) s.campusTab = r;
   r = lsGet('hubTab'); if(r && HUB_TAB_KEYS[r]) s.hubTab = r;
-  r = lsGet('campusView'); if(r && /^(3d|2d)$/.test(r)) s.campusView = r;
+  /* campusView는 기본 2D 전체 지도 고정 — 과거 localStorage의 '3d' 값은 무시하고 URL pv=3d로만 3D 복원 */
   r = lsGet('coords'); if(r !== null) s.coords = (r === 'true');
   r = lsGet('minimap'); if(r !== null) s.minimap = (r === 'true');
   r = lsGet('gasPrice'); if(r !== null) s.gasPrice = clamp(Math.round(num(r, s.gasPrice)), 10, 2000);
@@ -4261,7 +4459,7 @@ function evalCampus(campus){
 /* =========================================================
    8-2. Level 1 — 캠퍼스 마스터플랜 (IMG_0507 실제 배치도 기반 3D 캠퍼스 · 2D 도면)
    ========================================================= */
-var cw = { yaw:0.55, pitch:0.68, zoom:1.3, panX:0, panY:0, hover:null, hoverTipFor:null, dragging:false, hit:[], lastS:1, tab:'overview', view:'3d', range:{min:0,max:1}, saved3d:{ yaw:0.55, pitch:0.68, zoom:1.3 } };
+var cw = { yaw:0.55, pitch:0.68, zoom:1.3, panX:0, panY:0, hover:null, hoverTipFor:null, dragging:false, hit:[], lastS:1, tab:'overview', view:'3d', range:{min:0,max:1}, focusId:null, saved3d:{ yaw:0.55, pitch:0.68, zoom:1.3 } };
 var campusEvalCache = null;
 var CAMPUS_PITCH2D = 1.5706;
 var HEAT_STOPS = [
@@ -4325,15 +4523,15 @@ function makeCampusProj(campus, w, h){
   }
   var plan = (cw.view === '2d');
   var smallV = w < 520;
-  var fitH = plan ? (smallV ? 0.80 : 0.95) : (smallV ? 0.70 : 0.88);
+  var fitH = plan ? (smallV ? 0.90 : 0.95) : (smallV ? 0.70 : 0.88);
   var fitW = plan ? 0.97 : 0.94;
   var insetL = (plan && !smallV) ? 212 : 0;   /* 2D 도면: 좌측 지표 패널을 피해 배치 */
   var availW = Math.max(120, w - insetL);
-  var zm = cw.zoom * (smallV ? (plan ? 0.76 : 0.86) : 1);
+  var zm = cw.zoom * (smallV ? (plan ? 0.99 : 0.86) : 1);
   var S = Math.min(availW*fitW / Math.max(1, maxX-minX), h*fitH / Math.max(1, maxY-minY)) * zm;
   var cxs = (minX + maxX)/2, cys = (minY + maxY)/2;
   var cx = insetL + availW/2 - cxs*S + (cw.panX || 0);
-  var cyy = h*(plan ? (smallV ? 0.43 : 0.50) : (smallV ? 0.42 : 0.51)) - cys*S + (cw.panY || 0);
+  var cyy = h*(plan ? (smallV ? 0.41 : 0.52) : (smallV ? 0.42 : 0.51)) - cys*S + (cw.panY || 0);
   function P(x, y, z){
     var x1 = x*cy - z*sy, z1 = x*sy + z*cy;
     var up = y*cp - z1*sp;
@@ -4385,7 +4583,7 @@ function drawCampusShadow(g, pj, b){
   g.beginPath(); addPoly(g, pts); g.closePath();
   g.fillStyle = 'rgba(35,60,50,0.14)'; g.fill();
 }
-function drawCampusBuilding(g, pj, it, col, hovered, metric, plan){
+function drawCampusBuilding(g, pj, it, col, hovered, metric, plan, dim, hl, foc){
   var b = it.b, H = b.floors * CFG.floorHeight;
   var cs = bldCorners(b), polys = [], i;
   var top = [pj.P(cs[0][0],H,cs[0][1]), pj.P(cs[1][0],H,cs[1][1]), pj.P(cs[2][0],H,cs[2][1]), pj.P(cs[3][0],H,cs[3][1])];
@@ -4400,7 +4598,9 @@ function drawCampusBuilding(g, pj, it, col, hovered, metric, plan){
     quadPath(g, top);
     var c2 = [Math.round(col[0]*0.40 + 255*0.60), Math.round(col[1]*0.40 + 255*0.60), Math.round(col[2]*0.40 + 255*0.60)];
     g.fillStyle = 'rgb(' + c2[0] + ',' + c2[1] + ',' + c2[2] + ')'; g.fill();
-    g.strokeStyle = hovered ? '#0b5ed7' : 'rgba(24,38,54,0.86)'; g.lineWidth = hovered ? 2.2 : 1.05; g.stroke();
+    g.strokeStyle = foc ? '#0b5ed7' : (hl ? '#d9480f' : (hovered ? '#0b5ed7' : 'rgba(24,38,54,0.86)'));
+    g.lineWidth = foc ? 3.0 : (hl ? 2.3 : (hovered ? 2.2 : 1.05)); g.stroke();
+    if(foc){ g.save(); g.strokeStyle = 'rgba(11,94,215,0.30)'; g.lineWidth = 8; quadPath(g, top); g.stroke(); g.restore(); }
     polys.push(top);
   } else {
     for(i=0;i<4;i++){
@@ -4429,8 +4629,8 @@ function drawCampusBuilding(g, pj, it, col, hovered, metric, plan){
         g.beginPath(); g.moveTo(la.x, la.y); g.lineTo(lb.x, lb.y); g.stroke();
       }
       quadPath(g, q);
-      g.strokeStyle = hovered ? '#0b5ed7' : 'rgba(64,82,102,0.55)';
-      g.lineWidth = hovered ? 2.2 : 0.9; g.stroke();
+      g.strokeStyle = foc ? '#0b5ed7' : (hl ? '#d9480f' : (hovered ? '#0b5ed7' : 'rgba(64,82,102,0.55)'));
+      g.lineWidth = foc ? 2.8 : (hl ? 2.4 : (hovered ? 2.2 : 0.9)); g.stroke();
       polys.push(q);
     }
     quadPath(g, top); g.fillStyle = 'rgb(' + col[0] + ',' + col[1] + ',' + col[2] + ')'; g.fill();
@@ -4454,8 +4654,9 @@ function drawCampusBuilding(g, pj, it, col, hovered, metric, plan){
       quadPath(g, inset); g.strokeStyle = 'rgba(255,255,255,0.45)'; g.lineWidth = 0.8; g.stroke();
     }
     quadPath(g, top);
-    g.strokeStyle = hovered ? '#0b5ed7' : 'rgba(30,46,64,0.72)';
-    g.lineWidth = hovered ? 2.5 : 1.15; g.stroke();
+    g.strokeStyle = foc ? '#0b5ed7' : (hl ? '#d9480f' : (hovered ? '#0b5ed7' : 'rgba(30,46,64,0.72)'));
+    g.lineWidth = foc ? 3.2 : (hl ? 2.8 : (hovered ? 2.5 : 1.15)); g.stroke();
+    if(foc){ g.save(); g.strokeStyle = 'rgba(11,94,215,0.30)'; g.lineWidth = 9; quadPath(g, top); g.stroke(); g.restore(); }
     polys.push(top);
     if(b.roof === 'flat' && !renewalOf(b.id)){
       var mkx = top[1].x + (cxr - top[1].x) * 0.14, mky = top[1].y + (cyr - top[1].y) * 0.14;
@@ -4502,6 +4703,354 @@ function drawPlanLabel(g, pj, lb, k, ox, oy){
   g.fillStyle = lb.bold ? '#16273c' : '#41546a';
   g.fillText(lb.t, 0, 0);
   g.restore();
+}
+/* ── 단지 전체 인사이트 · 상태 하이라이트 필터 · 종합 진단 · 비교 드로어 ── */
+var CAMPUS_USE_CATS = ['생산', 'R&D', '사무', '물류', '주차', '기타'];
+var campusInsightCache = { key:'', map:null, items:null, summary:null, useCounts:null };
+
+function useCategoryOf(use){
+  var u = String(use || '');
+  if(/주차/.test(u)) return '주차';
+  if(/물류|창고/.test(u)) return '물류';
+  if(/제조|정비|프로토/.test(u)) return '생산';
+  if(/연구|시험|R&D|데이터|기술|IT|개발|랩/.test(u)) return 'R&D';
+  if(/오피스|사무|지원동|오피스 지원|본관|본사|임대|별관/.test(u)) return '사무';
+  return '기타';
+}
+function scoreBand(s){ return s >= 75 ? 's-hi' : (s >= 55 ? 's-mid' : (s >= 40 ? 's-low' : 's-bad')); }
+function healthGrade(s){
+  if(s >= 80) return { k:'excellent', t:'우수' };
+  if(s >= 65) return { k:'good', t:'양호' };
+  if(s >= 50) return { k:'fair', t:'주의' };
+  return { k:'poor', t:'개선 필요' };
+}
+function buildingDiagnosis(b, it, docs, ops){
+  var i, docAll = docs ? docs.length : 0, docOk = 0, docAttn = 0, soonDays = 9999;
+  for(i = 0; i < docAll; i++){
+    if(docs[i].status === 'ok') docOk++;
+    else {
+      docAttn++;
+      var m = /D-(\d+)/.exec(docs[i].statusDetail || '');
+      if(m && Number(m[1]) < soonDays) soonDays = Number(m[1]);
+    }
+  }
+  var docRate = docAll ? Math.round(docOk / docAll * 100) : 100;
+
+  /* ① 운영 가동 */
+  var opsScore = ops.util.pct;
+  if(ops.status.key === 'partial') opsScore -= 14;
+  else if(ops.status.key === 'inspect') opsScore -= 6;
+  opsScore = clamp(Math.round(opsScore), 5, 100);
+
+  /* ② 승인 서류 완비 */
+  var docsScore = docRate;
+
+  /* ③ 외피·창호 효율 */
+  var baseW = byId(b.base), u = baseW.u;
+  var winScore = u <= 1.0 ? 92 : (u <= 1.5 ? 80 : (u <= 3.0 ? 52 : 22));
+  var wallScore = b.year >= 2005 ? 90 : (b.year >= 1985 ? 70 : 45);
+  var roofScore = roofDone(b) ? 92 : 48;
+  var envScore = winScore * 0.5 + wallScore * 0.25 + roofScore * 0.25;
+  if(it.age >= 40) envScore -= 8; else if(it.age >= 30) envScore -= 4;
+  envScore = clamp(Math.round(envScore), 5, 100);
+
+  /* ④ 개보수·점검 여유도 */
+  var maintScore = 92;
+  if(it.pending) maintScore -= 46;
+  if(ops.inspect.days <= 7) maintScore -= 26;
+  else if(ops.inspect.days <= 21) maintScore -= 14;
+  else if(ops.inspect.days <= 45) maintScore -= 5;
+  for(i = 0; i < ops.workOrders.length; i++){ if(ops.workOrders[i].cls === 'run') maintScore -= 8; }
+  maintScore = clamp(Math.round(maintScore), 5, 100);
+
+  var health = clamp(Math.round(opsScore * 0.25 + docsScore * 0.30 + envScore * 0.25 + maintScore * 0.20), 0, 100);
+  return {
+    health: health, grade: healthGrade(health),
+    docRate: docRate, docOk: docOk, docAll: docAll, docAttn: docAttn, soonDays: soonDays,
+    axes: [
+      { key:'ops',   label:'① 운영 가동',        score:opsScore,   note:'가동률 ' + ops.util.pct + '%' },
+      { key:'docs',  label:'② 승인 서류 완비',   score:docsScore,  note:docOk + '/' + docAll + '건 유효' },
+      { key:'env',   label:'③ 외피·창호 효율',   score:envScore,   note:'창호 U ' + u.toFixed(2) + ' · 지붕 ' + (roofDone(b) ? '완료' : '갱신 대기') },
+      { key:'maint', label:'④ 개보수·점검 여유도', score:maintScore, note:'점검 ' + ddayTxt(ops.inspect.days) + ' · ' + (it.pending ? '지붕 대기' : '여유') }
+    ]
+  };
+}
+function diagnosisActions(b, it, docs, ops, diag){
+  var risks = [], info = [], i;
+  var attn = [];
+  for(i = 0; i < docs.length; i++) if(docs[i].status !== 'ok') attn.push(docs[i]);
+  if(attn.length){
+    var nm = [];
+    for(i = 0; i < attn.length; i++){
+      var dn = attn[i].name.split(' · ')[0];
+      nm.push(dn + (attn[i].statusT === '승인 대기' ? ' 승인 대기' : (attn[i].statusT === '갱신 예정' ? ' 갱신 예정' : ' ' + attn[i].statusT)));
+    }
+    risks.push({ tab:'docs', tone:(diag.soonDays <= 14 ? 'bad' : 'warn'),
+      title:'승인 서류 ' + attn.length + '건 ' + (diag.soonDays <= 14 ? '만료 임박·갱신 필요' : '승인 대기·갱신 예정'),
+      text:nm.slice(0, 2).join(' · ') + (diag.soonDays < 9999 ? ' · 최단 D-' + diag.soonDays : ''), go:'승인 서류 →' });
+  }
+  if(it.pending){
+    risks.push({ tab:'ops', tone:'warn', title:'지붕 갱신 대기 — Dachsanierung',
+      text:'지붕 방수·단열 교체 승인·시공 대기 · ' + it.verText + ' → v2.5 갱신 예정 (지붕 U 0.22)', go:'운영 정보 →' });
+  }
+  var bw = byId(b.base), tw = byId(b.target);
+  var envText = '기준 창호 ' + bw.short + ' (U ' + bw.u.toFixed(2) + ') → ' + tw.short + ' (U ' + tw.u.toFixed(2) + ') 교체 시 연 ' + fmtWonShort(it.save) + ' 절감 (' + it.rate.toFixed(1) + '%)';
+  if(bw.id === 'al'){
+    risks.push({ tab:'env', tone:'bad', title:'창호 노후 — ' + bw.name + ' · U ' + bw.u.toFixed(2), text:envText, go:'외피·창호 →' });
+  } else if(bw.id === 'dg'){
+    risks.push({ tab:'env', tone:'info', title:'창호 보통 — ' + bw.name + ' · U ' + bw.u.toFixed(2), text:envText, go:'외피·창호 →' });
+  } else {
+    info.push({ tab:'env', tone:'ok', title:'창호 양호 — ' + bw.name + ' · U ' + bw.u.toFixed(2), text:envText, go:'외피·창호 →' });
+  }
+  if(ops.inspect.days <= 14){
+    risks.push({ tab:'ops', tone:'warn', title:'정기 점검 임박 — ' + ddayTxt(ops.inspect.days) + ' (' + ops.inspect.next + ')',
+      text:'점검 주기 ' + ops.inspect.cycle + '일 · 최근 판정 ' + ops.inspect.result, go:'운영 정보 →' });
+  }
+  info.push({ tab:'ops', tone:'ok', title:'운영 상태 ' + ops.status.label + ' · 가동률 ' + ops.util.pct + '%',
+    text:ops.status.detail + ' · 최근 점검 ' + ops.inspect.last + ' (' + ops.inspect.result + ')', go:'운영 정보 →' });
+  var out = risks.slice(0, 3);
+  for(i = 0; i < info.length && out.length < 2; i++) out.push(info[i]);
+  return out.slice(0, 3);
+}
+function currentBuildingIt(b, ev){
+  return { b:b, ev:ev, save:ev.saveCost, rate:ev.rate, extra:ev.extraCost,
+    age:Math.max(0, 2026 - (b.year || 1990)), pending:roofPending(b), verText:bldVersionText(b), dataScore:bldDataScore(b) };
+}
+function campusInsights(campus, ce){
+  var key = campus.key + '|' + (state.renewed || '') + '|' + ce.items.length;
+  if(campusInsightCache.key === key && campusInsightCache.map) return campusInsightCache;
+  var map = {}, items = [], i;
+  var summary = { total:ce.items.length, normal:0, partial:0, inspect:0, docOk:0, docAll:0, docAttnBld:0, save:0, roofPending:0, urgent:0, docRate:0 };
+  var useCounts = {};
+  for(i = 0; i < ce.items.length; i++){
+    var it = ce.items[i], b = it.b;
+    var docs = bldApprovalDocs(b, it.ev, campus);
+    var ops = bldOpsFor(b, it.ev, campus);
+    var diag = buildingDiagnosis(b, it, docs, ops);
+    var ins = { id:b.id, b:b, it:it, docs:docs, ops:ops, diag:diag,
+      docAttn:diag.docAttn, docOk:diag.docOk, docAll:diag.docAll, docRate:diag.docRate, soonDays:diag.soonDays,
+      pending:it.pending, useCat:useCategoryOf(b.use), rank:it.rank, score:it.score, save:it.save, age:it.age,
+      util:ops.util.pct, statusKey:ops.status.key, health:diag.health };
+    map[b.id] = ins; items.push(ins);
+    if(ops.status.key === 'partial') summary.partial++;
+    else if(ops.status.key === 'inspect') summary.inspect++;
+    else summary.normal++;
+    summary.docOk += diag.docOk; summary.docAll += diag.docAll;
+    if(diag.docAttn > 0) summary.docAttnBld++;
+    if(it.pending) summary.roofPending++;
+    summary.save += it.save;
+    if(it.rank <= 20) summary.urgent++;
+    useCounts[ins.useCat] = (useCounts[ins.useCat] || 0) + 1;
+  }
+  summary.docRate = summary.docAll ? Math.round(summary.docOk / summary.docAll * 100) : 100;
+  campusInsightCache = { key:key, map:map, items:items, summary:summary, useCounts:useCounts };
+  return campusInsightCache;
+}
+function campusFilterMatch(ins){
+  if(!ins) return false;
+  var f = state.campusFilter || 'all';
+  if(f === 'all') return true;
+  if(f === 'urgent') return ins.rank <= 20;
+  if(f === 'docs') return ins.docAttn > 0;
+  if(f === 'roof') return ins.pending;
+  if(f.indexOf('use:') === 0) return ins.useCat === f.slice(4);
+  return true;
+}
+function syncCampusFilterButtons(){
+  if(!ui.campusFilters) return;
+  var f = state.campusFilter || 'all';
+  var btns = ui.campusFilters.querySelectorAll('button[data-cfilter]');
+  for(var i = 0; i < btns.length; i++){
+    var on = btns[i].getAttribute('data-cfilter') === f;
+    btns[i].classList.toggle('on', on);
+    btns[i].setAttribute('aria-pressed', on ? 'true' : 'false');
+  }
+}
+function renderCampusFilterBar(campus, ce, ci){
+  if(!ui.campusFilters) return;
+  var sum = ci.summary, i, btns;
+  var f = state.campusFilter || 'all';
+  var cnt = { all:sum.total, urgent:sum.urgent, docs:sum.docAttnBld, roof:sum.roofPending };
+  if(ui.cfAllN) ui.cfAllN.textContent = String(sum.total);
+  btns = ui.campusFilters.querySelectorAll('button[data-cfilter]');
+  for(i = 0; i < btns.length; i++){
+    var k = btns[i].getAttribute('data-cfilter');
+    var ic = btns[i].querySelector('i');
+    if(ic){
+      if(k.indexOf('use:') === 0) ic.textContent = String(ci.useCounts[k.slice(4)] || 0);
+      else if(cnt[k] !== undefined) ic.textContent = String(cnt[k]);
+    }
+  }
+  syncCampusFilterButtons();
+  var hc = 0;
+  if(f !== 'all'){ for(i = 0; i < ci.items.length; i++) if(campusFilterMatch(ci.items[i])) hc++; }
+  if(ui.cfStatus) ui.cfStatus.innerHTML = f === 'all'
+    ? ('전체 <b>' + sum.total + '</b>동 표시')
+    : ('<b>' + hc + '</b>동 강조 · 나머지 흐리게 표시');
+  if(ui.campusCount) ui.campusCount.textContent = f === 'all' ? String(sum.total) : (hc + ' / ' + sum.total);
+}
+function focusCampusBuilding(id){
+  var fb = findCampusBld(id);
+  if(!fb) return;
+  if(state.level !== 'campus' || state.campus !== fb.campus.key){
+    var patch = { level:'campus', campus:fb.campus.key, bldId:null, zone:null, floor:1, face:null };
+    if((state.campusFilter || 'all') !== 'all') patch.campusFilter = 'all';
+    cw.focusId = id;
+    setState(patch);
+  } else if((state.campusFilter || 'all') !== 'all'){
+    cw.focusId = id;
+    setState({ campusFilter:'all' });
+  }
+  if(!ui.campusStage) return;
+  var box = ui.campusStage.getBoundingClientRect();
+  if(box.width < 2 || box.height < 2) return;
+  var w = Math.round(box.width), h = Math.round(box.height), plan = (cw.view === '2d');
+  cw.panX = 0; cw.panY = 0;
+  cw.zoom = plan ? 1.3 : 1.55;
+  var pj = makeCampusProj(fb.campus, w, h);
+  var p = pj.P(fb.b.x, 0, fb.b.z);
+  var insetL = (plan && w >= 520) ? 212 : 0;
+  var tx = insetL + (w - insetL) / 2;
+  var ty = plan ? (w < 520 ? h * 0.41 : h * 0.52) : h * 0.5;
+  cw.panX += tx - p.x;
+  cw.panY += ty - p.y;
+  cw.focusId = id;
+  cw.hover = null; if(ui.campusHover) ui.campusHover.hidden = true;
+  renderCampusAll();
+  requestDraw();
+  toast(bldNum(fb.b) + ' ' + fb.b.name + ' — 지도에서 선택됨 · 건물을 누르면 3D 상세 분석');
+}
+
+/* ── 전체 건물 비교·분석 드로어 ── */
+var cinsState = { sort:'priority', open:false };
+var CINS_SORTS = [
+  { key:'priority', label:'개보수 우선순위순' },
+  { key:'docs', label:'서류 대기·만료순' },
+  { key:'save', label:'연간 절감액순' },
+  { key:'age', label:'외피 노후순' },
+  { key:'util', label:'가동률순' }
+];
+function cinsSortedItems(ci){
+  var arr = ci.items.slice(), s = cinsState.sort;
+  if(s === 'priority') arr.sort(function(A, B){ return A.rank - B.rank; });
+  else if(s === 'docs') arr.sort(function(A, B){ return (B.docAttn - A.docAttn) || (A.soonDays - B.soonDays) || (A.rank - B.rank); });
+  else if(s === 'save') arr.sort(function(A, B){ return (B.save - A.save) || (A.rank - B.rank); });
+  else if(s === 'age') arr.sort(function(A, B){ return (B.age - A.age) || (A.rank - B.rank); });
+  else if(s === 'util') arr.sort(function(A, B){ return (B.util - A.util) || (A.rank - B.rank); });
+  return arr;
+}
+function renderCampusInsight(){
+  if(!ui.campusInsight) return;
+  var campus = CAMPUSES[state.campus] || CAMPUSES.feuerbach;
+  var ce = (campusEvalCache && campusEvalCache.campus === campus) ? campusEvalCache : evalCampus(campus);
+  campusEvalCache = ce;
+  var ci = campusInsights(campus, ce), sum = ci.summary, i;
+  if(ui.cinsSub) ui.cinsSub.innerHTML = '<b>' + esc(campus.name) + '</b> · ' + esc(campus.sub || '') + ' · 건물 ' + sum.total + '동 · 예시 시나리오 데이터';
+  if(ui.cinsSummary){
+    var h = '';
+    h += '<div class="cs-card ok"><span>정상 운영</span><b>' + sum.normal + '<small>동</small></b><em>이상 없음 · 점검 주기 내</em></div>';
+    h += '<div class="cs-card wait"><span>부분 개보수</span><b>' + sum.partial + '<small>동</small></b><em>Dachsanierung 승인·시공 대기</em></div>';
+    h += '<div class="cs-card soon"><span>점검 예정</span><b>' + sum.inspect + '<small>동</small></b><em>정기 종합점검 도래</em></div>';
+    h += '<div class="cs-card"><span>승인 서류 완비율</span><b>' + sum.docRate + '<small>%</small></b><em>' + sum.docOk + '/' + sum.docAll + '건 유효 · ' + sum.docAttnBld + '동 대기</em></div>';
+    h += '<div class="cs-card save"><span>총 절감 잠재액 (연)</span><b>' + fmtWonShort(sum.save) + '</b><em>전체 창호 교체 시 · 지붕 갱신 대기 ' + sum.roofPending + '동</em></div>';
+    ui.cinsSummary.innerHTML = h;
+  }
+  if(ui.cinsSorts){
+    var sh = '';
+    for(i = 0; i < CINS_SORTS.length; i++){
+      var so = CINS_SORTS[i], on = cinsState.sort === so.key;
+      sh += '<button type="button" data-csort="' + so.key + '" class="' + (on ? 'on' : '') + '" aria-pressed="' + (on ? 'true' : 'false') + '">' + esc(so.label) + '</button>';
+    }
+    ui.cinsSorts.innerHTML = sh;
+  }
+  var arr = cinsSortedItems(ci), lh = '';
+  for(i = 0; i < arr.length; i++){
+    var x = arr[i], b = x.b, dg = x.diag;
+    lh += '<div class="cins-row" data-bld="' + esc(b.id) + '">'
+      + '<button type="button" class="cins-row-main" data-cins-focus="' + esc(b.id) + '" aria-label="' + esc(bldNum(b) + ' ' + b.name + ' 지도에서 보기') + '">'
+      + '<span class="cr-rank">' + (i + 1) + '</span>'
+      + '<span class="cr-id"><b>' + esc(bldNum(b)) + ' ' + esc(b.name) + '</b><em>' + esc(b.use) + ' · ' + b.floors + 'F · ' + (b.year || '—') + '년 (' + x.age + '년) · ' + esc(x.useCat) + '</em></span>'
+      + '<span class="cr-health g-' + dg.grade.k + '" title="종합 건전성 ' + dg.health + '점 · ' + dg.grade.t + '">' + dg.health + '<small>점</small></span>'
+      + '<span class="cr-kv kv-opt' + (cinsState.sort === 'priority' ? ' hl' : '') + '"><i>우선순위</i><b>' + x.score + '점</b></span>'
+      + '<span class="cr-kv' + (cinsState.sort === 'save' ? ' hl' : '') + '"><i>연 절감</i><b>' + fmtWonShort(x.save) + '</b></span>'
+      + '<span class="cr-kv' + (cinsState.sort === 'docs' ? ' hl' : '') + '"><i>서류</i><b>' + x.docOk + '/' + x.docAll + (x.docAttn > 0 ? ' · ' + x.docAttn + '대기' : '') + '</b></span>'
+      + '<span class="cr-kv kv-opt' + (cinsState.sort === 'util' ? ' hl' : '') + '"><i>가동률</i><b>' + x.util + '%</b></span>'
+      + '</button>'
+      + '<button type="button" class="cins-row-go" data-cins-open="' + esc(b.id) + '" aria-label="' + esc(bldNum(b) + ' ' + b.name + ' 상세 분석 열기') + '">3D 분석 →</button>'
+      + '</div>';
+  }
+  if(ui.cinsList) ui.cinsList.innerHTML = lh || '<div class="cins-empty">표시할 건물이 없습니다.</div>';
+}
+function openCampusInsight(){
+  if(!ui.campusInsight) return;
+  cinsState.open = true;
+  renderCampusInsight();
+  ui.campusInsight.classList.add('show'); ui.campusInsight.setAttribute('aria-hidden', 'false');
+  if(ui.cinsBackdrop) ui.cinsBackdrop.classList.add('show');
+  document.body.classList.add('cins-open');
+}
+function closeCampusInsight(){
+  cinsState.open = false;
+  if(ui.campusInsight){ ui.campusInsight.classList.remove('show'); ui.campusInsight.setAttribute('aria-hidden', 'true'); }
+  if(ui.cinsBackdrop) ui.cinsBackdrop.classList.remove('show');
+  document.body.classList.remove('cins-open');
+}
+function bindCampusInsightUI(){
+  if(ui.campusInsightBtn) ui.campusInsightBtn.addEventListener('click', openCampusInsight);
+  if(ui.cinsClose) ui.cinsClose.addEventListener('click', closeCampusInsight);
+  if(ui.cinsBackdrop) ui.cinsBackdrop.addEventListener('click', closeCampusInsight);
+  if(ui.cinsSorts) ui.cinsSorts.addEventListener('click', function(e){
+    var b = e.target.closest ? e.target.closest('button[data-csort]') : null;
+    if(!b) return;
+    cinsState.sort = b.getAttribute('data-csort') || 'priority';
+    renderCampusInsight();
+  });
+  if(ui.cinsList) ui.cinsList.addEventListener('click', function(e){
+    var op = e.target.closest ? e.target.closest('button[data-cins-open]') : null;
+    if(op){
+      var id1 = op.getAttribute('data-cins-open');
+      closeCampusInsight();
+      var fb = findCampusBld(id1);
+      if(fb) openBuilding(fb.campus.key, fb.b.id);
+      return;
+    }
+    var fo = e.target.closest ? e.target.closest('button[data-cins-focus]') : null;
+    if(fo){
+      var id2 = fo.getAttribute('data-cins-focus');
+      closeCampusInsight();
+      focusCampusBuilding(id2);
+    }
+  });
+  document.addEventListener('keydown', function(e){
+    if((e.key === 'Escape' || e.keyCode === 27) && cinsState.open) closeCampusInsight();
+  });
+}
+function renderDiagnosis(ev, b, docs, ops){
+  if(!ui.bldgDiag) return;
+  var it = currentBuildingIt(b, ev);
+  var d = buildingDiagnosis(b, it, docs, ops);
+  var acts = diagnosisActions(b, it, docs, ops, d);
+  var g = d.grade, h = '', i;
+  h += '<div class="bd-head">'
+    + '<div class="bd-score g-' + g.k + '"><span>종합 건전성</span><b>' + d.health + '<small>/100</small></b><em>' + g.t + '</em></div>'
+    + '<div class="bd-axes">';
+  for(i = 0; i < d.axes.length; i++){
+    var a = d.axes[i];
+    h += '<div class="bd-axis" title="' + esc(a.label + ' · ' + a.note) + '">'
+      + '<span>' + esc(a.label) + '</span>'
+      + '<div class="bd-bar"><i class="' + scoreBand(a.score) + '" style="width:' + a.score + '%"></i></div>'
+      + '<b>' + a.score + '</b></div>';
+  }
+  h += '</div></div><div class="bd-acts">';
+  for(i = 0; i < acts.length; i++){
+    var ac = acts[i];
+    h += '<button type="button" class="bd-act ' + ac.tone + '" data-diag-tab="' + ac.tab + '">'
+      + '<span class="ba-dot" aria-hidden="true"></span>'
+      + '<span class="ba-tx"><b>' + esc(ac.title) + '</b><em>' + esc(ac.text) + '</em></span>'
+      + '<span class="ba-go">' + esc(ac.go) + '</span></button>';
+  }
+  h += '</div>';
+  ui.bldgDiag.innerHTML = h;
 }
 function drawCampusScene(){
   if(state.level !== 'campus') return;
@@ -4614,13 +5163,27 @@ function drawCampusScene(){
   if(!isFinite(mn)){ mn = 0; mx = 1; }
   cw.range = { min:mn, max:mx };
 
+  var ciDraw = campusInsights(campus, ce);
+  var filterOn = !!(state.campusFilter && state.campusFilter !== 'all');
+  var hlMap = null;
+  if(filterOn){
+    hlMap = {};
+    for(var hk in ciDraw.map) if(hasOwn(ciDraw.map, hk) && campusFilterMatch(ciDraw.map[hk])) hlMap[hk] = true;
+  }
   cw.hit = [];
   for(var oi2=0; oi2<order.length; oi2++){
     var it = order[oi2];
     var t = mx > mn ? (metricRaw(it, metric) - mn) / (mx - mn) : 0.5;
     if(metric === 'data') t = 1 - t; /* 완비율은 높을수록 양호(녹색) */
     var col = heatRGB(t);
-    drawCampusBuilding(g, pj, it, col, cw.hover === it.b.id, metric, plan);
+    var hlNow = !!(filterOn && hlMap[it.b.id]);
+    var dimNow = !!(filterOn && !hlNow);
+    var hovNow = (cw.hover === it.b.id);
+    var focNow = (cw.focusId === it.b.id);
+    g.save();
+    if(dimNow) g.globalAlpha = hovNow ? 0.55 : 0.20;
+    drawCampusBuilding(g, pj, it, dimNow ? [168, 176, 186] : col, hovNow || focNow, metric, plan, dimNow, hlNow, focNow);
+    g.restore();
   }
 
   /* 2D 도면 오버레이: 도로명 · 라벨 · 게이트 · 역 마커 */
@@ -4762,7 +5325,9 @@ function renderCampusChrome(campus, ce){
     ? '건물 클릭 → 3D 창호 분석 · 드래그 이동 · 휠 확대 · 더블클릭 초기화'
     : '건물 클릭 → 3D 창호 분석 · 드래그 회전 · 휠 확대 · 더블클릭 초기화';
 
-  ui.campusCount.textContent = campus.buildings.length;
+  var ci = campusInsights(campus, ce);
+  renderCampusFilterBar(campus, ce, ci);
+  var filterOn = !!(state.campusFilter && state.campusFilter !== 'all');
   var t3 = '';
   for(i=0; i<Math.min(3, ce.ranked.length); i++){
     var it = ce.ranked[i];
@@ -4776,6 +5341,7 @@ function renderCampusChrome(campus, ce){
   var lh = '';
   for(i=0; i<ce.ranked.length; i++){
     var it2 = ce.ranked[i];
+    if(filterOn && !campusFilterMatch(ci.map[it2.b.id])) continue;
     var rtag = roofTagInfo(it2.b), wtag = winTagInfo(it2.b.base);
     lh += '<button type="button" class="bl-row" data-bld="' + esc(it2.b.id) + '">'
       + '<span class="bl-code">' + esc(bldNum(it2.b)) + '</span>'
@@ -4863,6 +5429,7 @@ function fillCampusTip(hit){
 function openBuilding(ck, bid){
   var fb = findCampusBld(bid);
   if(!fb) return;
+  cw.focusId = null;
   var patch = buildingProfilePatch(fb.campus, fb.b);
   patch.campus = fb.campus.key; patch.bldId = fb.b.id; patch.level = 'building';
   patch.zone = null; patch.floor = 1; patch.face = null;
@@ -4955,7 +5522,7 @@ function bindCampusScene(){
     requestDraw();
   }, { passive:false });
   cv.addEventListener('dblclick', function(){
-    cw.panX = 0; cw.panY = 0;
+    cw.panX = 0; cw.panY = 0; cw.focusId = null;
     if(cw.view === '2d'){ cw.yaw = 0; cw.pitch = CAMPUS_PITCH2D; cw.zoom = 1; }
     else { cw.yaw = 0.55; cw.pitch = 0.68; cw.zoom = 1.3; }
     requestDraw();
@@ -6771,6 +7338,7 @@ function renderHub(ev){
   ui.hubWho.innerHTML = '<b>' + esc(nm) + '</b> · ' + esc(b.use || '건물') + ' · 지상 ' + b.floors + 'F' + (below ? ' / 지하 B' + below : '') + ' · ' + esc(bldStructure(b));
   renderOps(ops);
   renderApprovals(docs);
+  renderDiagnosis(ev, b, docs, ops);
   syncHubTabs();
 }
 
@@ -6995,6 +7563,14 @@ function bindHubUI(){
   }
   if(ui.bldgHub){
     ui.bldgHub.addEventListener('click', function(e){
+      var dg = e.target.closest ? e.target.closest('button[data-diag-tab]') : null;
+      if(dg){
+        var dtb = dg.getAttribute('data-diag-tab');
+        if(dtb === 'docs') hubState.docFilter = 'all';
+        setHubTab(dtb);
+        try { ui.bldgHub.scrollIntoView({ behavior:'smooth', block:'nearest' }); } catch(err){}
+        return;
+      }
       var b = e.target.closest ? e.target.closest('button[data-act]') : null;
       if(!b) return;
       var act = b.getAttribute('data-act');
@@ -7174,7 +7750,7 @@ function bindTwinUI(){
     if(!b) return;
     var k = b.getAttribute('data-campus');
     if(!CAMPUSES[k] || k === state.campus) return;
-    cw.hover = null; cw.hoverTipFor = null; ui.campusHover.hidden = true;
+    cw.hover = null; cw.hoverTipFor = null; cw.focusId = null; ui.campusHover.hidden = true;
     cw.panX = 0; cw.panY = 0;
     if(state.campusView === '2d'){ cw.yaw = 0; cw.pitch = CAMPUS_PITCH2D; cw.zoom = 1; }
     else { cw.yaw = 0.55; cw.pitch = 0.68; cw.zoom = 1.3; }
@@ -7185,6 +7761,16 @@ function bindTwinUI(){
       var b = e.target.closest ? e.target.closest('button[data-cview]') : null;
       if(!b) return;
       setCampusView(b.getAttribute('data-cview'));
+    });
+  }
+  if(ui.campusFilters){
+    ui.campusFilters.addEventListener('click', function(e){
+      var b = e.target.closest ? e.target.closest('button[data-cfilter]') : null;
+      if(!b) return;
+      var k = b.getAttribute('data-cfilter') || 'all';
+      if(k === (state.campusFilter || 'all')) return;
+      cw.focusId = null;
+      setState({ campusFilter:k });
     });
   }
   ui.metricList.addEventListener('click', function(e){
@@ -7889,6 +8475,7 @@ function normalize(patch){
   if(out.campusTab !== undefined && !/^(overview|metric)$/.test(out.campusTab)) delete out.campusTab;
   if(out.hubTab !== undefined && !HUB_TAB_KEYS[out.hubTab]) delete out.hubTab;
   if(out.campusView !== undefined && !/^(3d|2d)$/.test(out.campusView)) delete out.campusView;
+  if(out.campusFilter !== undefined && !/^(all|urgent|docs|roof|use:.+)$/.test(out.campusFilter)) delete out.campusFilter;
   if(out.floor !== undefined) out.floor = clamp(Math.round(num(out.floor, state.floor)), 1, 30);
   if(out.zone !== undefined && out.zone !== null && typeof out.zone !== 'string') delete out.zone;
   if(out.gasPrice !== undefined) out.gasPrice = clamp(Math.round(num(out.gasPrice, state.gasPrice)), 10, 2000);
@@ -8308,6 +8895,8 @@ function init(){
   ui.kLab1 = $('kLab1'); ui.kLab2 = $('kLab2'); ui.kLab3 = $('kLab3'); ui.kLab4 = $('kLab4'); ui.kRateUnit = $('kRateUnit');
   ui.campusMain = $('campusMain'); ui.campusName = $('campusName'); ui.campusSub = $('campusSub');
   ui.campusSeg = $('campusSeg'); ui.campusTab = $('campusTab'); ui.campusViewSeg = $('campusViewSeg'); ui.campusStage = $('campusStage'); ui.campusCanvas = $('campusCanvas'); ui.campusHint = $('campusHint');
+  ui.campusFilters = $('campusFilters'); ui.cfAllN = $('cfAllN'); ui.cfStatus = $('cfStatus'); ui.campusInsightBtn = $('campusInsightBtn');
+  ui.campusInsight = $('campusInsight'); ui.cinsBackdrop = $('cinsBackdrop'); ui.cinsClose = $('cinsClose'); ui.cinsSub = $('cinsSub'); ui.cinsSummary = $('cinsSummary'); ui.cinsSorts = $('cinsSorts'); ui.cinsList = $('cinsList'); ui.bldgDiag = $('bldgDiag');
   ui.metricList = $('metricList'); ui.mlMin = $('mlMin'); ui.mlMax = $('mlMax'); ui.campusHover = $('campusHover');
   ui.campusScale = $('campusScale'); ui.top3 = $('top3'); ui.bldgList = $('bldgList'); ui.campusCount = $('campusCount'); ui.campusFoot = $('campusFoot');
   ui.bldgMain = $('bldgMain');
@@ -8331,6 +8920,7 @@ function init(){
   bindScene();
   bindTwinUI();
   bindHubUI();
+  bindCampusInsightUI();
   bindCampusScene();
   renderAll();
   renderScenarios();
@@ -8414,6 +9004,21 @@ function init(){
   window.__wi.getHubCache = function(){ return hubbCache; };
   window.__wi.getHubState = function(){ return hubState; };
   window.__wi.OPS_TODAY = OPS_TODAY;
+  window.__wi.openCampusInsight = openCampusInsight;
+  window.__wi.closeCampusInsight = closeCampusInsight;
+  window.__wi.campusInsights = campusInsights;
+  window.__wi.campusFilterMatch = campusFilterMatch;
+  window.__wi.focusCampusBuilding = focusCampusBuilding;
+  window.__wi.useCategoryOf = useCategoryOf;
+  window.__wi.getCinsState = function(){ return cinsState; };
+  window.__wi.diagForBuilding = function(id){
+    var fb = findCampusBld(id); if(!fb) return null;
+    var ci = campusInsights(fb.campus, evalCampus(fb.campus));
+    var ins = ci.map[id];
+    if(!ins) return null;
+    return { health:ins.diag.health, grade:ins.diag.grade, axes:ins.diag.axes, docAttn:ins.docAttn, docOk:ins.docOk, docAll:ins.docAll,
+      docRate:ins.docRate, useCat:ins.useCat, status:ins.ops.status.key, util:ins.util, pending:ins.pending, soonDays:ins.soonDays };
+  };
 }
 
 if(document.readyState === 'loading'){
