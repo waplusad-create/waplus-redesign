@@ -6,7 +6,7 @@
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#0f2942">
 <title>창호 에너지 솔루션 · 캠퍼스 디지털 트윈</title>
-<meta name="description" content="Stuttgart-Feuerbach 캠퍼스 마스터플랜과 건물 3D 창호 분석, 층별 2D CAD 평면도·존 인스펙터까지 연결한 창호 에너지 디지털 트윈. 창호 5종과 업그레이드 시 절감액·회수기간·CO₂ 저감, 결로·소음·단열 체감 성능, 월별 비용 추이, 제안서 인쇄(PDF)까지 지원합니다.">
+<meta name="description" content="Stuttgart-Feuerbach 실제 단지 배치도(IMG_0507)를 그대로 재현한 2D 도면·3D 캠퍼스 맵과 건물 3D 창호 분석, 층별 2D CAD 평면도·존 인스펙터까지 연결한 창호 에너지 디지털 트윈. 창호 5종과 업그레이드 시 절감액·회수기간·CO₂ 저감, 결로·소음·단열 체감 성능, 월별 비용 추이, 제안서 인쇄(PDF)까지 지원합니다.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="창호 에너지 솔루션">
 <meta property="og:title" content="창호 에너지 솔루션 · 캠퍼스 디지털 트윈">
@@ -509,6 +509,7 @@ details.assume[open] summary::after{content:'－'}
   aspect-ratio:16 / 9.2; border:1px solid #c3d1c7; min-width:0;
   box-shadow:inset 0 1px 0 rgba(255,255,255,.6);
 }
+.campus-stage.plan{background:#ece8dd; aspect-ratio:1.3 / 1}
 #campusCanvas{position:absolute; inset:0; width:100%; height:100%; display:block; touch-action:none; cursor:pointer}
 .metric-box{
   position:absolute; z-index:3; top:10px; left:10px; width:196px; padding:9px 9px 8px;
@@ -545,12 +546,11 @@ details.assume[open] summary::after{content:'－'}
 .campus-tip .ct-grid b{display:block; font-size:11.5px; font-weight:800; color:var(--navy); white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
 .campus-tip .ct-go{margin-top:7px; padding-top:6px; border-top:1px solid var(--line); font-size:10.5px; font-weight:800; color:var(--accent)}
 .campus-compass{
-  position:absolute; z-index:2; right:12px; top:12px; width:42px; height:42px; border-radius:50%;
-  background:rgba(255,255,255,.9); border:1px solid rgba(15,41,66,.18); pointer-events:none; overflow:hidden;
+  position:absolute; z-index:2; right:12px; top:12px; width:48px; height:48px; border-radius:50%;
+  background:rgba(255,255,255,.93); border:1px solid rgba(15,41,66,.18); pointer-events:none; overflow:hidden;
 }
-.campus-compass .cc-rose{position:absolute; inset:0; display:grid; place-items:center; transition:transform .1s linear}
-.campus-compass span{font-size:10px; font-weight:800; color:#c92a2a; position:absolute; top:3px; left:50%; transform:translateX(-50%)}
-.campus-compass i{display:block; width:0; height:0; border-left:4px solid transparent; border-right:4px solid transparent; border-bottom:13px solid #0f2942; transform:translateY(4px)}
+.campus-compass .cc-rose{position:absolute; inset:0; transition:transform .1s linear}
+.campus-compass .cc-rose svg{display:block; width:100%; height:100%}
 .campus-scale{
   position:absolute; z-index:2; right:12px; bottom:10px; padding:2px 7px; border-radius:5px;
   background:rgba(255,255,255,.86); border:1px solid rgba(15,41,66,.14);
@@ -994,6 +994,7 @@ button:focus-visible, a:focus-visible{outline:2px solid var(--accent); outline-o
   .campus-grid{grid-template-columns:1fr}
   .bldg-list{max-height:280px}
   .floor-wrap{grid-template-columns:1fr}
+  .campus-stage.plan{aspect-ratio:1.4 / 1}
 }
 @media (max-width:720px){
   .app{padding:12px 11px calc(30px + env(safe-area-inset-bottom))}
@@ -1052,6 +1053,7 @@ button:focus-visible, a:focus-visible{outline:2px solid var(--accent); outline-o
   .campus-seg{flex:1 1 auto}
   .campus-seg button{padding:0 8px; font-size:11px; min-height:38px}
   .campus-stage{aspect-ratio:4 / 4.45}
+  .campus-stage.plan{aspect-ratio:4 / 4.9}
   .metric-box{width:auto; top:auto; left:6px; right:6px; bottom:6px; padding:5px 6px; border-radius:9px}
   .mb-title{display:none}
   .metric-list{flex-direction:row; overflow-x:auto; gap:4px; -webkit-overflow-scrolling:touch; padding-bottom:1px}
@@ -1149,7 +1151,11 @@ button:focus-visible, a:focus-visible{outline:2px solid var(--accent); outline-o
         </div>
         <div class="c-controls">
           <div class="seg campus-seg" id="campusSeg" role="group" aria-label="캠퍼스 선택"></div>
-          <div class="seg tab-seg" id="campusTab" role="group" aria-label="표시 방식">
+          <div class="seg tab-seg" id="campusViewSeg" role="group" aria-label="맵 보기 방식">
+            <button type="button" data-cview="3d" class="on" aria-pressed="true">3D 캠퍼스</button>
+            <button type="button" data-cview="2d" aria-pressed="false">2D 도면</button>
+          </div>
+          <div class="seg tab-seg" id="campusTab" role="group" aria-label="건물 표기">
             <button type="button" data-tab="overview" class="on" aria-pressed="true">개요</button>
             <button type="button" data-tab="metric" aria-pressed="false">지표</button>
           </div>
@@ -1167,9 +1173,9 @@ button:focus-visible, a:focus-visible{outline:2px solid var(--accent); outline-o
             </div>
           </div>
           <div class="campus-tip" id="campusHover" hidden></div>
-          <div class="campus-compass" aria-hidden="true"><div class="cc-rose" id="campusCompassRose"><span>N</span><i></i></div></div>
+          <div class="campus-compass" aria-hidden="true"><div class="cc-rose" id="campusCompassRose"><svg viewBox="0 0 60 60" width="100%" height="100%" role="presentation"><circle cx="30" cy="30" r="2.3" fill="#0f2942"/><g stroke="#0f2942" stroke-width="1.1" stroke-opacity=".5" fill="none"><path d="M30 30 H45 M30 30 V45 M30 30 H15 M30 30 V15"/></g><path d="M47.4 30 l-6.4 -3.6 v7.2 z" fill="#c92a2a"/><g font-family="Pretendard, system-ui, sans-serif" font-size="11.5" font-weight="800" text-anchor="middle"><text x="52" y="33.9" fill="#c92a2a">N</text><text x="30" y="57.6" fill="#40546c">O</text><text x="8" y="33.9" fill="#40546c">S</text><text x="30" y="10.6" fill="#40546c">W</text></g></svg></div></div>
           <div class="campus-scale" id="campusScale">—</div>
-          <div class="campus-hint">건물 클릭 → 3D 창호 분석 · 드래그 회전 · 휠 확대</div>
+          <div class="campus-hint" id="campusHint">건물 클릭 → 3D 창호 분석 · 드래그 회전 · 휠 확대 · 더블클릭 초기화</div>
         </div>
         <aside class="campus-side" aria-label="단지 요약과 건물 목록">
           <div class="p-head"><h2>개보수 우선순위 TOP 3</h2><span class="p-sub">절감액 · 열손실 · 노후도</span></div>
@@ -1416,11 +1422,11 @@ button:focus-visible, a:focus-visible{outline:2px solid var(--accent); outline-o
           </div>
           <div class="field">
             <label for="width">가로 폭 <b id="widthOut">—</b></label>
-            <input type="range" id="width" min="8" max="60" step="1">
+            <input type="range" id="width" min="8" max="110" step="1">
           </div>
           <div class="field">
             <label for="depth">세로 폭 <b id="depthOut">—</b></label>
-            <input type="range" id="depth" min="8" max="60" step="1">
+            <input type="range" id="depth" min="8" max="110" step="1">
           </div>
         </div>
 
@@ -1603,7 +1609,7 @@ var PRESETS = {
 };
 var PRESET_ORDER = ['office','apt','retail','house'];
 
-var LIMIT = { floors:[1,30], width:[8,60], depth:[8,60], wwr:[0.20,0.70] };
+var LIMIT = { floors:[1,30], width:[8,110], depth:[8,110], wwr:[0.20,0.70] };
 
 var SUN_DAYS = { spring:80, summer:172, winter:355 };
 var SUN_NAMES = { spring:'봄·가을', summer:'여름', winter:'겨울' };
@@ -1631,7 +1637,7 @@ var DEFAULTS = {
   region:'seoul', preset:'office', floors:12, width:28, depth:20,
   wwr:0.48, orient:'남', view:'target', base:'al', target:'lowe',
   viewMode:'arch', sunSeason:'summer', sunHour:14,
-  level:'campus', campus:'feuerbach', bldId:null, floor:1, zone:null,
+  level:'campus', campus:'feuerbach', bldId:null, floor:1, zone:null, campusView:'3d',
   metric:'priority', zoneUnit:'total', campusTab:'overview', coords:false, minimap:true,
   gasPrice:78, elecPrice:187, roiBasis:'extra', renewed:''
 };
@@ -1654,7 +1660,7 @@ function lsDel(k){ try { localStorage.removeItem('we.'+k); } catch(e){ STORE_OK=
 /* ── 공유 링크(URL 상태) ── */
 var ORIENT_CODE = { '남':'S', '동':'E', '서':'W', '북':'N' };
 var ORIENT_FROM_CODE = { S:'남', E:'동', W:'서', N:'북', '남':'남', '동':'동', '서':'서', '북':'북' };
-var SHARE_KEYS = ['lv','cp','bg','fl','zn','mt','zu','ct','mm','cbt','bld','floors','w','d','wwr','reg','orient','base','tgt','view','mode','season','hour','face','yaw','pitch','zoom','pp','gp','ep','rb','rn'];
+var SHARE_KEYS = ['lv','cp','bg','fl','zn','mt','zu','ct','mm','cbt','pv','bld','floors','w','d','wwr','reg','orient','base','tgt','view','mode','season','hour','face','yaw','pitch','zoom','pp','gp','ep','rb','rn'];
 var lastSharedUrl = '';
 var urlTimer = 0;
 
@@ -1724,6 +1730,7 @@ function applyShareState(qp){
   if(qp.ct !== undefined) s.coords = (qp.ct === '1');
   if(qp.mm !== undefined) s.minimap = (qp.mm !== '0');
   if((v = qp.cbt) && /^(overview|metric)$/.test(v)) s.campusTab = v;
+  if((v = qp.pv) && /^(3d|2d)$/.test(v)) s.campusView = v;
   if(qp.gp !== undefined && qp.gp !== '') s.gasPrice = clamp(Math.round(num(qp.gp, s.gasPrice)), 10, 2000);
   if(qp.ep !== undefined && qp.ep !== '') s.elecPrice = clamp(Math.round(num(qp.ep, s.elecPrice)), 10, 2000);
   if((v = qp.rb) && /^(extra|total)$/.test(v)) s.roiBasis = v;
@@ -1766,6 +1773,7 @@ function buildShareQuery(){
   p.push('ct=' + (state.coords ? 1 : 0));
   p.push('mm=' + (state.minimap ? 1 : 0));
   p.push('cbt=' + state.campusTab);
+  p.push('pv=' + (state.campusView === '2d' ? '2d' : '3d'));
   p.push('rb=' + (state.roiBasis === 'total' ? 'total' : 'extra'));
   if(state.renewed) p.push('rn=' + encodeURIComponent(state.renewed));
   p.push('gp=' + state.gasPrice);
@@ -1842,6 +1850,7 @@ function loadState(){
   r = lsGet('metric'); if(r && METRIC_BY_KEY[r]) s.metric = r;
   r = lsGet('zoneUnit'); if(r && /^(total|m2)$/.test(r)) s.zoneUnit = r;
   r = lsGet('campusTab'); if(r && /^(overview|metric)$/.test(r)) s.campusTab = r;
+  r = lsGet('campusView'); if(r && /^(3d|2d)$/.test(r)) s.campusView = r;
   r = lsGet('coords'); if(r !== null) s.coords = (r === 'true');
   r = lsGet('minimap'); if(r !== null) s.minimap = (r === 'true');
   r = lsGet('gasPrice'); if(r !== null) s.gasPrice = clamp(Math.round(num(r, s.gasPrice)), 10, 2000);
@@ -3356,12 +3365,12 @@ function updateSubline(ev){
     return;
   }
   var fb = state.bldId ? findCampusBld(state.bldId) : null;
-  var head = fb ? (fb.campus.name + ' · ' + fb.b.id + ' ' + fb.b.name) : (R.name + ' (' + R.zone + ') · ' + presetName());
+  var head = fb ? (fb.campus.name + ' · ' + bldNum(fb.b) + ' ' + fb.b.name) : (R.name + ' (' + R.zone + ') · ' + presetName());
   ui.subline.textContent = head + ' · ' + b.floors + '층 · 연면적 ' + fmtArea(ev.target.floorArea) + '㎡ · 창면적 ' + fmtArea(ev.target.aWin) + '㎡ (WWR ' + Math.round(b.wwr*100) + '%)';
 }
 function presetName(){
   var fb = state.bldId ? findCampusBld(state.bldId) : null;
-  if(fb) return fb.b.id + ' ' + fb.b.name;
+  if(fb) return bldNum(fb.b) + ' ' + fb.b.name;
   var p = PRESETS[state.preset];
   return p ? p.name : '직접 설정';
 }
@@ -3632,47 +3641,186 @@ var CAMPUSES = {
   feuerbach: {
     key:'feuerbach', name:'Stuttgart-Feuerbach', short:'Stuttgart-Feuerbach',
     sub:'IT-Campus und Bosch-Zentrum am Feuerbach', region:'stuttgart',
-    note:'동 번호·배치는 Stuttgart-Feuerbach 마스터플랜(IMG_0507)을 반영하고, 건물 수치·문서는 예시 시나리오입니다. 에너지 수치는 개략 검토용(±20~30%)입니다.',
+    note:'동 번호·배치·도로·게이트·나침반(W/S/N/O)은 Stuttgart-Feuerbach 실제 단지 배치도(IMG_0507)를 그대로 재현한 2D 도면/3D 캠퍼스입니다. 층수·준공연도·용도·외피·에너지 수치는 예시 시나리오이며 개략 검토용(±20~30%)입니다.',
+    planSource:'IMG_0507 · Stuttgart-Feuerbach Campusplan',
     roads:[
-      { w:10, pts:[[-64,14],[88,14]] },
-      { w:8,  pts:[[-64,40],[88,40]] },
-      { w:6,  pts:[[-50,-46],[80,-46]] },
-      { w:8,  pts:[[22,-43],[22,74]] },
-      { w:6,  pts:[[-58,-30],[-58,76]] },
-      { w:6,  pts:[[82,-43],[82,76]] },
-      { w:9,  round:true, x:22, z:14, r:10 }
+      { name:'Leobener Straße', w:7.2, pts:[[-365.8,-155.1],[-335.5,-167.2],[-308,-176],[-288.8,-183.7],[-269.5,-194.7],[-247.5,-207.9],[-220,-225.5],[-192.5,-242],[-173.2,-251.9],[-159.5,-259.6],[-132,-273.9],[-110,-283.2],[-88,-287.1],[-66,-282.7],[-44,-270.6],[-22,-264],[5.5,-265.1],[33,-273.9],[53.9,-275],[64.9,-271.2],[82.5,-258.5],[101.8,-247.5],[126.5,-238.7],[154,-235.4],[181.5,-235.4],[206.3,-240.9],[228.3,-251.9],[244.8,-266.8],[255.8,-277.8],[269.5,-284.9]] },
+      { name:'Zur Autobahn', w:6.1, pts:[[-174.4,-253],[-200.8,-265.7],[-228.3,-277.8]] },
+      { name:'Bregenzer Straße', w:6.6, pts:[[-288.8,-183.7],[-253,-157.9],[-220,-135.9],[-181.5,-108.9],[-148.5,-83.6],[-121,-61.6],[-96.3,-38.5],[-71.5,-13.8],[-52.3,0]] },
+      { name:'Wernerstraße', w:6.1, pts:[[-305.2,-174.9],[-287.1,-138.6],[-269.5,-104.5],[-253,-75.9],[-236.5,-49.5],[-218.9,-23.1],[-201.9,4.4],[-188.1,27.5],[-178.2,50.6],[-170.5,74.2],[-167.8,85.2]] },
+      { name:'Bludenzer Straße', w:5.5, pts:[[-277.8,-24.8],[-236.5,-49.5],[-192.5,-66],[-148.5,-83.6]] },
+      { name:'Steiermärker Straße', w:6.1, pts:[[-173.2,-251.9],[-180.4,-222.8],[-184.3,-198],[-185.9,-170.5],[-189.8,-137.5],[-192.5,-107.3],[-171.6,-82.5],[-163.9,-70.4],[-170.5,-44],[-174.4,-11],[-176,22],[-181.5,49.5],[-189.8,74.2],[-196.9,86.9]] },
+      { name:'Am Boschwerk', w:4.4, pts:[[-177.7,-199.1],[-148.5,-203.5],[-118.3,-207.9],[-88,-210.1],[-66,-206.3],[-55,-198]] },
+      { name:'Ernst-Dürr-Straße', w:5, pts:[[-176,-194.7],[-159.5,-174.9],[-140.2,-151.2],[-121,-130.9],[-101.8,-114.4],[-82.5,-101.8]] },
+      { name:'Giuliani-Klein-Straße', w:4.4, pts:[[-121,-134.8],[-93.5,-116.6],[-66,-100.1],[-38.5,-86.9],[-11,-79.8]] },
+      { name:'Hermann-Grimmeisen-Straße', w:5, pts:[[-93.5,-166.1],[-66,-149.6],[-38.5,-130.9],[-11,-112.8],[16.5,-97.9],[44,-86.9]] },
+      { name:'Hans-Walz-Straße', w:4.4, pts:[[-52.3,-185.9],[-22,-189.2],[11,-192.5],[44,-196.9],[77,-201.3]] },
+      { name:'Karl-Märx-Weg', w:4.4, pts:[[-66,-103.4],[-33,-105.6],[0,-111.1],[27.5,-118.3],[49.5,-122.7],[77,-125.4],[104.5,-127.6]] },
+      { name:'Hermann-Feilner-Straße', w:4.4, pts:[[-33,-51.7],[0,-49.5],[33,-48.4],[60.5,-52.3],[82.5,-64.9],[110,-71.5],[137.5,-75.9],[165,-82.5]] },
+      { name:'Reinhard-Straße', w:4.4, pts:[[93.5,-192.5],[96.3,-165],[97.9,-137.5],[100.1,-110],[103.4,-88],[110,-77]] },
+      { name:'Siegelbergstraße', w:6.6, pts:[[269.5,-284.9],[283.2,-272.2],[292.6,-251.9],[295.9,-228.3],[291.5,-200.8],[281.6,-173.2],[266.8,-147.4],[247.5,-122.1],[225.5,-97.9],[202.4,-77],[178.8,-60.5],[154,-48.4],[126.5,-28.6],[104.5,-12.1],[82.5,-2.8],[57.8,-2.2],[27.5,-6.6],[-5.5,-8.2],[-38.5,-5.5],[-71.5,-2.2],[-96.3,0]] },
+      { name:'Rheinstahlstraße', w:3.9, pts:[[206.3,-198],[202.4,-176],[198,-154],[192.5,-132]] },
+      { name:'Eugen-Kayser-Straße', w:4.4, pts:[[-159.5,-88],[-132,-79.8],[-110,-68.8],[-88,-57.8],[-71.5,-50.6]] },
+      { name:'Siemensstraße', w:6.6, pts:[[-180.4,110],[-203.5,122.1],[-228.3,140.2],[-253,165],[-277.8,189.8],[-302.5,213.4],[-328.9,218.9]] },
+      { name:'Kruppstraße', w:5.5, pts:[[-187,162.2],[-154,171.6],[-121,184.3],[-88,198],[-60.5,213.4],[-35.8,233.8],[-13.8,255.8]] },
+      { name:'Borsigstraße', w:5, pts:[[-159.5,104.5],[-132,116.6],[-104.5,130.4],[-79.8,144.7],[-57.8,161.2],[-35.8,181.5],[-13.8,204.6],[8.2,228.3],[27.5,250.3]] },
+      { name:'Siegelstraße', w:5.5, pts:[[-335.5,217.3],[-286,236.5],[-236.5,258.5],[-187,280.5],[-143,302.5],[-121,327.2]] },
+      { name:'Magirusstraße', w:5.5, pts:[[-13.8,251.9],[-33,269.5],[-55,291.5],[-79.8,313.5],[-104.5,332.8]] },
+      { name:'Kruppstraße 14', w:3.9, pts:[[-202.4,165],[-187,178.8],[-170.5,192.5]] },
+      { name:'S-Bahn', w:4.4, pts:[[-228.3,2.8],[-236.5,27.5],[-250.3,52.3],[-269.5,77],[-288.8,99],[-305.2,114.4]] }
     ],
-    greens:[
-      { x:-32, z:27.5, w:44, d:15 },
-      { x:12, z:-38, w:10, d:8 },
-      { x:88, z:20, w:8, d:52 }
+    gates:[
+      { t:'Tor 1', x:-33, z:-27.5, dx:-4, dy:16, rot:-4 },
+      { t:'Tor 2', x:-106.7, z:-39.6, dx:4, dy:18, rot:8 },
+      { t:'Tor 5', x:-79.2, z:-203.5, dx:-6, dy:-18, rot:0 },
+      { t:'Tor 6', x:-130.9, z:-196.9, dx:6, dy:-6, rot:86 },
+      { t:'Tor 7', x:70.4, z:-244.8, dx:6, dy:12, rot:0 },
+      { t:'Tor 10', x:-182.6, z:-173.8, dx:14, dy:8, rot:30 },
+      { t:'Tor 15', x:-96.3, z:188.1, dx:-4, dy:18, rot:86 },
+      { t:'Tor 22', x:300.3, z:149.6, dx:-6, dy:12, rot:86 },
+      { t:'Tor 23', x:319.6, z:148.5, dx:4, dy:12, rot:86 }
     ],
-    parking:[
-      { x:70, z:27, w:14, d:10 },
-      { x:71, z:-38, w:14, d:9 }
+    labels:[
+      { t:'Zur Autobahn', x:-253, z:-268.4, rot:-28, size:16, bold:1 },
+      { t:'Am Boschwerk', x:-159.5, z:-209, rot:-6, size:11, bold:0 },
+      { t:'Leobener Straße 94', x:-92.4, z:-286, rot:12, size:11, bold:0 },
+      { t:'Leobener Straße 110/1', x:69.3, z:-291.5, rot:78, size:10, bold:0 },
+      { t:'Bregenzer Straße 26', x:-224.4, z:-152.9, rot:42, size:10, bold:0 },
+      { t:'Bludenzer Straße', x:-261.2, z:-35.2, rot:-22, size:11, bold:0 },
+      { t:'Wernerstraße 42-46', x:-290.4, z:-141.9, rot:62, size:10, bold:0 },
+      { t:'Wernerstraße 51/1', x:-78.1, z:-2.2, rot:4, size:10, bold:0 },
+      { t:'Siemensstraße', x:-228.3, z:108.9, rot:-14, size:11, bold:0 },
+      { t:'Siemensstraße', x:-301.4, z:184.3, rot:-44, size:11, bold:0 },
+      { t:'Kruppstraße 17', x:-148.5, z:180.4, rot:20, size:11, bold:0 },
+      { t:'Kruppstraße 14', x:-199.1, z:171.6, rot:62, size:9, bold:0 },
+      { t:'Siegelstraße', x:-286, z:240.9, rot:24, size:11, bold:0 },
+      { t:'Magirusstraße', x:-66, z:286, rot:-58, size:11, bold:0 },
+      { t:'Borsigstraße', x:-110, z:132, rot:26, size:11, bold:0 },
+      { t:'Siegelbergstraße', x:71.5, z:0, rot:-24, size:11, bold:0 },
+      { t:'Siegelbergstraße', x:251.9, z:-181.5, rot:78, size:10, bold:0 },
+      { t:'Hermann-Feilner-Str.', x:22, z:-46.2, rot:3, size:10, bold:0 },
+      { t:'Karl-Märx-Weg', x:-38.5, z:-99, rot:6, size:9, bold:0 },
+      { t:'Hans-Walz-Str.', x:-20.9, z:-194.2, rot:0, size:10, bold:0 },
+      { t:'Hermann-Grimmeisen-Straße', x:-66, z:-151.2, rot:34, size:10, bold:0 },
+      { t:'Giuliani-Klein-Str.', x:-100.1, z:-121, rot:40, size:9, bold:0 },
+      { t:'Ernst-Dürr-Straße', x:-159.5, z:-155.1, rot:42, size:9, bold:0 },
+      { t:'Teinacher Straße', x:-144.7, z:-162.2, rot:80, size:8, bold:0 },
+      { t:'Reinhard-Straße', x:100.7, z:-143, rot:84, size:9, bold:0 },
+      { t:'Eugen-Kayser-Str.', x:-132, z:-79.2, rot:22, size:9, bold:0 },
+      { t:'IT-Campus und Bosch-Zentrum', x:-88, z:92.4, rot:0, size:18, bold:1 },
+      { t:'am Feuerbach', x:-88, z:107.3, rot:0, size:18, bold:1 },
+      { t:'S-Bahn', x:-240.9, z:107.8, rot:0, size:11, bold:1 },
+      { t:'U-Bahn', x:-258.5, z:59.4, rot:-60, size:12, bold:1 },
+      { t:'Bahnhof', x:-255.2, z:82.5, rot:-30, size:12, bold:0 },
+      { t:'Busbahnhof', x:-237.6, z:78.1, rot:-16, size:12, bold:0 }
     ],
-    trees:[[-49,24],[-43,31],[-36,22],[-28,32],[-20,24],[-13,31],[-48,33],[-6,24],[-41,26],[-24,28],[12,-38],[16,-36],[86,8],[86,28],[86,48],[86,66]],
+    insets:[
+      { t:'034 / 034a', x0:64.4, z0:88, x1:185.4, z1:192.5 },
+      { t:'063', x0:190.9, z0:43.5, x1:258.5, z1:112.8 },
+      { t:'048a', x0:280.5, z0:-62.2, x1:374, z1:27.5 },
+      { t:'060 / 061 / 062', x0:293.7, z0:44, x1:374, z1:228.3 }
+    ],
+    markers:[ { k:'s', x:-250.3, z:96.3 }, { k:'u', x:-216.2, z:57.8 } ],
     buildings:[
-      { id:'Fe101D', name:'주차·기술동',       use:'주차 · 기술지원',     x:-44, z:-30, w:14, d:11, floors:5, wwr:0.36, orient:'남', base:'al', target:'lowe', roof:'flat',   year:1978 },
-      { id:'Fe101A', name:'개발 랩',           use:'R&D 랩 · 시제품',     x:-26, z:-31, w:13, d:10, floors:4, wwr:0.42, orient:'남', base:'dg', target:'lowe', roof:'flat',   year:1985 },
-      { id:'Fe203',  name:'프로토타입 제작동', use:'제작 · 프로토타입',   x:-6,  z:-30, w:18, d:12, floors:3, wwr:0.40, orient:'남', base:'al', target:'tri',  roof:'flat',   year:1972 },
-      { id:'Fe220',  name:'제조·조립 A동',     use:'제조 · 조립',         x:-42, z:-7,  w:22, d:13, floors:3, wwr:0.38, orient:'남', base:'al', target:'lowe', roof:'flat',   year:1968 },
-      { id:'Fe310',  name:'IT-Campus 본관',    use:'IT · 개발 오피스',    x:-6,  z:-8,  w:24, d:15, floors:6, wwr:0.48, orient:'남', base:'dg', target:'lowe', roof:'solar',  year:1998 },
-      { id:'Fe380',  name:'R&D 오피스',        use:'연구 · 개발 오피스',  x:40,  z:-6,  w:20, d:12, floors:4, wwr:0.47, orient:'남', base:'dg', target:'lowe', roof:'flat',   year:2001 },
-      { id:'Fe385',  name:'시험·인증 센터',    use:'시험 · 인증',         x:66,  z:-6,  w:16, d:12, floors:3, wwr:0.44, orient:'동', base:'al', target:'lowe', roof:'flat',   year:1993 },
-      { id:'Fe530',  name:'물류·창고동',       use:'물류 · 창고',         x:40,  z:-30, w:20, d:11, floors:2, wwr:0.28, orient:'남', base:'al', target:'dg',   roof:'flat',   year:1975 },
-      { id:'Fe531',  name:'유틸리티·설비동',   use:'유틸리티 · 설비',     x:66,  z:-30, w:16, d:11, floors:3, wwr:0.32, orient:'남', base:'al', target:'lowe', roof:'flat',   year:1975 },
-      { id:'Fe401',  name:'컨퍼런스·교육동',   use:'컨퍼런스 · 교육',     x:34,  z:26,  w:18, d:11, floors:4, wwr:0.50, orient:'남', base:'dg', target:'lowe', roof:'flat',   year:2004 },
-      { id:'Fe605',  name:'데이터센터·IT동',   use:'데이터센터 · IT',     x:54,  z:26,  w:17, d:11, floors:5, wwr:0.34, orient:'서', base:'dg', target:'tri',  roof:'solar',  year:1996 },
-      { id:'Fe601',  name:'오피스 A동',        use:'사무 · 오피스',       x:40,  z:53,  w:22, d:10, floors:4, wwr:0.46, orient:'남', base:'dg', target:'lowe', roof:'flat',   year:1988 },
-      { id:'Fe602',  name:'오피스 B동',        use:'사무 · 오피스',       x:65,  z:53,  w:18, d:10, floors:4, wwr:0.46, orient:'남', base:'dg', target:'lowe', roof:'flat',   year:1988 },
-      { id:'Fe603',  name:'연구·시험동',       use:'연구 · 시험',         x:40,  z:68,  w:20, d:9,  floors:3, wwr:0.42, orient:'남', base:'al', target:'lowe', roof:'flat',   year:1982 },
-      { id:'Fe604',  name:'오피스 C동',        use:'사무 · 오피스',       x:64,  z:68,  w:18, d:9,  floors:4, wwr:0.44, orient:'남', base:'al', target:'lowe', roof:'flat',   year:1984 },
-      { id:'Fe701',  name:'IT-Campus 남관',    use:'IT · 개발 오피스',    x:-40, z:56,  w:24, d:12, floors:5, wwr:0.48, orient:'남', base:'dg', target:'lowe', roof:'solar',  year:2008 },
-      { id:'Fe710',  name:'IT-Campus 중앙관',  use:'IT · 교육 오피스',    x:-10, z:58,  w:22, d:12, floors:4, wwr:0.46, orient:'남', base:'dg', target:'lowe', roof:'solar',  year:2009 },
-      { id:'Fe729',  name:'교육·세미나동',     use:'교육 · 세미나',       x:-36, z:71,  w:15, d:8,  floors:2, wwr:0.40, orient:'남', base:'al', target:'lowe', roof:'green',  year:1991 },
-      { id:'Fe732',  name:'복지·카페테리아',   use:'복지 · 카페테리아',   x:-12, z:71,  w:15, d:8,  floors:2, wwr:0.38, orient:'남', base:'al', target:'lowe', roof:'flat',   year:1991 },
-      { id:'Fe032',  name:'지원동 (Kita)',     use:'어린이집 · 지원',     x:7,   z:71,  w:11, d:8,  floors:2, wwr:0.36, orient:'동', base:'al', target:'lowe', roof:'green',  year:2012 }
+      { id:'Fe101D', name:'제조 Hall D', use:'제조·조립', zone:'Feuerbach-Nord', x:-242, z:-180.4, w:35.2, d:25.3, rot:-6, floors:3, wwr:0.3, orient:'동', base:'al', target:'lowe', roof:'flat', year:1978 },
+      { id:'Fe101C', name:'제조 Hall C', use:'제조·조립', zone:'Feuerbach-Nord', x:-243.1, z:-155.7, w:37.4, d:11, rot:66, floors:3, wwr:0.3, orient:'남', base:'al', target:'lowe', roof:'flat', year:1980 },
+      { id:'Fe101B', name:'제조 Hall B', use:'제조·조립', zone:'Feuerbach-Nord', x:-214.5, z:-127.1, w:49.5, d:12.1, rot:52, floors:3, wwr:0.3, orient:'남', base:'al', target:'tri', roof:'flat', year:1976 },
+      { id:'Fe101A', name:'제조 Hall A', use:'제조·조립', zone:'Feuerbach-Nord', x:-207.9, z:-146.3, w:45.1, d:16.5, rot:80, floors:4, wwr:0.3, orient:'남', base:'al', target:'tri', roof:'flat', year:1974 },
+      { id:'Fe105', name:'기술동 105', use:'기술·지원', zone:'Feuerbach-Nord', x:-189.8, z:-173.8, w:29.7, d:8.2, rot:77, floors:3, wwr:0.4, orient:'남', base:'al', target:'lowe', roof:'flat', year:1985 },
+      { id:'Fe106', name:'기술동 106', use:'기술·지원', zone:'Feuerbach-Nord', x:-177.7, z:-131.5, w:48.4, d:11.6, rot:86, floors:4, wwr:0.3, orient:'남', base:'dg', target:'lowe', roof:'flat', year:1985 },
+      { id:'Fe171', name:'창고 171', use:'창고·물류', zone:'Feuerbach-Nord', x:-196.9, z:-109.5, w:22, d:7.7, rot:62, floors:2, wwr:0.3, orient:'남', base:'al', target:'dg', roof:'flat', year:1979 },
+      { id:'Fe213', name:'시험동 213', use:'시험·인증', zone:'Feuerbach-Nord', x:-176.6, z:-192, w:26.4, d:11, rot:52, floors:3, wwr:0.4, orient:'남', base:'al', target:'lowe', roof:'flat', year:1982 },
+      { id:'Fe241', name:'기술동 241', use:'기술·지원', zone:'Feuerbach-Nord', x:-159.5, z:-197.5, w:16.5, d:7.7, rot:45, floors:2, wwr:0.3, orient:'동', base:'al', target:'lowe', roof:'flat', year:1980 },
+      { id:'Fe250', name:'기술동 250', use:'기술·지원', zone:'Feuerbach-Nord', x:-144.1, z:-199.1, w:16.5, d:7.7, rot:45, floors:2, wwr:0.4, orient:'동', base:'al', target:'lowe', roof:'flat', year:1980 },
+      { id:'Fe240', name:'제조 지원동 240', use:'제조 지원', zone:'Feuerbach-Nord', x:-155.7, z:-178.8, w:39.6, d:11, rot:37, floors:3, wwr:0.3, orient:'동', base:'al', target:'tri', roof:'flat', year:1975 },
+      { id:'Fe243', name:'제조 지원동 243', use:'제조 지원', zone:'Feuerbach-Nord', x:-133.7, z:-174.4, w:20.9, d:9.9, rot:55, floors:3, wwr:0.3, orient:'남', base:'al', target:'tri', roof:'flat', year:1975 },
+      { id:'Fe572', name:'제조 Hall 572', use:'제조·조립', zone:'Feuerbach-Nord', x:-79.8, z:-193.1, w:47.3, d:31.9, rot:-7, floors:3, wwr:0.3, orient:'동', base:'al', target:'lowe', roof:'flat', year:1972 },
+      { id:'Fe203', name:'프로토타입 제작동', use:'제조·프로토타입', zone:'Feuerbach-Nord', x:-117.7, z:-155.1, w:59.4, d:30.8, rot:44, floors:3, wwr:0.3, orient:'동', base:'al', target:'tri', roof:'flat', year:1972 },
+      { id:'Fe220', name:'제조·조립 A동', use:'제조·조립', zone:'Feuerbach-Nord', x:-140.2, z:-115.5, w:55, d:29.7, rot:42, floors:3, wwr:0.3, orient:'동', base:'al', target:'tri', roof:'flat', year:1968 },
+      { id:'Fe246', name:'연구동 246', use:'연구·개발', zone:'Feuerbach-Nord', x:-126, z:-93.5, w:24.2, d:12.1, rot:48, floors:3, wwr:0.4, orient:'남', base:'dg', target:'lowe', roof:'flat', year:1988 },
+      { id:'Fe247', name:'연구동 247', use:'연구·개발', zone:'Feuerbach-Nord', x:-112.8, z:-84.2, w:28.6, d:16.5, rot:45, floors:4, wwr:0.5, orient:'동', base:'dg', target:'lowe', roof:'flat', year:1988 },
+      { id:'Fe248', name:'기술동 248', use:'기술·지원', zone:'Feuerbach-Nord', x:-161.2, z:-86.9, w:12.1, d:9.9, rot:45, floors:2, wwr:0.4, orient:'동', base:'al', target:'lowe', roof:'flat', year:1984 },
+      { id:'Fe210', name:'연구동 210', use:'연구·개발', zone:'Feuerbach-Nord', x:-150.2, z:-66, w:41.2, d:16.5, rot:45, floors:3, wwr:0.4, orient:'동', base:'dg', target:'lowe', roof:'flat', year:1990 },
+      { id:'Fe320', name:'연구동 320', use:'연구·개발', zone:'Feuerbach-Nord', x:-84.2, z:-98.5, w:37.4, d:16.5, rot:40, floors:4, wwr:0.4, orient:'동', base:'dg', target:'lowe', roof:'flat', year:1991 },
+      { id:'Fe320a', name:'연구동 320a', use:'연구·개발', zone:'Feuerbach-Nord', x:-67.7, z:-89.1, w:41.8, d:16.5, rot:42, floors:4, wwr:0.5, orient:'동', base:'dg', target:'lowe', roof:'flat', year:1994 },
+      { id:'Fe310', name:'IT-Campus 본관', use:'IT · 개발 오피스', zone:'Feuerbach-Nord', x:-59.4, z:-119.4, w:71.5, d:31.9, rot:42, floors:6, wwr:0.4, orient:'동', base:'dg', target:'lowe', roof:'solar', year:1998 },
+      { id:'Fe343', name:'기술동 343', use:'기술·지원', zone:'Feuerbach-Nord', x:-75.9, z:-53.9, w:18.7, d:13.2, rot:20, floors:3, wwr:0.3, orient:'동', base:'al', target:'lowe', roof:'flat', year:1986 },
+      { id:'Fe341', name:'기술동 341', use:'기술·지원', zone:'Feuerbach-Nord', x:-49.5, z:-52.8, w:25.3, d:13.2, rot:15, floors:3, wwr:0.4, orient:'동', base:'al', target:'lowe', roof:'flat', year:1986 },
+      { id:'Fe346', name:'기술동 346', use:'기술·지원', zone:'Feuerbach-Nord', x:-111.1, z:-39.6, w:17.6, d:12.1, rot:20, floors:2, wwr:0.3, orient:'동', base:'al', target:'lowe', roof:'flat', year:1984 },
+      { id:'Fe345', name:'기술동 345', use:'기술·지원', zone:'Feuerbach-Nord', x:-116.6, z:-31.9, w:18.7, d:15.4, rot:20, floors:2, wwr:0.4, orient:'동', base:'al', target:'lowe', roof:'flat', year:1984 },
+      { id:'Fe344', name:'기술동 344', use:'기술·지원', zone:'Feuerbach-Nord', x:-37.4, z:-39.6, w:13.2, d:12.1, rot:20, floors:2, wwr:0.3, orient:'동', base:'al', target:'lowe', roof:'flat', year:1984 },
+      { id:'Fe339', name:'Parkdeck 339', use:'주차', zone:'Feuerbach-Nord', x:-68.8, z:-20.9, w:39.6, d:22, rot:8, floors:4, wwr:0.3, orient:'동', base:'dg', target:'lowe', roof:'flat', year:1995 },
+      { id:'Fe380', name:'R&D 오피스', use:'연구·개발 오피스', zone:'Feuerbach-Nord', x:15.4, z:-69.3, w:48.4, d:14.3, rot:8, floors:4, wwr:0.4, orient:'동', base:'dg', target:'lowe', roof:'green', year:2001 },
+      { id:'Fe381', name:'시험동 381', use:'시험·인증', zone:'Feuerbach-Nord', x:20.4, z:-88, w:22, d:11, rot:5, floors:3, wwr:0.4, orient:'동', base:'dg', target:'lowe', roof:'flat', year:1992 },
+      { id:'Fe385', name:'시험·인증 센터', use:'시험·인증', zone:'Feuerbach-Nord', x:53.9, z:-101.8, w:40.7, d:28.6, rot:6, floors:3, wwr:0.4, orient:'동', base:'dg', target:'lowe', roof:'flat', year:1993 },
+      { id:'Fe392', name:'연구·시험동 392', use:'연구·시험', zone:'Feuerbach-Nord', x:84.2, z:-115, w:23.1, d:13.2, rot:6, floors:2, wwr:0.4, orient:'동', base:'al', target:'lowe', roof:'flat', year:1989 },
+      { id:'Fe394', name:'연구·시험동 394', use:'연구·시험', zone:'Feuerbach-Nord', x:86.4, z:-86.9, w:29.7, d:11, rot:6, floors:3, wwr:0.4, orient:'동', base:'al', target:'lowe', roof:'flat', year:1989 },
+      { id:'Fe395', name:'연구·시험동 395', use:'연구·시험', zone:'Feuerbach-Nord', x:83.6, z:-102.3, w:23.1, d:14.3, rot:6, floors:2, wwr:0.4, orient:'동', base:'al', target:'lowe', roof:'flat', year:1989 },
+      { id:'Fe401', name:'컨퍼런스·교육동', use:'컨퍼런스·교육', zone:'Feuerbach-Nord', x:97.9, z:-48.4, w:67.1, d:24.2, rot:-30, floors:4, wwr:0.4, orient:'동', base:'lowe', target:'tri', roof:'flat', year:2004 },
+      { id:'Fe410', name:'기술동 410', use:'기술·지원', zone:'Feuerbach-Nord', x:-34.1, z:-8.8, w:16.5, d:7.7, rot:4, floors:2, wwr:0.3, orient:'동', base:'al', target:'lowe', roof:'flat', year:1982 },
+      { id:'Fe412', name:'제조·조립 B동', use:'제조·조립', zone:'Feuerbach-Nord', x:-20.9, z:-33, w:25.3, d:15.4, rot:15, floors:3, wwr:0.3, orient:'동', base:'al', target:'lowe', roof:'flat', year:1979 },
+      { id:'Fe413', name:'기술동 413', use:'기술·지원', zone:'Feuerbach-Nord', x:-4.4, z:-46.2, w:22, d:12.1, rot:10, floors:3, wwr:0.4, orient:'동', base:'al', target:'lowe', roof:'flat', year:1982 },
+      { id:'Fe529', name:'물류·창고 Hall 529', use:'물류·창고', zone:'Feuerbach-Nord', x:-42.9, z:-141.9, w:59.4, d:39.6, rot:50, floors:3, wwr:0.3, orient:'남', base:'al', target:'tri', roof:'flat', year:1970 },
+      { id:'Fe530', name:'물류·창고동 530', use:'물류·창고', zone:'Feuerbach-Nord', x:-13.8, z:-138.6, w:55, d:27.5, rot:78, floors:2, wwr:0.3, orient:'남', base:'al', target:'dg', roof:'flat', year:1975 },
+      { id:'Fe533', name:'유틸리티·설비동 533', use:'유틸리티·설비', zone:'Feuerbach-Nord', x:26.4, z:-141.9, w:37.4, d:12.1, rot:82, floors:3, wwr:0.3, orient:'남', base:'al', target:'lowe', roof:'flat', year:1980 },
+      { id:'Fe534', name:'제조동 534', use:'제조·조립', zone:'Feuerbach-Nord', x:-4.4, z:-180.4, w:40.7, d:13.2, rot:4, floors:3, wwr:0.3, orient:'동', base:'al', target:'lowe', roof:'flat', year:1976 },
+      { id:'Fe535', name:'제조동 535', use:'제조·조립', zone:'Feuerbach-Nord', x:36.9, z:-167.2, w:28.6, d:12.1, rot:4, floors:3, wwr:0.3, orient:'동', base:'al', target:'lowe', roof:'flat', year:1976 },
+      { id:'Fe536', name:'제조동 536', use:'제조·조립', zone:'Feuerbach-Nord', x:67.7, z:-172.7, w:48.4, d:14.3, rot:4, floors:3, wwr:0.3, orient:'동', base:'al', target:'tri', roof:'flat', year:1978 },
+      { id:'Fe531', name:'유틸리티·설비동 531', use:'유틸리티·설비', zone:'Feuerbach-Nord', x:68.8, z:-137.5, w:48.4, d:19.8, rot:4, floors:3, wwr:0.3, orient:'동', base:'al', target:'lowe', roof:'solar', year:1975 },
+      { id:'Fe554', name:'기술동 554', use:'기술·지원', zone:'Feuerbach-Nord', x:17.6, z:-195.8, w:18.7, d:8.8, rot:5, floors:2, wwr:0.4, orient:'동', base:'al', target:'lowe', roof:'flat', year:1986 },
+      { id:'Fe557', name:'기술동 557', use:'기술·지원', zone:'Feuerbach-Nord', x:72.6, z:-202.4, w:17.6, d:12.1, rot:5, floors:3, wwr:0.3, orient:'동', base:'al', target:'lowe', roof:'flat', year:1986 },
+      { id:'Fe560', name:'오피스동 560', use:'오피스', zone:'Feuerbach-Nord', x:41.8, z:-200.8, w:39.6, d:16.5, rot:8, floors:4, wwr:0.5, orient:'동', base:'dg', target:'lowe', roof:'flat', year:1990 },
+      { id:'Fe561', name:'기술동 561', use:'기술·지원', zone:'Feuerbach-Nord', x:69.9, z:-222.8, w:17.6, d:9.9, rot:5, floors:3, wwr:0.3, orient:'동', base:'al', target:'lowe', roof:'flat', year:1986 },
+      { id:'Fe562', name:'오피스동 562', use:'오피스', zone:'Feuerbach-Nord', x:38.5, z:-222.2, w:38.5, d:16.5, rot:6, floors:4, wwr:0.5, orient:'동', base:'dg', target:'lowe', roof:'flat', year:1990 },
+      { id:'Fe567', name:'기술동 567', use:'기술·지원', zone:'Feuerbach-Nord', x:83.1, z:-233.8, w:16.5, d:7.7, rot:5, floors:2, wwr:0.3, orient:'동', base:'al', target:'lowe', roof:'flat', year:1986 },
+      { id:'Fe590', name:'Kita 590', use:'어린이집·지원', zone:'Feuerbach-Nord', x:-127.6, z:-266.2, w:55, d:14.3, rot:9, floors:2, wwr:0.4, orient:'동', base:'lowe', target:'tri', roof:'green', year:2012 },
+      { id:'Fe591', name:'Parkdeck 591', use:'주차', zone:'Feuerbach-Nord', x:-81.4, z:-250.8, w:61.6, d:23.1, rot:-12, floors:4, wwr:0.2, orient:'동', base:'dg', target:'lowe', roof:'flat', year:1998 },
+      { id:'Fe592', name:'Parkdeck 592', use:'주차', zone:'Feuerbach-Nord', x:14.9, z:-239.3, w:85.8, d:15.4, rot:-2, floors:4, wwr:0.2, orient:'동', base:'dg', target:'lowe', roof:'flat', year:1998 },
+      { id:'Fe593', name:'기술동 593', use:'기술·지원', zone:'Feuerbach-Nord', x:-18.7, z:-233.2, w:30.3, d:8.8, rot:2, floors:2, wwr:0.4, orient:'동', base:'al', target:'lowe', roof:'flat', year:1988 },
+      { id:'Fe600', name:'지원동 600', use:'오피스 지원', zone:'Feuerbach-Nord', x:119.9, z:-132, w:36.3, d:9.9, rot:80, floors:3, wwr:0.5, orient:'남', base:'dg', target:'lowe', roof:'flat', year:1992 },
+      { id:'Fe601', name:'오피스 A동', use:'사무·오피스', zone:'Feuerbach-Nord', x:149.6, z:-137.5, w:55, d:23.1, rot:8, floors:4, wwr:0.5, orient:'동', base:'dg', target:'lowe', roof:'flat', year:1988 },
+      { id:'Fe602', name:'오피스 B동', use:'사무·오피스', zone:'Feuerbach-Nord', x:149.6, z:-118.8, w:50.6, d:19.8, rot:8, floors:4, wwr:0.5, orient:'동', base:'dg', target:'lowe', roof:'flat', year:1988 },
+      { id:'Fe603', name:'연구·시험동 603', use:'연구·시험', zone:'Feuerbach-Nord', x:154, z:-102.3, w:50.6, d:13.2, rot:8, floors:3, wwr:0.4, orient:'동', base:'al', target:'lowe', roof:'flat', year:1982 },
+      { id:'Fe604', name:'오피스 C동', use:'사무·오피스', zone:'Feuerbach-Nord', x:154, z:-160.6, w:68.8, d:28.6, rot:8, floors:4, wwr:0.5, orient:'동', base:'al', target:'lowe', roof:'solar', year:1984 },
+      { id:'Fe605', name:'데이터센터·IT동', use:'데이터센터·IT', zone:'Feuerbach-Nord', x:156.8, z:-179.9, w:69.3, d:12.1, rot:8, floors:5, wwr:0.3, orient:'동', base:'dg', target:'tri', roof:'solar', year:1996 },
+      { id:'Fe608', name:'오피스 E동', use:'오피스', zone:'Feuerbach-Nord', x:168.9, z:-199.7, w:38.5, d:12.1, rot:5, floors:3, wwr:0.5, orient:'동', base:'dg', target:'lowe', roof:'flat', year:1991 },
+      { id:'Fe609', name:'지원동 609', use:'오피스 지원', zone:'Feuerbach-Nord', x:116.6, z:-105.6, w:30.3, d:9.9, rot:80, floors:3, wwr:0.5, orient:'남', base:'dg', target:'lowe', roof:'flat', year:1992 },
+      { id:'Fe613', name:'기술동 613', use:'기술·지원', zone:'Feuerbach-Nord', x:189.8, z:-227.7, w:23.1, d:12.1, rot:85, floors:2, wwr:0.4, orient:'남', base:'al', target:'lowe', roof:'flat', year:1985 },
+      { id:'Fe614', name:'제조 지원동 614', use:'제조 지원', zone:'Feuerbach-Nord', x:215.6, z:-197.5, w:26.4, d:12.1, rot:35, floors:3, wwr:0.4, orient:'동', base:'al', target:'lowe', roof:'flat', year:1983 },
+      { id:'Fe615', name:'오피스 D동 615', use:'오피스·교육', zone:'Feuerbach-Nord', x:187, z:-162.2, w:46.2, d:25.3, rot:10, floors:4, wwr:0.4, orient:'동', base:'dg', target:'lowe', roof:'flat', year:1994 },
+      { id:'Fe616', name:'제조 지원동 616', use:'제조 지원', zone:'Feuerbach-Nord', x:223.9, z:-211.8, w:25.3, d:12.1, rot:35, floors:3, wwr:0.3, orient:'동', base:'al', target:'lowe', roof:'flat', year:1983 },
+      { id:'Fe617', name:'제조 지원동 617', use:'제조 지원', zone:'Feuerbach-Nord', x:217.3, z:-180.4, w:25.3, d:12.1, rot:35, floors:3, wwr:0.3, orient:'동', base:'al', target:'lowe', roof:'flat', year:1983 },
+      { id:'Fe618', name:'제조 지원동 618', use:'제조 지원', zone:'Feuerbach-Nord', x:228.8, z:-221.7, w:19.8, d:11, rot:35, floors:2, wwr:0.3, orient:'동', base:'al', target:'lowe', roof:'flat', year:1983 },
+      { id:'Fe619', name:'오피스 F동 619', use:'오피스', zone:'Feuerbach-Nord', x:149.1, z:-216.2, w:45.1, d:17.6, rot:-3, floors:4, wwr:0.5, orient:'동', base:'dg', target:'lowe', roof:'flat', year:1993 },
+      { id:'Fe620', name:'오피스 G동 620', use:'오피스', zone:'Feuerbach-Nord', x:133.1, z:-188.7, w:35.2, d:13.2, rot:8, floors:4, wwr:0.5, orient:'동', base:'dg', target:'lowe', roof:'flat', year:1993 },
+      { id:'Fe628', name:'제조 지원동 628', use:'제조 지원', zone:'Feuerbach-Nord', x:213.4, z:-226.6, w:24.2, d:12.1, rot:35, floors:3, wwr:0.3, orient:'동', base:'al', target:'lowe', roof:'flat', year:1983 },
+      { id:'Fe631', name:'주차·기술동 631', use:'주차·기술', zone:'Feuerbach-Nord', x:121, z:-218.9, w:37.4, d:17.6, rot:82, floors:5, wwr:0.3, orient:'남', base:'al', target:'lowe', roof:'flat', year:1988 },
+      { id:'Fe632', name:'지원동 632', use:'지원동', zone:'Feuerbach-Nord', x:99, z:-176.6, w:18.7, d:14.3, rot:5, floors:3, wwr:0.4, orient:'동', base:'al', target:'lowe', roof:'flat', year:1989 },
+      { id:'Fe664', name:'기술동 664', use:'기술·지원', zone:'Feuerbach-Nord', x:134.8, z:-68.8, w:18.7, d:7.7, rot:5, floors:2, wwr:0.3, orient:'동', base:'al', target:'lowe', roof:'flat', year:1987 },
+      { id:'Fe673', name:'제조동 673', use:'제조동', zone:'Feuerbach-Nord', x:184.8, z:-130.9, w:34.1, d:24.2, rot:30, floors:3, wwr:0.3, orient:'동', base:'al', target:'lowe', roof:'flat', year:1981 },
+      { id:'Fe680', name:'물류·창고동 680', use:'물류·창고', zone:'Feuerbach-Nord', x:221.1, z:-249.2, w:28.6, d:22, rot:35, floors:3, wwr:0.3, orient:'동', base:'al', target:'dg', roof:'flat', year:1979 },
+      { id:'Fe901', name:'별관 창고 901', use:'별관 창고', zone:'Feuerbach-Nord', x:234.3, z:-103.4, w:13.2, d:6.6, rot:30, floors:2, wwr:0.3, orient:'동', base:'al', target:'dg', roof:'flat', year:1986 },
+      { id:'Fe701', name:'IT-Campus 남관', use:'IT · 개발 오피스', zone:'IT-Campus', x:-188.1, z:126.5, w:57.2, d:31.9, rot:22, floors:5, wwr:0.4, orient:'동', base:'lowe', target:'tri', roof:'solar', year:2008 },
+      { id:'Fe710', name:'IT-Campus 중앙관', use:'IT · 교육 오피스', zone:'IT-Campus', x:-182.6, z:148.5, w:57.2, d:26.4, rot:22, floors:4, wwr:0.4, orient:'동', base:'lowe', target:'tri', roof:'solar', year:2009 },
+      { id:'Fe078', name:'개발 랩 078', use:'R&D 랩', zone:'IT-Campus', x:-149.6, z:132, w:35.2, d:14.9, rot:72, floors:4, wwr:0.4, orient:'남', base:'dg', target:'lowe', roof:'flat', year:1996 },
+      { id:'Fe077', name:'IT 오피스 077', use:'IT 오피스', zone:'IT-Campus', x:-144.7, z:158.4, w:52.8, d:14.3, rot:20, floors:3, wwr:0.5, orient:'동', base:'dg', target:'lowe', roof:'flat', year:1994 },
+      { id:'Fe079', name:'IT 오피스 079', use:'IT 오피스', zone:'IT-Campus', x:-112.8, z:177.7, w:27.5, d:14.3, rot:20, floors:3, wwr:0.5, orient:'동', base:'dg', target:'lowe', roof:'flat', year:1994 },
+      { id:'Fe033', name:'개발동 033', use:'개발동', zone:'IT-Campus', x:-111.1, z:148.5, w:27.5, d:13.2, rot:65, floors:3, wwr:0.4, orient:'남', base:'dg', target:'lowe', roof:'flat', year:1998 },
+      { id:'Fe032', name:'IT-Campus 별관 032', use:'IT-Campus 별관', zone:'IT-Campus', x:-59.4, z:188.1, w:50.6, d:41.8, rot:20, floors:4, wwr:0.5, orient:'동', base:'lowe', target:'tri', roof:'flat', year:2004 },
+      { id:'Fe031', name:'지원동 031', use:'지원동', zone:'IT-Campus', x:-35.2, z:232.1, w:47.3, d:18.7, rot:-52, floors:3, wwr:0.4, orient:'북', base:'dg', target:'lowe', roof:'flat', year:2002 },
+      { id:'Fe729', name:'교육·세미나동 729', use:'교육·세미나', zone:'IT-Campus', x:-166.1, z:214.5, w:39.6, d:19.8, rot:20, floors:2, wwr:0.4, orient:'동', base:'dg', target:'lowe', roof:'green', year:1991 },
+      { id:'Fe732', name:'복지·카페테리아 732', use:'복지·카페테리아', zone:'IT-Campus', x:-167.8, z:196.9, w:44, d:19.8, rot:18, floors:2, wwr:0.4, orient:'동', base:'dg', target:'lowe', roof:'flat', year:1991 },
+      { id:'Fe734', name:'지원동 734', use:'지원동', zone:'IT-Campus', x:-201.9, z:205.7, w:22, d:12.1, rot:20, floors:2, wwr:0.3, orient:'동', base:'dg', target:'lowe', roof:'flat', year:1992 },
+      { id:'Fe735', name:'지원동 735', use:'지원동', zone:'IT-Campus', x:-216.7, z:205.2, w:13.2, d:9.9, rot:20, floors:2, wwr:0.3, orient:'동', base:'dg', target:'lowe', roof:'flat', year:1992 },
+      { id:'Fe740', name:'오피스동 740', use:'오피스·교육', zone:'IT-Campus', x:-213.4, z:185.4, w:40.7, d:24.2, rot:30, floors:3, wwr:0.4, orient:'동', base:'dg', target:'lowe', roof:'flat', year:1998 },
+      { id:'Fe741', name:'지원동 741', use:'지원동', zone:'IT-Campus', x:-192.5, z:183.7, w:25.3, d:8.2, rot:65, floors:2, wwr:0.4, orient:'남', base:'dg', target:'lowe', roof:'flat', year:1998 },
+      { id:'Fe034', name:'연구·개발 센터 034', use:'연구·개발 센터', zone:'별도 인셋', x:139.2, z:132, w:64.9, d:39.6, rot:25, floors:4, wwr:0.4, orient:'동', base:'dg', target:'lowe', roof:'flat', year:2003 },
+      { id:'Fe034a', name:'부속동 034a', use:'부속동', zone:'별도 인셋', x:108.9, z:137.5, w:19.8, d:15.4, rot:25, floors:2, wwr:0.4, orient:'동', base:'dg', target:'lowe', roof:'flat', year:2003 },
+      { id:'Fe063', name:'기술동 063', use:'기술동', zone:'별도 인셋', x:232.1, z:72.6, w:31.9, d:12.1, rot:-45, floors:2, wwr:0.4, orient:'동', base:'dg', target:'lowe', roof:'flat', year:1990 },
+      { id:'Fe048a', name:'연수원 048a', use:'교육·연수원', zone:'별도 인셋', x:328.4, z:-9.9, w:34.1, d:22, rot:5, floors:3, wwr:0.4, orient:'동', base:'dg', target:'lowe', roof:'flat', year:1998 },
+      { id:'Fe062', name:'연구동 062', use:'연구동', zone:'별도 인셋', x:343.8, z:121, w:31.9, d:13.2, rot:0, floors:3, wwr:0.4, orient:'동', base:'dg', target:'lowe', roof:'flat', year:2001 },
+      { id:'Fe061', name:'지원동 061', use:'지원동', zone:'별도 인셋', x:319, z:168.9, w:17.6, d:13.2, rot:0, floors:2, wwr:0.4, orient:'동', base:'dg', target:'lowe', roof:'flat', year:2001 },
+      { id:'Fe060', name:'오피스동 060', use:'오피스동', zone:'별도 인셋', x:330, z:189.8, w:30.3, d:15.4, rot:0, floors:3, wwr:0.5, orient:'동', base:'dg', target:'lowe', roof:'flat', year:2001 }
     ]
   },
   seoul_office: {
@@ -3831,10 +3979,11 @@ function evalCampus(campus){
 }
 
 /* =========================================================
-   8-2. Level 1 — 캠퍼스 아이소메트릭 3D 마스터플랜
+   8-2. Level 1 — 캠퍼스 마스터플랜 (IMG_0507 실제 배치도 기반 3D 캠퍼스 · 2D 도면)
    ========================================================= */
-var cw = { yaw:0.55, pitch:0.72, zoom:1.1, hover:null, hoverTipFor:null, dragging:false, hit:[], lastS:1, tab:'overview', range:{min:0,max:1} };
+var cw = { yaw:0.55, pitch:0.68, zoom:1.3, panX:0, panY:0, hover:null, hoverTipFor:null, dragging:false, hit:[], lastS:1, tab:'overview', view:'3d', range:{min:0,max:1}, saved3d:{ yaw:0.55, pitch:0.68, zoom:1.3 } };
 var campusEvalCache = null;
+var CAMPUS_PITCH2D = 1.5706;
 var HEAT_STOPS = [
   [0.00, [26, 156, 122]],
   [0.25, [134, 184, 60]],
@@ -3852,23 +4001,31 @@ function heatRGB(t){
   }
   return HEAT_STOPS[4][1];
 }
+function bldNum(b){
+  if(!b) return '';
+  if(b.num) return b.num;
+  var id = String(b.id);
+  return id.indexOf('Fe') === 0 ? id.slice(2) : id;
+}
+/* 회전 사각형(중심 x,z · 폭 w · 깊이 d · 회전 rot°)의 4 꼭짓점 [x,z] (시계방향) */
+function bldCorners(b){
+  var a = (b.rot || 0) * Math.PI / 180, c = Math.cos(a), s = Math.sin(a), hw = b.w/2, hd = b.d/2;
+  var loc = [[-hw,-hd],[hw,-hd],[hw,hd],[-hw,hd]], out = [];
+  for(var i=0;i<4;i++) out.push([ b.x + loc[i][0]*c - loc[i][1]*s, b.z + loc[i][0]*s + loc[i][1]*c ]);
+  return out;
+}
 function campusBounds(campus){
   var minx = 1e9, maxx = -1e9, minz = 1e9, maxz = -1e9;
-  for(var i=0;i<campus.buildings.length;i++){
-    var b = campus.buildings[i];
-    minx = Math.min(minx, b.x - b.w/2); maxx = Math.max(maxx, b.x + b.w/2);
-    minz = Math.min(minz, b.z - b.d/2); maxz = Math.max(maxz, b.z + b.d/2);
-  }
+  function add(x,z){ if(x<minx)minx=x; if(x>maxx)maxx=x; if(z<minz)minz=z; if(z>maxz)maxz=z; }
+  var i, k;
+  for(i=0;i<campus.buildings.length;i++){ var cs = bldCorners(campus.buildings[i]); for(k=0;k<4;k++) add(cs[k][0], cs[k][1]); }
   var roads = campus.roads || [];
-  for(var r=0;r<roads.length;r++){
-    if(roads[r].pts){
-      for(var p=0;p<roads[r].pts.length;p++){
-        minx = Math.min(minx, roads[r].pts[p][0]); maxx = Math.max(maxx, roads[r].pts[p][0]);
-        minz = Math.min(minz, roads[r].pts[p][1]); maxz = Math.max(maxz, roads[r].pts[p][1]);
-      }
-    }
-  }
-  var padX = (maxx - minx)*0.05 + 4, padZ = (maxz - minz)*0.05 + 4;
+  for(var r=0;r<roads.length;r++) if(roads[r].pts) for(var p=0;p<roads[r].pts.length;p++) add(roads[r].pts[p][0], roads[r].pts[p][1]);
+  var ins = campus.insets || [];
+  for(i=0;i<ins.length;i++){ add(ins[i].x0, ins[i].z0); add(ins[i].x1, ins[i].z1); }
+  var lbs = campus.labels || [];
+  for(i=0;i<lbs.length;i++) add(lbs[i].x, lbs[i].z);
+  var padX = (maxx - minx)*0.045 + 4, padZ = (maxz - minz)*0.045 + 4;
   return { minx:minx-padX, maxx:maxx+padX, minz:minz-padZ, maxz:maxz+padZ };
 }
 function makeCampusProj(campus, w, h){
@@ -3886,10 +4043,17 @@ function makeCampusProj(campus, w, h){
     minX = Math.min(minX, x1); maxX = Math.max(maxX, x1);
     minY = Math.min(minY, -up); maxY = Math.max(maxY, -up);
   }
+  var plan = (cw.view === '2d');
   var smallV = w < 520;
-  var S = Math.min(w*0.94 / Math.max(1, maxX-minX), h*(smallV ? 0.70 : 0.88) / Math.max(1, maxY-minY)) * cw.zoom;
+  var fitH = plan ? (smallV ? 0.80 : 0.95) : (smallV ? 0.70 : 0.88);
+  var fitW = plan ? 0.97 : 0.94;
+  var insetL = (plan && !smallV) ? 212 : 0;   /* 2D 도면: 좌측 지표 패널을 피해 배치 */
+  var availW = Math.max(120, w - insetL);
+  var zm = cw.zoom * (smallV ? (plan ? 0.76 : 0.86) : 1);
+  var S = Math.min(availW*fitW / Math.max(1, maxX-minX), h*fitH / Math.max(1, maxY-minY)) * zm;
   var cxs = (minX + maxX)/2, cys = (minY + maxY)/2;
-  var cx = w/2 - cxs*S, cyy = h*(smallV ? 0.42 : 0.52) - cys*S;
+  var cx = insetL + availW/2 - cxs*S + (cw.panX || 0);
+  var cyy = h*(plan ? (smallV ? 0.43 : 0.50) : (smallV ? 0.42 : 0.51)) - cys*S + (cw.panY || 0);
   function P(x, y, z){
     var x1 = x*cy - z*sy, z1 = x*sy + z*cy;
     var up = y*cp - z1*sp;
@@ -3900,38 +4064,31 @@ function makeCampusProj(campus, w, h){
   function vis(n){ return (n.x*sy + n.z*cy)*cp + n.y*sp > 0.02; }
   return { P:P, D:D, vis:vis, S:S, w:w, h:h, cb:cb };
 }
-
-function drawCampusRoad(g, pj, road){
+function drawCampusRoad(g, pj, road, plan){
   g.save();
   g.lineJoin = 'round'; g.lineCap = 'round';
-  if(road.round){
-    var pts = [], k;
-    for(k=0;k<28;k++){
-      var ang = k/28*6.2832;
-      pts.push(pj.P(road.x + Math.cos(ang)*road.r, 0.02, road.z + Math.sin(ang)*road.r));
-    }
-    g.beginPath(); g.moveTo(pts[0].x, pts[0].y);
-    for(k=1;k<pts.length;k++) g.lineTo(pts[k].x, pts[k].y);
-    g.closePath();
-    g.strokeStyle = '#c9d2da'; g.lineWidth = Math.max(2.5, road.w*pj.S*0.82); g.stroke();
-    g.strokeStyle = '#dfe5ea'; g.lineWidth = Math.max(1.5, road.w*pj.S*0.70); g.stroke();
-    g.fillStyle = '#dfe9df'; g.beginPath();
-    for(k=0;k<pts.length;k++){ if(k===0) g.moveTo(pts[k].x, pts[k].y); else g.lineTo(pts[k].x, pts[k].y); }
-    g.closePath(); g.fill();
-    g.restore();
-    return;
-  }
-  var P = road.pts;
+  var P = road.pts, i;
   g.beginPath();
-  for(var i=0;i<P.length;i++){
+  for(i=0;i<P.length;i++){
     var p = pj.P(P[i][0], 0.02, P[i][1]);
     if(i===0) g.moveTo(p.x, p.y); else g.lineTo(p.x, p.y);
   }
-  g.strokeStyle = '#c9d2da'; g.lineWidth = Math.max(2.2, road.w*pj.S*0.80); g.stroke();
-  g.strokeStyle = '#dfe5ea'; g.lineWidth = Math.max(1.4, road.w*pj.S*0.68); g.stroke();
-  g.setLineDash([Math.max(4, pj.S*2.6), Math.max(4, pj.S*2.4)]);
-  g.strokeStyle = 'rgba(255,255,255,0.92)'; g.lineWidth = Math.max(0.8, pj.S*0.24); g.stroke();
-  g.setLineDash([]);
+  var wpx = Math.max(1.8, road.w * pj.S);
+  if(plan){
+    g.strokeStyle = '#a3afbb'; g.lineWidth = wpx + 1.5; g.stroke();
+    g.strokeStyle = '#fbfcfd'; g.lineWidth = Math.max(1.1, wpx - 1.1); g.stroke();
+    if(road.w >= 5.4){
+      g.setLineDash([Math.max(3, pj.S*4.2), Math.max(3, pj.S*3.4)]);
+      g.strokeStyle = 'rgba(120,140,160,.5)'; g.lineWidth = 0.8; g.stroke();
+      g.setLineDash([]);
+    }
+  } else {
+    g.strokeStyle = '#c9d2da'; g.lineWidth = Math.max(2.2, wpx*0.80); g.stroke();
+    g.strokeStyle = '#dfe5ea'; g.lineWidth = Math.max(1.4, wpx*0.68); g.stroke();
+    g.setLineDash([Math.max(4, pj.S*2.6), Math.max(4, pj.S*2.4)]);
+    g.strokeStyle = 'rgba(255,255,255,0.92)'; g.lineWidth = Math.max(0.8, pj.S*0.24); g.stroke();
+    g.setLineDash([]);
+  }
   g.restore();
 }
 function drawCampusTree(g, pj, x, z){
@@ -3942,102 +4099,104 @@ function drawCampusTree(g, pj, x, z){
   g.beginPath(); g.arc(p.x - r*0.28, p.y - r*1.05, r*0.55, 0, 6.2832); g.fillStyle = '#7aae80'; g.fill();
 }
 function drawCampusShadow(g, pj, b){
-  var h = b.floors * CFG.floorHeight;
-  var x0 = b.x - b.w/2, x1 = b.x + b.w/2, z0 = b.z - b.d/2, z1 = b.z + b.d/2;
-  var dx = -h*0.16, dz = -h*0.34;
-  var pts = [pj.P(x0+dx, 0.02, z0+dz), pj.P(x1+dx, 0.02, z0+dz), pj.P(x1+dx, 0.02, z1+dz), pj.P(x0+dx, 0.02, z1+dz)];
+  var cs = bldCorners(b), H = b.floors * CFG.floorHeight;
+  var dx = -H*0.16, dz = -H*0.34, pts = [];
+  for(var i=0;i<4;i++) pts.push(pj.P(cs[i][0]+dx, 0.02, cs[i][1]+dz));
   g.beginPath(); addPoly(g, pts); g.closePath();
   g.fillStyle = 'rgba(35,60,50,0.14)'; g.fill();
 }
-function drawCampusBuilding(g, pj, it, col, hovered, metric){
+function drawCampusBuilding(g, pj, it, col, hovered, metric, plan){
   var b = it.b, H = b.floors * CFG.floorHeight;
-  var x0 = b.x - b.w/2, x1 = b.x + b.w/2, z0 = b.z - b.d/2, z1 = b.z + b.d/2;
-  var sides = ['N', 'W', 'E', 'S'];
-  var polys = [];
-  var defs = {
-    S: { n:{x:0,y:0,z:1},  base:[[x0,z1],[x1,z1]], len:b.w, col:'#f2f5f8' },
-    E: { n:{x:1,y:0,z:0},  base:[[x1,z1],[x1,z0]], len:b.d, col:'#dde4ec' },
-    N: { n:{x:0,y:0,z:-1}, base:[[x1,z0],[x0,z0]], len:b.w, col:'#e7ecf1' },
-    W: { n:{x:-1,y:0,z:0}, base:[[x0,z0],[x0,z1]], len:b.d, col:'#cfd8e1' }
-  };
-  for(var si=0; si<sides.length; si++){
-    var sd = defs[sides[si]];
-    if(!pj.vis(sd.n)) continue;
-    var p0 = pj.P(sd.base[0][0], 0, sd.base[0][1]);
-    var p1 = pj.P(sd.base[1][0], 0, sd.base[1][1]);
-    var p2 = pj.P(sd.base[1][0], H, sd.base[1][1]);
-    var p3 = pj.P(sd.base[0][0], H, sd.base[0][1]);
-    var q = [p0, p1, p2, p3];
-    quadPath(g, q); g.fillStyle = sd.col; g.fill();
-    var wb = [pj.P(sd.base[0][0], H*0.30, sd.base[0][1]), pj.P(sd.base[1][0], H*0.30, sd.base[1][1]),
-              pj.P(sd.base[1][0], H*0.72, sd.base[1][1]), pj.P(sd.base[0][0], H*0.72, sd.base[0][1])];
-    quadPath(g, wb); g.fillStyle = 'rgba(72,116,160,0.20)'; g.fill();
-    var nb = Math.max(2, Math.round(sd.len/4.5));
-    g.strokeStyle = 'rgba(60,96,132,0.28)'; g.lineWidth = 0.7;
-    for(var mi=1; mi<nb; mi++){
-      var f = mi/nb;
-      var mx0 = sd.base[0][0] + (sd.base[1][0]-sd.base[0][0])*f;
-      var mz0 = sd.base[0][1] + (sd.base[1][1]-sd.base[0][1])*f;
-      var ma = pj.P(mx0, H*0.30, mz0), mb = pj.P(mx0, H*0.72, mz0);
-      g.beginPath(); g.moveTo(ma.x, ma.y); g.lineTo(mb.x, mb.y); g.stroke();
-    }
-    g.strokeStyle = 'rgba(50,75,100,0.24)'; g.lineWidth = 0.8;
-    for(var fr=1; fr<b.floors; fr++){
-      var yy = H*fr/b.floors;
-      var la = pj.P(sd.base[0][0], yy, sd.base[0][1]);
-      var lb = pj.P(sd.base[1][0], yy, sd.base[1][1]);
-      g.beginPath(); g.moveTo(la.x, la.y); g.lineTo(lb.x, lb.y); g.stroke();
-    }
-    quadPath(g, q);
-    g.strokeStyle = hovered ? '#0b5ed7' : 'rgba(64,82,102,0.55)';
-    g.lineWidth = hovered ? 2.2 : 0.9; g.stroke();
-    polys.push(q);
-  }
-  var top = [pj.P(x0,H,z0), pj.P(x1,H,z0), pj.P(x1,H,z1), pj.P(x0,H,z1)];
-  quadPath(g, top); g.fillStyle = 'rgb(' + col[0] + ',' + col[1] + ',' + col[2] + ')'; g.fill();
+  var cs = bldCorners(b), polys = [], i;
+  var top = [pj.P(cs[0][0],H,cs[0][1]), pj.P(cs[1][0],H,cs[1][1]), pj.P(cs[2][0],H,cs[2][1]), pj.P(cs[3][0],H,cs[3][1])];
   var cxr = (top[0].x + top[1].x + top[2].x + top[3].x)/4;
   var cyr = (top[0].y + top[1].y + top[2].y + top[3].y)/4;
-  var inset = [];
-  for(var k0=0;k0<4;k0++) inset.push({ x: cxr + (top[k0].x - cxr)*0.86, y: cyr + (top[k0].y - cyr)*0.86 });
-  if(b.roof === 'solar'){
-    quadPath(g, inset); g.fillStyle = 'rgba(18,48,92,0.52)'; g.fill();
-    g.strokeStyle = 'rgba(210,232,255,0.5)'; g.lineWidth = 0.7;
-    for(var kk=1; kk<4; kk++){
-      var tt = kk/4;
-      var a1 = { x: inset[0].x + (inset[1].x-inset[0].x)*tt, y: inset[0].y + (inset[1].y-inset[0].y)*tt };
-      var b1 = { x: inset[3].x + (inset[2].x-inset[3].x)*tt, y: inset[3].y + (inset[2].y-inset[3].y)*tt };
-      g.beginPath(); g.moveTo(a1.x, a1.y); g.lineTo(b1.x, b1.y); g.stroke();
-      var c1 = { x: inset[0].x + (inset[3].x-inset[0].x)*tt, y: inset[0].y + (inset[3].y-inset[0].y)*tt };
-      var d1 = { x: inset[1].x + (inset[2].x-inset[1].x)*tt, y: inset[1].y + (inset[2].y-inset[1].y)*tt };
-      g.beginPath(); g.moveTo(c1.x, c1.y); g.lineTo(d1.x, d1.y); g.stroke();
-    }
-  } else if(b.roof === 'green'){
-    quadPath(g, inset); g.fillStyle = 'rgba(60,120,72,0.42)'; g.fill();
+  if(plan){
+    var off = Math.min(4.2, Math.max(1.8, H*0.20));
+    var sh = [];
+    for(i=0;i<4;i++) sh.push(pj.P(cs[i][0] + off*0.7, 0.01, cs[i][1] + off));
+    g.beginPath(); addPoly(g, sh); g.closePath();
+    g.fillStyle = 'rgba(16,27,40,' + (hovered ? 0.88 : 0.82) + ')'; g.fill();
+    quadPath(g, top);
+    var c2 = [Math.round(col[0]*0.40 + 255*0.60), Math.round(col[1]*0.40 + 255*0.60), Math.round(col[2]*0.40 + 255*0.60)];
+    g.fillStyle = 'rgb(' + c2[0] + ',' + c2[1] + ',' + c2[2] + ')'; g.fill();
+    g.strokeStyle = hovered ? '#0b5ed7' : 'rgba(24,38,54,0.86)'; g.lineWidth = hovered ? 2.2 : 1.05; g.stroke();
+    polys.push(top);
   } else {
-    quadPath(g, inset); g.strokeStyle = 'rgba(255,255,255,0.45)'; g.lineWidth = 0.8; g.stroke();
+    for(i=0;i<4;i++){
+      var p0 = cs[i], p1 = cs[(i+1)%4];
+      var ex = p1[0]-p0[0], ez = p1[1]-p0[1], len = Math.sqrt(ex*ex + ez*ez) || 1;
+      var nx = ez/len, nz = -ex/len;
+      if(!pj.vis({ x:nx, y:0, z:nz })) continue;
+      var shade = clamp(0.90 + 0.11*nz + 0.05*nx, 0.74, 1.0);
+      var fr = Math.round(246*shade), fg2 = Math.round(249*shade), fb = Math.round(252*shade);
+      var q = [pj.P(p0[0],0,p0[1]), pj.P(p1[0],0,p1[1]), pj.P(p1[0],H,p1[1]), pj.P(p0[0],H,p0[1])];
+      quadPath(g, q); g.fillStyle = 'rgb(' + fr + ',' + fg2 + ',' + fb + ')'; g.fill();
+      var wb = [pj.P(p0[0],H*0.30,p0[1]), pj.P(p1[0],H*0.30,p1[1]), pj.P(p1[0],H*0.72,p1[1]), pj.P(p0[0],H*0.72,p0[1])];
+      quadPath(g, wb); g.fillStyle = hovered ? 'rgba(11,94,215,0.28)' : 'rgba(72,116,160,0.20)'; g.fill();
+      var nb = Math.max(2, Math.round(len/4.5));
+      g.strokeStyle = 'rgba(60,96,132,0.28)'; g.lineWidth = 0.7;
+      for(var mi=1; mi<nb; mi++){
+        var f = mi/nb;
+        var mx = p0[0] + (p1[0]-p0[0])*f, mz = p0[1] + (p1[1]-p0[1])*f;
+        var ma = pj.P(mx, H*0.30, mz), mb = pj.P(mx, H*0.72, mz);
+        g.beginPath(); g.moveTo(ma.x, ma.y); g.lineTo(mb.x, mb.y); g.stroke();
+      }
+      g.strokeStyle = 'rgba(50,75,100,0.24)'; g.lineWidth = 0.8;
+      for(var fr2=1; fr2<b.floors; fr2++){
+        var yy = H*fr2/b.floors;
+        var la = pj.P(p0[0], yy, p0[1]), lb = pj.P(p1[0], yy, p1[1]);
+        g.beginPath(); g.moveTo(la.x, la.y); g.lineTo(lb.x, lb.y); g.stroke();
+      }
+      quadPath(g, q);
+      g.strokeStyle = hovered ? '#0b5ed7' : 'rgba(64,82,102,0.55)';
+      g.lineWidth = hovered ? 2.2 : 0.9; g.stroke();
+      polys.push(q);
+    }
+    quadPath(g, top); g.fillStyle = 'rgb(' + col[0] + ',' + col[1] + ',' + col[2] + ')'; g.fill();
+    var inset = [];
+    for(var k0=0;k0<4;k0++) inset.push({ x: cxr + (top[k0].x - cxr)*0.86, y: cyr + (top[k0].y - cyr)*0.86 });
+    if(b.roof === 'solar'){
+      quadPath(g, inset); g.fillStyle = 'rgba(18,48,92,0.52)'; g.fill();
+      g.strokeStyle = 'rgba(210,232,255,0.5)'; g.lineWidth = 0.7;
+      for(var kk=1; kk<4; kk++){
+        var tt = kk/4;
+        var a1 = { x: inset[0].x + (inset[1].x-inset[0].x)*tt, y: inset[0].y + (inset[1].y-inset[0].y)*tt };
+        var b1 = { x: inset[3].x + (inset[2].x-inset[3].x)*tt, y: inset[3].y + (inset[2].y-inset[3].y)*tt };
+        g.beginPath(); g.moveTo(a1.x, a1.y); g.lineTo(b1.x, b1.y); g.stroke();
+        var c1 = { x: inset[0].x + (inset[3].x-inset[0].x)*tt, y: inset[0].y + (inset[3].y-inset[0].y)*tt };
+        var d1 = { x: inset[1].x + (inset[2].x-inset[1].x)*tt, y: inset[1].y + (inset[2].y-inset[1].y)*tt };
+        g.beginPath(); g.moveTo(c1.x, c1.y); g.lineTo(d1.x, d1.y); g.stroke();
+      }
+    } else if(b.roof === 'green'){
+      quadPath(g, inset); g.fillStyle = 'rgba(60,120,72,0.42)'; g.fill();
+    } else {
+      quadPath(g, inset); g.strokeStyle = 'rgba(255,255,255,0.45)'; g.lineWidth = 0.8; g.stroke();
+    }
+    quadPath(g, top);
+    g.strokeStyle = hovered ? '#0b5ed7' : 'rgba(30,46,64,0.72)';
+    g.lineWidth = hovered ? 2.5 : 1.15; g.stroke();
+    polys.push(top);
+    if(b.roof === 'flat' && !renewalOf(b.id)){
+      var mkx = top[1].x + (cxr - top[1].x) * 0.14, mky = top[1].y + (cyr - top[1].y) * 0.14;
+      g.beginPath(); g.arc(mkx, mky, 4.2, 0, 6.2832);
+      g.fillStyle = '#d98c0b'; g.fill();
+      g.strokeStyle = '#ffffff'; g.lineWidth = 1.4; g.stroke();
+    }
   }
-  quadPath(g, top);
-  g.strokeStyle = hovered ? '#0b5ed7' : 'rgba(30,46,64,0.72)';
-  g.lineWidth = hovered ? 2.5 : 1.15; g.stroke();
-  polys.push(top);
-
-  /* 갱신 대기(Dachsanierung) 건물 모서리 마커 */
-  if(b.roof === 'flat' && !renewalOf(b.id)){
-    var mkx = top[1].x + (cxr - top[1].x) * 0.14, mky = top[1].y + (cyr - top[1].y) * 0.14;
-    g.beginPath(); g.arc(mkx, mky, 4.4, 0, 6.2832);
-    g.fillStyle = '#d98c0b'; g.fill();
-    g.strokeStyle = '#ffffff'; g.lineWidth = 1.4; g.stroke();
-  }
-
   g.save();
   g.textAlign = 'center'; g.textBaseline = 'middle';
   var showVal = (cw.tab === 'metric' || hovered);
-  var cyOff = showVal ? -4 : 0;
-  g.font = '800 11px Pretendard, system-ui, sans-serif';
-  g.lineJoin = 'round'; g.lineWidth = 3.2; g.strokeStyle = 'rgba(255,255,255,0.94)';
-  g.strokeText(b.id, cxr, cyr + cyOff);
-  g.fillStyle = '#0f2135'; g.fillText(b.id, cxr, cyr + cyOff);
-  if(showVal){
+  var minDim = Math.min(b.w, b.d) * pj.S;
+  if(minDim >= 5.2 || hovered || pj.S >= 0.55){
+    var fs = clamp(8.4 + pj.S*1.6, (minDim < 15 ? 7.6 : 9.2), 15);
+    var cyOff = showVal ? -5 : 0;
+    g.font = '800 ' + fs.toFixed(1) + 'px Pretendard, system-ui, sans-serif';
+    g.lineJoin = 'round'; g.lineWidth = 3.2; g.strokeStyle = 'rgba(255,255,255,0.94)';
+    g.strokeText(bldNum(b), cxr, cyr + cyOff);
+    g.fillStyle = '#0f2135'; g.fillText(bldNum(b), cxr, cyr + cyOff);
+  }
+  if(showVal && (minDim >= 10 || hovered || pj.S >= 0.8)){
     var txt = fmtMetricShort(metric, metricRaw(it, metric));
     g.font = '700 9.5px Pretendard, system-ui, sans-serif';
     var tw = g.measureText(txt).width;
@@ -4050,7 +4209,20 @@ function drawCampusBuilding(g, pj, it, col, hovered, metric){
   g.restore();
   cw.hit.push({ b:b, it:it, polys:polys });
 }
-
+function drawPlanLabel(g, pj, lb, k, ox, oy){
+  var p = pj.P(lb.x, 0.03, lb.z);
+  g.save();
+  g.translate(p.x + (ox || 0), p.y + (oy || 0));
+  if(lb.rot) g.rotate(lb.rot * Math.PI / 180);
+  g.textAlign = 'center'; g.textBaseline = 'middle';
+  var fs = Math.max(7.6, lb.size * k);
+  g.font = (lb.bold ? '800 ' : '600 ') + fs.toFixed(1) + 'px Pretendard, system-ui, sans-serif';
+  g.lineJoin = 'round'; g.lineWidth = Math.max(2.2, fs*0.28); g.strokeStyle = 'rgba(250,248,241,0.9)';
+  g.strokeText(lb.t, 0, 0);
+  g.fillStyle = lb.bold ? '#16273c' : '#41546a';
+  g.fillText(lb.t, 0, 0);
+  g.restore();
+}
 function drawCampusScene(){
   if(state.level !== 'campus') return;
   var cv = ui.campusCanvas, stage = ui.campusStage;
@@ -4066,10 +4238,7 @@ function drawCampusScene(){
   g.setTransform(dpr, 0, 0, dpr, 0, 0);
   g.clearRect(0, 0, w, h);
 
-  var bg = g.createLinearGradient(0, 0, 0, h);
-  bg.addColorStop(0, '#f0f5f0'); bg.addColorStop(1, '#e2ebe3');
-  g.fillStyle = bg; g.fillRect(0, 0, w, h);
-
+  var plan = (cw.view === '2d');
   var campus = CAMPUSES[state.campus] || CAMPUSES.feuerbach;
   var ce = (campusEvalCache && campusEvalCache.campus === campus) ? campusEvalCache : evalCampus(campus);
   campusEvalCache = ce;
@@ -4077,23 +4246,34 @@ function drawCampusScene(){
   cw.lastS = pj.S;
   var cb = pj.cb;
 
+  if(plan){
+    g.fillStyle = '#ece8dd'; g.fillRect(0, 0, w, h);
+  } else {
+    var bg = g.createLinearGradient(0, 0, 0, h);
+    bg.addColorStop(0, '#f0f5f0'); bg.addColorStop(1, '#e2ebe3');
+    g.fillStyle = bg; g.fillRect(0, 0, w, h);
+  }
+
   /* 대지 플레이트 */
   var gp = [pj.P(cb.minx, 0, cb.minz), pj.P(cb.maxx, 0, cb.minz), pj.P(cb.maxx, 0, cb.maxz), pj.P(cb.minx, 0, cb.maxz)];
   g.beginPath(); addPoly(g, gp); g.closePath();
-  g.fillStyle = '#dee9de'; g.fill(); g.strokeStyle = '#bccfbf'; g.lineWidth = 1.4; g.stroke();
+  g.fillStyle = plan ? '#f8f6ef' : '#dee9de'; g.fill();
+  g.strokeStyle = plan ? '#b3ad9d' : '#bccfbf'; g.lineWidth = plan ? 1.6 : 1.4; g.stroke();
 
   g.save();
   g.beginPath(); addPoly(g, gp); g.closePath(); g.clip();
 
-  /* 좌표 그리드 */
-  g.strokeStyle = 'rgba(40,70,55,0.07)'; g.lineWidth = 1;
-  for(var gx=Math.ceil(cb.minx/20)*20; gx<=cb.maxx; gx+=20){
-    var ga = pj.P(gx, 0, cb.minz), gb = pj.P(gx, 0, cb.maxz);
-    g.beginPath(); g.moveTo(ga.x, ga.y); g.lineTo(gb.x, gb.y); g.stroke();
-  }
-  for(var gz=Math.ceil(cb.minz/20)*20; gz<=cb.maxz; gz+=20){
-    var gc = pj.P(cb.minx, 0, gz), gd = pj.P(cb.maxx, 0, gz);
-    g.beginPath(); g.moveTo(gc.x, gc.y); g.lineTo(gd.x, gd.y); g.stroke();
+  if(!plan){
+    /* 좌표 그리드 */
+    g.strokeStyle = 'rgba(40,70,55,0.07)'; g.lineWidth = 1;
+    for(var gx=Math.ceil(cb.minx/20)*20; gx<=cb.maxx; gx+=20){
+      var ga = pj.P(gx, 0, cb.minz), gb = pj.P(gx, 0, cb.maxz);
+      g.beginPath(); g.moveTo(ga.x, ga.y); g.lineTo(gb.x, gb.y); g.stroke();
+    }
+    for(var gz=Math.ceil(cb.minz/20)*20; gz<=cb.maxz; gz+=20){
+      var gc = pj.P(cb.minx, 0, gz), gd = pj.P(cb.maxx, 0, gz);
+      g.beginPath(); g.moveTo(gc.x, gc.y); g.lineTo(gd.x, gd.y); g.stroke();
+    }
   }
 
   /* 녹지 */
@@ -4103,7 +4283,7 @@ function drawCampusScene(){
     var rq = [pj.P(gr.x-gr.w/2, 0.01, gr.z-gr.d/2), pj.P(gr.x+gr.w/2, 0.01, gr.z-gr.d/2),
               pj.P(gr.x+gr.w/2, 0.01, gr.z+gr.d/2), pj.P(gr.x-gr.w/2, 0.01, gr.z+gr.d/2)];
     g.beginPath(); addPoly(g, rq); g.closePath();
-    g.fillStyle = '#c8dfc9'; g.fill(); g.strokeStyle = '#b2cdb3'; g.lineWidth = 1; g.stroke();
+    g.fillStyle = plan ? '#e3ead9' : '#c8dfc9'; g.fill(); g.strokeStyle = plan ? '#c9cfbc' : '#b2cdb3'; g.lineWidth = 1; g.stroke();
   }
 
   /* 주차장 */
@@ -4115,28 +4295,34 @@ function drawCampusScene(){
               pj.P(pk.x+pk.w/2, 0.02, pk.z+pk.d/2), pj.P(pk.x-pk.w/2, 0.02, pk.z+pk.d/2)];
     g.beginPath(); addPoly(g, pq); g.closePath();
     g.fillStyle = '#d6dde3'; g.fill(); g.strokeStyle = '#bcc7d1'; g.lineWidth = 1; g.stroke();
-    var nst = Math.max(2, Math.round(pk.w/3));
-    g.strokeStyle = 'rgba(255,255,255,0.85)'; g.lineWidth = 1;
-    for(var si=1; si<nst; si++){
-      var sx = pk.x - pk.w/2 + pk.w*si/nst;
-      var sa = pj.P(sx, 0.03, pk.z-pk.d/2+0.8), sb = pj.P(sx, 0.03, pk.z+pk.d/2-0.8);
-      g.beginPath(); g.moveTo(sa.x, sa.y); g.lineTo(sb.x, sb.y); g.stroke();
+  }
+
+  /* 2D 도면: 별도 인셋 프레임 */
+  if(plan && campus.insets){
+    for(var ii=0; ii<campus.insets.length; ii++){
+      var ins = campus.insets[ii];
+      var iq = [pj.P(ins.x0, 0.02, ins.z0), pj.P(ins.x1, 0.02, ins.z0), pj.P(ins.x1, 0.02, ins.z1), pj.P(ins.x0, 0.02, ins.z1)];
+      g.beginPath(); addPoly(g, iq); g.closePath();
+      g.fillStyle = 'rgba(255,255,255,0.55)'; g.fill();
+      g.setLineDash([5, 4]); g.strokeStyle = 'rgba(70,90,112,0.62)'; g.lineWidth = 1.2; g.stroke(); g.setLineDash([]);
     }
   }
 
   /* 도로 */
   var roads = campus.roads || [];
-  for(var ri=0; ri<roads.length; ri++) drawCampusRoad(g, pj, roads[ri]);
+  for(var ri=0; ri<roads.length; ri++) drawCampusRoad(g, pj, roads[ri], plan);
 
   /* 나무 */
-  var trees = campus.trees || [];
-  for(var ti=0; ti<trees.length; ti++) drawCampusTree(g, pj, trees[ti][0], trees[ti][1]);
+  if(!plan){
+    var trees = campus.trees || [];
+    for(var ti=0; ti<trees.length; ti++) drawCampusTree(g, pj, trees[ti][0], trees[ti][1]);
+  }
 
   g.restore();
 
-  /* 건물 그림자 (원경 → 근경) */
+  /* 건물 그림자 (3D) */
   var order = ce.items.slice().sort(function(A, B){ return pj.D(A.b.x, 0, A.b.z) - pj.D(B.b.x, 0, B.b.z); });
-  for(var oi=0; oi<order.length; oi++) drawCampusShadow(g, pj, order[oi].b);
+  if(!plan) for(var oi=0; oi<order.length; oi++) drawCampusShadow(g, pj, order[oi].b);
 
   /* 지표 범위 */
   var metric = state.metric || 'priority';
@@ -4154,13 +4340,50 @@ function drawCampusScene(){
     var t = mx > mn ? (metricRaw(it, metric) - mn) / (mx - mn) : 0.5;
     if(metric === 'data') t = 1 - t; /* 완비율은 높을수록 양호(녹색) */
     var col = heatRGB(t);
-    drawCampusBuilding(g, pj, it, col, cw.hover === it.b.id, metric);
+    drawCampusBuilding(g, pj, it, col, cw.hover === it.b.id, metric, plan);
+  }
+
+  /* 2D 도면 오버레이: 도로명 · 라벨 · 게이트 · 역 마커 */
+  if(plan){
+    var k = 0.55 * pj.S * 1.62;
+    var minor = pj.S >= 0.62;
+    var lbs = campus.labels || [];
+    for(var li=0; li<lbs.length; li++){
+      var lb = lbs[li];
+      if(!minor && !lb.bold) continue;
+      drawPlanLabel(g, pj, lb, k, 0, 0);
+    }
+    var gts = campus.gates || [];
+    for(var gti=0; gti<gts.length; gti++){
+      var gt = gts[gti], q2 = pj.P(gt.x, 0.03, gt.z);
+      g.save(); g.translate(q2.x, q2.y);
+      g.beginPath(); g.moveTo(0,-5.6); g.lineTo(4.8,3.8); g.lineTo(-4.8,3.8); g.closePath();
+      g.fillStyle = '#121d2a'; g.fill();
+      g.restore();
+      drawPlanLabel(g, pj, { t:gt.t, x:gt.x, z:gt.z, rot:gt.rot || 0, size:9.2, bold:1 }, k, (gt.dx || 0)*0.55*pj.S*1.25, (gt.dy || 0)*0.55*pj.S*1.25);
+    }
+    var mks = campus.markers || [];
+    for(var mki=0; mki<mks.length; mki++){
+      var mk = mks[mki], mp2 = pj.P(mk.x, 0.03, mk.z);
+      if(mk.k === 's'){
+        var rr = Math.max(7, 9.5*k);
+        g.beginPath(); g.arc(mp2.x, mp2.y, rr, 0, 6.2832); g.fillStyle = '#111d2b'; g.fill();
+        g.strokeStyle = '#ffffff'; g.lineWidth = 1.4; g.stroke();
+        g.fillStyle = '#ffffff'; g.font = '800 ' + (rr*1.25).toFixed(1) + 'px Pretendard, sans-serif';
+        g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('S', mp2.x, mp2.y + 0.5);
+      } else {
+        var rr2 = Math.max(5, 7*k);
+        g.beginPath(); g.arc(mp2.x, mp2.y, rr2, 0, 6.2832); g.fillStyle = '#111d2b'; g.fill();
+      }
+    }
   }
 
   if(ui.campusScale) ui.campusScale.textContent = '1 m ≈ ' + pj.S.toFixed(1) + ' px';
-  if(ui.campusCompassRose){ var cdeg = Math.atan2(Math.sin(cw.yaw), Math.cos(cw.yaw)*Math.sin(cw.pitch)) * 180 / Math.PI; ui.campusCompassRose.style.transform = 'rotate(' + cdeg.toFixed(1) + 'deg)'; }
+  if(ui.campusCompassRose){
+    var deg = plan ? 0 : Math.atan2(Math.sin(cw.yaw) * Math.sin(cw.pitch), Math.cos(cw.yaw)) * 180 / Math.PI;
+    ui.campusCompassRose.style.transform = 'rotate(' + deg.toFixed(1) + 'deg)';
+  }
 }
-
 function pickCampusAt(px, py){
   for(var i = cw.hit.length - 1; i >= 0; i--){
     var h = cw.hit[i];
@@ -4170,7 +4393,6 @@ function pickCampusAt(px, py){
   }
   return null;
 }
-
 function renderCampusKpis(campus, ce){
   var n = campus.buildings.length;
   var sum = ce.sum;
@@ -4246,13 +4468,27 @@ function renderCampusChrome(campus, ce){
   if(ui.mlMin) ui.mlMin.textContent = (fmtMetricShort(state.metric, invLeg ? mx : mn) + ' ' + suf).trim();
   if(ui.mlMax) ui.mlMax.textContent = (fmtMetricShort(state.metric, invLeg ? mn : mx) + ' ' + suf).trim();
 
+  if(ui.campusViewSeg){
+    var vbtns = ui.campusViewSeg.querySelectorAll('button[data-cview]');
+    var pvNow = (state.campusView === '2d') ? '2d' : '3d';
+    for(i=0; i<vbtns.length; i++){
+      var von = vbtns[i].getAttribute('data-cview') === pvNow;
+      vbtns[i].classList.toggle('on', von);
+      vbtns[i].setAttribute('aria-pressed', von ? 'true' : 'false');
+    }
+  }
+  if(ui.campusStage) ui.campusStage.classList.toggle('plan', state.campusView === '2d');
+  if(ui.campusHint) ui.campusHint.textContent = (state.campusView === '2d')
+    ? '건물 클릭 → 3D 창호 분석 · 드래그 이동 · 휠 확대 · 더블클릭 초기화'
+    : '건물 클릭 → 3D 창호 분석 · 드래그 회전 · 휠 확대 · 더블클릭 초기화';
+
   ui.campusCount.textContent = campus.buildings.length;
   var t3 = '';
   for(i=0; i<Math.min(3, ce.ranked.length); i++){
     var it = ce.ranked[i];
     t3 += '<button type="button" class="t3" data-bld="' + esc(it.b.id) + '">'
       + '<span class="t3-rank">' + (i+1) + '</span>'
-      + '<span class="t3-body"><b>' + esc(it.b.id) + ' ' + esc(it.b.name) + '</b>'
+      + '<span class="t3-body"><b>' + esc(bldNum(it.b)) + ' ' + esc(it.b.name) + '</b>'
       + '<em>연 ' + fmtWonShort(it.save) + ' 절감 · 우선순위 ' + it.score + '점 · ' + esc(it.b.use) + '</em></span>'
       + '<span class="t3-arrow" aria-hidden="true">›</span></button>';
   }
@@ -4262,7 +4498,7 @@ function renderCampusChrome(campus, ce){
     var it2 = ce.ranked[i];
     var rtag = roofTagInfo(it2.b), wtag = winTagInfo(it2.b.base);
     lh += '<button type="button" class="bl-row" data-bld="' + esc(it2.b.id) + '">'
-      + '<span class="bl-code">' + esc(it2.b.id) + '</span>'
+      + '<span class="bl-code">' + esc(bldNum(it2.b)) + '</span>'
       + '<span class="bl-name"><b>' + esc(it2.b.name) + '</b><em>' + (it2.b.year || '—') + '년 준공 · ' + it2.b.floors + 'F · ' + fmtArea(it2.area) + '㎡ · ' + esc(byId(it2.b.base).short) + '</em>'
       + '<span class="bl-tags"><span class="btag ver ' + (it2.pending ? 'wait' : 'ok') + '">' + it2.verText + (it2.pending ? ' 갱신대기' : ' 최신') + '</span>'
       + '<span class="btag roof ' + rtag.cls + '">' + rtag.txt + '</span>'
@@ -4278,12 +4514,24 @@ function renderCampusAll(){
   var campus = CAMPUSES[state.campus] || CAMPUSES.feuerbach;
   var ce = evalCampus(campus);
   campusEvalCache = ce;
+  /* 보기 모드(3D 캠퍼스 ↔ 2D 도면)와 카메라 동기화 */
+  var pv = (state.campusView === '2d') ? '2d' : '3d';
+  if(cw.view !== pv){
+    if(cw.view === '3d') cw.saved3d = { yaw:cw.yaw, pitch:cw.pitch, zoom:cw.zoom };
+    cw.view = pv; cw.panX = 0; cw.panY = 0;
+    if(pv === '2d'){ cw.yaw = 0; cw.pitch = CAMPUS_PITCH2D; cw.zoom = 1; }
+    else { var s3 = cw.saved3d || { yaw:0.55, pitch:0.68, zoom:1.3 }; cw.yaw = s3.yaw; cw.pitch = s3.pitch; cw.zoom = s3.zoom; }
+    cw.hover = null; cw.hoverTipFor = null; ui.campusHover.hidden = true;
+  }
   cw.tab = state.campusTab === 'metric' ? 'metric' : 'overview';
   if(cw.hover && !findCampusBldIn(campus, cw.hover)){ cw.hover = null; ui.campusHover.hidden = true; }
   renderCampusChrome(campus, ce);
   renderCampusKpis(campus, ce);
   drawCampusScene();
-  ui.mlMin.textContent = ui.mlMin.textContent; /* noop */
+}
+function findCampusBldIn(campus, id){
+  for(var i=0;i<campus.buildings.length;i++) if(campus.buildings[i].id === id) return campus.buildings[i];
+  return null;
 }
 function findCampusBldIn(campus, id){
   for(var i=0;i<campus.buildings.length;i++) if(campus.buildings[i].id === id) return campus.buildings[i];
@@ -4315,8 +4563,8 @@ function fillCampusTip(hit){
   var it = hit.it, b = hit.b;
   var rtag = roofTagInfo(b), wtag = winTagInfo(b.base);
   var bw = byId(b.base);
-  ui.campusHover.innerHTML = '<div class="ct-head"><b class="ct-code">' + esc(b.id) + '</b><span class="ct-use">' + esc(b.use) + '</span></div>'
-    + '<div style="font-weight:700;color:#20354c">' + esc(b.name) + ' · ' + (b.year || '—') + '년 준공 · 지상 ' + b.floors + 'F' + (bldBasement(b) ? ' / 지하 B' + bldBasement(b) : '') + ' · ' + esc(b.orient) + '향</div>'
+  ui.campusHover.innerHTML = '<div class="ct-head"><b class="ct-code">' + esc(bldNum(b)) + '</b><span class="ct-use">' + esc(b.use) + '</span></div>'
+    + '<div style="font-weight:700;color:#20354c">' + esc(b.zone ? (b.zone + ' · ') : '') + esc(b.name) + ' · ' + (b.year || '—') + '년 준공 · 지상 ' + b.floors + 'F' + (bldBasement(b) ? ' / 지하 B' + bldBasement(b) : '') + ' · ' + esc(b.orient) + '향</div>'
     + '<div class="ct-tags">'
     + '<span class="btag ver ' + (it.pending ? 'wait' : 'ok') + '">' + it.verText + (it.pending ? ' · 갱신대기' : ' · 최신') + '</span>'
     + '<span class="btag roof ' + rtag.cls + '">' + rtag.txt + '</span>'
@@ -4344,15 +4592,41 @@ function openBuilding(ck, bid){
   setState(patch);
 }
 
+function setCampusView(v){
+  v = (v === '2d') ? '2d' : '3d';
+  if(v === cw.view) return;
+  setState({ campusView:v });
+}
 function bindCampusScene(){
   var cv = ui.campusCanvas;
   var pid = null, lx = 0, ly = 0, moved = 0;
+  var ptrs = {}, pinchD = 0, pinchZ = 1;
+  function activeCount(){ var n = 0; for(var k in ptrs) if(hasOwn(ptrs, k)) n++; return n; }
+  function pinchDist(){
+    var ids = [], k;
+    for(k in ptrs) if(hasOwn(ptrs, k)) ids.push(k);
+    if(ids.length < 2) return 0;
+    var a = ptrs[ids[0]], b = ptrs[ids[1]];
+    return Math.sqrt((a.x-b.x)*(a.x-b.x) + (a.y-b.y)*(a.y-b.y));
+  }
   cv.addEventListener('pointerdown', function(e){
     if(e.pointerType === 'mouse' && e.button !== 0) return;
-    pid = e.pointerId; lx = e.clientX; ly = e.clientY; moved = 0; cw.dragging = true;
-    try { cv.setPointerCapture(pid); } catch(err){}
+    ptrs[e.pointerId] = { x:e.clientX, y:e.clientY };
+    if(activeCount() === 2){ pinchD = pinchDist(); pinchZ = cw.zoom; moved = 99; pid = null; }
+    else if(activeCount() === 1){ pid = e.pointerId; lx = e.clientX; ly = e.clientY; moved = 0; }
+    cw.dragging = true;
+    try { cv.setPointerCapture(e.pointerId); } catch(err){}
   });
   cv.addEventListener('pointermove', function(e){
+    if(hasOwn(ptrs, e.pointerId)){ ptrs[e.pointerId] = { x:e.clientX, y:e.clientY }; }
+    if(activeCount() >= 2){
+      var d = pinchDist();
+      if(pinchD > 8 && d > 8){
+        cw.zoom = clamp(pinchZ * d / pinchD, (cw.view === '2d') ? 0.6 : 0.72, (cw.view === '2d') ? 3.6 : 2.3);
+        requestDraw();
+      }
+      return;
+    }
     if(pid === null){
       if(e.pointerType === 'mouse') updateCampusHover(e);
       return;
@@ -4362,24 +4636,33 @@ function bindCampusScene(){
     lx = e.clientX; ly = e.clientY;
     moved += Math.abs(dx) + Math.abs(dy);
     if(moved > 4){
-      cw.yaw += dx * 0.006;
-      cw.pitch = clamp(cw.pitch + dy * 0.004, 0.42, 1.18);
+      if(cw.view === '2d'){
+        cw.panX += dx; cw.panY += dy;
+      } else {
+        cw.yaw += dx * 0.006;
+        cw.pitch = clamp(cw.pitch + dy * 0.004, 0.42, 1.18);
+      }
       requestDraw();
     }
   });
   function up(e){
+    var wasPinch = activeCount() >= 2;
+    if(hasOwn(ptrs, e.pointerId)) delete ptrs[e.pointerId];
     if(pid === null) return;
     if(e.pointerId !== undefined && e.pointerId !== pid) return;
     try { cv.releasePointerCapture(pid); } catch(err){}
     cw.dragging = false; pid = null;
-    if(moved <= 5){
+    if(moved <= 5 && !wasPinch){
       var r = cv.getBoundingClientRect();
       var hit = pickCampusAt(e.clientX - r.left, e.clientY - r.top);
       if(hit) openBuilding(state.campus, hit.b.id);
     }
   }
   cv.addEventListener('pointerup', up);
-  cv.addEventListener('pointercancel', function(){ cw.dragging = false; pid = null; });
+  cv.addEventListener('pointercancel', function(e){
+    if(hasOwn(ptrs, e.pointerId)) delete ptrs[e.pointerId];
+    cw.dragging = false; pid = null;
+  });
   cv.addEventListener('pointerleave', function(){
     if(cw.hover || !ui.campusHover.hidden){
       cw.hover = null; ui.campusHover.hidden = true; requestDraw();
@@ -4387,10 +4670,16 @@ function bindCampusScene(){
   });
   cv.addEventListener('wheel', function(e){
     e.preventDefault();
-    cw.zoom = clamp(cw.zoom * (e.deltaY > 0 ? 0.92 : 1.08), 0.72, 2.3);
+    var zmin = (cw.view === '2d') ? 0.6 : 0.72, zmax = (cw.view === '2d') ? 3.6 : 2.3;
+    cw.zoom = clamp(cw.zoom * (e.deltaY > 0 ? 0.92 : 1.08), zmin, zmax);
     requestDraw();
   }, { passive:false });
-  cv.addEventListener('dblclick', function(){ cw.yaw = 0.55; cw.pitch = 0.72; cw.zoom = 1.1; requestDraw(); });
+  cv.addEventListener('dblclick', function(){
+    cw.panX = 0; cw.panY = 0;
+    if(cw.view === '2d'){ cw.yaw = 0; cw.pitch = CAMPUS_PITCH2D; cw.zoom = 1; }
+    else { cw.yaw = 0.55; cw.pitch = 0.68; cw.zoom = 1.3; }
+    requestDraw();
+  });
   if(window.ResizeObserver){
     var ro = new ResizeObserver(function(){ if(state.level === 'campus') drawCampusScene(); });
     ro.observe(ui.campusStage);
@@ -4554,12 +4843,14 @@ function renderMinimap(){
   }
   for(var bi=0; bi<campus.buildings.length; bi++){
     var b = campus.buildings[bi];
-    var a = mp(b.x - b.w/2, b.z - b.d/2);
-    var isCur = (b.id === state.bldId);
-    var isHov = (cw.hover === b.id);
+    var mb = bldCorners(b), isCur = (b.id === state.bldId), isHov = (cw.hover === b.id);
+    var m0 = mp(mb[0][0], mb[0][1]);
+    g.beginPath(); g.moveTo(m0.x, m0.y);
+    for(var mk=1; mk<4; mk++){ var mq = mp(mb[mk][0], mb[mk][1]); g.lineTo(mq.x, mq.y); }
+    g.closePath();
     g.fillStyle = isCur ? '#0b5ed7' : (isHov ? '#6da3ea' : '#b9c6d3');
-    g.fillRect(a.x, a.y, b.w*S, b.d*S);
-    if(isCur){ g.strokeStyle = '#0f2942'; g.lineWidth = 1.6; g.strokeRect(a.x-1, a.y-1, b.w*S+2, b.d*S+2); }
+    g.fill();
+    if(isCur){ g.strokeStyle = '#0f2942'; g.lineWidth = 1.6; g.stroke(); }
   }
   g.fillStyle = '#52657a'; g.font = '800 10px Pretendard, sans-serif'; g.textAlign = 'center';
   g.fillText('N', W - 12, 12);
@@ -5229,7 +5520,7 @@ function renderPassport(ev){
   var b = pp.b, i;
   ui.ppVer.textContent = pp.verText + (pp.pending ? ' · 갱신 대기' : ' · 최신');
   ui.ppVer.className = 'pp-ver ' + (pp.pending ? 'wait' : 'ok');
-  ui.ppMeta.innerHTML = '<b>' + esc(b.id) + ' ' + esc(b.name) + '</b> · ' + esc(pp.structure) + ' · ' + pp.year + '년 준공 (건령 ' + pp.age + '년)<br>데이터 기준일 ' + esc(pp.baseDate) + ' · 최근 갱신 ' + esc(pp.lastUpdate) + ' · 스캔 출처 ' + esc(pp.scanSource) + ' · 다음 연례 정기 갱신 <b>' + esc(pp.nextAnnual) + '</b>';
+  ui.ppMeta.innerHTML = '<b>' + esc(bldNum(b)) + ' ' + esc(b.name) + '</b> · ' + esc(pp.structure) + ' · ' + pp.year + '년 준공 (건령 ' + pp.age + '년)<br>데이터 기준일 ' + esc(pp.baseDate) + ' · 최근 갱신 ' + esc(pp.lastUpdate) + ' · 스캔 출처 ' + esc(pp.scanSource) + ' · 다음 연례 정기 갱신 <b>' + esc(pp.nextAnnual) + '</b>';
 
   var cells = [
     ['준공연도', pp.year + '년', '건령 ' + pp.age + '년'],
@@ -5377,7 +5668,7 @@ function renderDossier(ev){
   var docs = dossierDocs(), i;
   var ctx = currentBldCtx(), b = ctx.b;
   var pp = passportFor(ev);
-  var nm = ctx.campus ? (ctx.campus.name + ' · ' + b.id + ' ' + b.name) : (presetName() + ' (건물 프리셋)');
+  var nm = ctx.campus ? (ctx.campus.name + ' · ' + bldNum(b) + ' ' + b.name) : (presetName() + ' (건물 프리셋)');
   ui.dossierMeta.textContent = nm + ' · 데이터 ' + pp.verText + (pp.pending ? ' (갱신 대기 1건)' : ' (최신)') + ' · 건축·외피·문서 데이터 중심 (실시간 전력 계측은 범위 외) · 정기 갱신 연 1회 + 지붕·외피 공사 완료 시 자동 버전 갱신';
   ui.dossierCount.textContent = '문서 ' + docs.length + '건 · ' + (pp.pending ? '갱신 대기 1' : '자동 갱신');
   var th = '';
@@ -5470,10 +5761,10 @@ function syncTwinChrome(){
     }
   }
   var fb = state.bldId ? findCampusBld(state.bldId) : null;
-  ui.crumbBld.textContent = fb ? (fb.b.id + ' ' + fb.b.name) : '—';
+  ui.crumbBld.textContent = fb ? (bldNum(fb.b) + ' ' + fb.b.name) : '—';
   ui.crumbFloor.textContent = (state.level === 'floor') ? (state.floor + 'F') : '—';
   var c = CAMPUSES[state.campus];
-  ui.crumbMeta.textContent = (c ? c.name : '') + (fb ? ' · ' + fb.b.id : '') + ' · ' + (state.level === 'campus' ? 'Level 1 Campus' : state.level === 'building' ? 'Level 2 Building' : 'Level 3 Floor');
+  ui.crumbMeta.textContent = (c ? c.name : '') + (fb ? ' · ' + bldNum(fb.b) : '') + ' · ' + (state.level === 'campus' ? 'Level 1 Campus' : state.level === 'building' ? 'Level 2 Building' : 'Level 3 Floor');
   if(ui.coordToggle){
     ui.coordToggle.classList.toggle('on', !!state.coords);
     ui.coordToggle.setAttribute('aria-pressed', state.coords ? 'true' : 'false');
@@ -5526,9 +5817,18 @@ function bindTwinUI(){
     var k = b.getAttribute('data-campus');
     if(!CAMPUSES[k] || k === state.campus) return;
     cw.hover = null; cw.hoverTipFor = null; ui.campusHover.hidden = true;
-    cw.yaw = 0.55; cw.pitch = 0.72; cw.zoom = 1.1;
+    cw.panX = 0; cw.panY = 0;
+    if(state.campusView === '2d'){ cw.yaw = 0; cw.pitch = CAMPUS_PITCH2D; cw.zoom = 1; }
+    else { cw.yaw = 0.55; cw.pitch = 0.68; cw.zoom = 1.3; }
     setState({ campus:k, level:'campus', bldId:null, zone:null, floor:1, face:null });
   });
+  if(ui.campusViewSeg){
+    ui.campusViewSeg.addEventListener('click', function(e){
+      var b = e.target.closest ? e.target.closest('button[data-cview]') : null;
+      if(!b) return;
+      setCampusView(b.getAttribute('data-cview'));
+    });
+  }
   ui.metricList.addEventListener('click', function(e){
     var b = e.target.closest ? e.target.closest('button[data-metric]') : null;
     if(!b) return;
@@ -6230,6 +6530,7 @@ function normalize(patch){
   if(out.metric !== undefined && !METRIC_BY_KEY[out.metric]) delete out.metric;
   if(out.zoneUnit !== undefined && !/^(total|m2)$/.test(out.zoneUnit)) delete out.zoneUnit;
   if(out.campusTab !== undefined && !/^(overview|metric)$/.test(out.campusTab)) delete out.campusTab;
+  if(out.campusView !== undefined && !/^(3d|2d)$/.test(out.campusView)) delete out.campusView;
   if(out.floor !== undefined) out.floor = clamp(Math.round(num(out.floor, state.floor)), 1, 30);
   if(out.zone !== undefined && out.zone !== null && typeof out.zone !== 'string') delete out.zone;
   if(out.gasPrice !== undefined) out.gasPrice = clamp(Math.round(num(out.gasPrice, state.gasPrice)), 10, 2000);
@@ -6553,7 +6854,7 @@ function buildAssume(){
     + '<p><b>창호 5종</b> 일반 단창 5mm · 일반 복층 16mm · 로이(Low-E) 복층 24mm(아르곤) · 로이 삼중 43mm · 스마트 전기변색·BIPV(동적 SHGC 0.12~0.48). '
     + 'U·SHGC·VLT·시공단가는 국내 실무 참고값이며 실제 견적은 층고·철거·양중 조건에 따라 달라집니다.</p>'
     + '<p><b>지역별 기본 단가</b> 독일 Stuttgart-Feuerbach(HDD 3,450 · CDD 360 · 일사계수 0.84)는 도시가스 165원(€0.11)·전력 480원(€0.32)/kWh(1€=1,500원 환산, CO₂ 0.201·0.380 kg/kWh), 국내 4개 지역은 가스 78원·전력 187원/kWh을 기본값으로 쓰며, <b>건물 조건의 에너지 요금 입력</b>으로 바로 바꿀 수 있습니다.</p>'
-    + '<p><b>캠퍼스 디지털 트윈</b> Level 1 단지는 마스터플랜 동 번호·배치를 반영한 예시 시나리오이며 모든 동에 동일 계산 엔진(analyze)을 적용합니다. 개보수 우선순위는 면적당 절감액 50% · 면적당 창호 열손실 30% · 노후도 20%를 0~100점으로 정규화한 값입니다. Level 3 존별 부하는 24시간 대표일 프로파일을 연간 부하에 맞춰 보정한 개략치입니다.</p>'
+    + '<p><b>캠퍼스 디지털 트윈</b> Level 1 단지는 Stuttgart-Feuerbach 실제 단지 배치도(IMG_0507)의 도로·게이트(Tor 1·2·5·6·7·10·15·22·23)·동 번호·형태·배치 각도를 그대로 재현한 2D 도면/3D 캠퍼스이며(별도 인셋 034/034a·063·048a·060~062 포함), 층수·준공연도·용도·에너지 수치는 예시 시나리오입니다. 모든 동에 동일 계산 엔진(analyze)을 적용합니다. 개보수 우선순위는 면적당 절감액 50% · 면적당 창호 열손실 30% · 노후도 20%를 0~100점으로 정규화한 값입니다. Level 3 존별 부하는 24시간 대표일 프로파일을 연간 부하에 맞춰 보정한 개략치입니다.</p>'
     + '<p><b>건물 데이터 패스포트</b> 준공연도·구조·층수·외피/지붕 면적·방위별 창호 개구부 일람(치수·수량·유리/프레임·U_w·Ψ_g·EN 12207 기밀등급·점검 상태)·지붕/외벽 단열 구성·설비 정적 제원은 건축·외피 문서와 3D 스캔(NavVis · E57)·BIM(IFC 4) 기준의 건물 고정 데이터입니다. 실시간 전력 계측은 포함하지 않으며, 에너지 개략 계산은 표준 외피 U(외벽 ' + CFG.wallU + ' · 지붕 ' + CFG.roofU + ')를 사용합니다. 지붕공사(Dachsanierung) 완료 보고 등록 시 건물 데이터 버전이 v2.4 → v2.5로 자동 갱신됩니다.</p>'
     + '<p><b>한계</b> 개략 검토용입니다(±20~30%). 내부 발열·축열·차양·열교는 모델에 없으며, 정밀 진단은 현장 실측과 ECO2·EnergyPlus 같은 시뮬레이션이 필요합니다.</p>';
 }
@@ -6646,7 +6947,7 @@ function init(){
   ui.results = $('results');
   ui.kLab1 = $('kLab1'); ui.kLab2 = $('kLab2'); ui.kLab3 = $('kLab3'); ui.kLab4 = $('kLab4'); ui.kRateUnit = $('kRateUnit');
   ui.campusMain = $('campusMain'); ui.campusName = $('campusName'); ui.campusSub = $('campusSub');
-  ui.campusSeg = $('campusSeg'); ui.campusTab = $('campusTab'); ui.campusStage = $('campusStage'); ui.campusCanvas = $('campusCanvas');
+  ui.campusSeg = $('campusSeg'); ui.campusTab = $('campusTab'); ui.campusViewSeg = $('campusViewSeg'); ui.campusStage = $('campusStage'); ui.campusCanvas = $('campusCanvas'); ui.campusHint = $('campusHint');
   ui.metricList = $('metricList'); ui.mlMin = $('mlMin'); ui.mlMax = $('mlMax'); ui.campusHover = $('campusHover');
   ui.campusScale = $('campusScale'); ui.top3 = $('top3'); ui.bldgList = $('bldgList'); ui.campusCount = $('campusCount'); ui.campusFoot = $('campusFoot');
   ui.bldgMain = $('bldgMain');
@@ -6725,6 +7026,9 @@ function init(){
   window.__wi.zoneModel = zoneModel;
   window.__wi.pickCampusAt = pickCampusAt;
   window.__wi.cw = cw;
+  window.__wi.bldCorners = bldCorners;
+  window.__wi.bldNum = bldNum;
+  window.__wi.setCampusView = setCampusView;
   window.__wi.scenePointAt = scenePointAt;
   window.__wi.addCoordPoint = addCoordPoint;
   window.__wi.getFloorZones = function(){ return floorZonesCache; };
