@@ -6,7 +6,7 @@
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#0f2942">
 <title>창호 에너지 솔루션 · 캠퍼스 디지털 트윈</title>
-<meta name="description" content="Stuttgart-Feuerbach 실제 단지 배치도(IMG_0507)를 그대로 재현한 2D 도면·3D 캠퍼스 맵과 건물 3D 창호 분석, 층별 2D CAD 평면도·존 인스펙터까지 연결한 창호 에너지 디지털 트윈. 창호 5종과 업그레이드 시 절감액·회수기간·CO₂ 저감, 결로·소음·단열 체감 성능, 월별 비용 추이, 제안서 인쇄(PDF)까지 지원합니다.">
+<meta name="description" content="Stuttgart-Feuerbach 실제 단지 배치도(IMG_0507)를 반영한 2D 도면·3D 캠퍼스 맵과 건물 3D 창호 분석, 건물 운영 정보·승인 서류(건축허가·사용승인·소방·에너지효율등급·구조안전·지붕공사 승인), 층별 2D CAD 평면도·존 인스펙터까지 연결한 창호 에너지 디지털 트윈. 창호 5종과 절감액·회수기간·CO₂ 저감, 결로·소음·단열 체감 성능, 월별 비용 추이, 제안서 인쇄(PDF)까지 지원합니다.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="창호 에너지 솔루션">
 <meta property="og:title" content="창호 에너지 솔루션 · 캠퍼스 디지털 트윈">
@@ -815,7 +815,7 @@ button:focus-visible, a:focus-visible{outline:2px solid var(--accent); outline-o
 /* ── 제안서 인쇄 ── */
 #printSheet{display:none}
 @media (max-width:1060px){
-  .comfort{order:4} .building{order:5} .dossier{order:6} .tools{order:7} .assume{order:8}
+  .comfort{order:5} .building{order:6} .tools{order:7} .assume{order:8}
 }
 @media (max-width:720px){
   .cf-grid{grid-template-columns:1fr}
@@ -830,7 +830,7 @@ button:focus-visible, a:focus-visible{outline:2px solid var(--accent); outline-o
   html,body{background:#fff !important; color:#111 !important}
   body{font-size:10pt; -webkit-print-color-adjust:exact; print-color-adjust:exact}
   body::before{display:none !important}
-  .app,.share-modal,.toast{display:none !important}
+  .app,.share-modal,.doc-modal,.toast{display:none !important}
   #printSheet{display:block !important; color:#111; font-family:Pretendard,-apple-system,'Apple SD Gothic Neo','Malgun Gothic',sans-serif; line-height:1.45}
   #printSheet *{box-sizing:border-box; -webkit-print-color-adjust:exact; print-color-adjust:exact}
   .ps-head{display:flex; justify-content:space-between; align-items:flex-end; gap:4mm; border-bottom:2px solid #0f172a; padding-bottom:3mm; margin-bottom:4mm}
@@ -976,6 +976,222 @@ button:focus-visible, a:focus-visible{outline:2px solid var(--accent); outline-o
   .insp-open-t{min-width:300px}
 }
 
+/* ═══════════════════════════════════════════
+   건물 정보 허브 (운영 정보 · 승인 서류 · 외피/패스포트/문서함 탭)
+   ═══════════════════════════════════════════ */
+.bldg-hub{min-width:0}
+.hub-head{align-items:flex-start}
+.hub-title{min-width:0}
+.hub-who{font-size:11px; color:var(--muted); line-height:1.5; margin:3px 0 0}
+.hub-who b{color:var(--navy); font-weight:800}
+.hub-pills{display:flex; align-items:center; gap:5px; flex-wrap:wrap; justify-content:flex-end}
+.hub-tabs{display:flex; flex-wrap:wrap; gap:4px; padding:4px; background:#e9edf3; border:1px solid #d5dce6; border-radius:9px; margin-bottom:10px}
+.hub-tabs button{
+  flex:1 1 auto; min-height:40px; min-width:0; padding:0 8px; border:0; border-radius:6px;
+  background:transparent; color:var(--muted); font-size:11.5px; font-weight:800; letter-spacing:-.01em;
+  display:inline-flex; align-items:center; justify-content:center; gap:4px; cursor:pointer; white-space:nowrap;
+  transition:background .15s ease-out, color .15s ease-out, transform .12s ease-out;
+}
+.hub-tabs button:active{transform:scale(.97)}
+.hub-tabs button.on{background:var(--navy); color:#fff; box-shadow:0 4px 10px -8px rgba(15,41,66,.8)}
+.hub-tabs .ht-badge{
+  display:inline-flex; align-items:center; justify-content:center; min-width:17px; height:17px; padding:0 5px;
+  border-radius:999px; background:#e3ecf8; color:var(--navy); font-size:9px; font-weight:800; font-style:normal;
+  font-family:'JetBrains Mono',monospace;
+}
+.hub-tabs button.on .ht-badge{background:rgba(255,255,255,.22); color:#fff}
+.hub-tabs .ht-badge.warn{background:#fdf3e2; color:#8a5a08}
+.hub-tabs button.on .ht-badge.warn{background:#ffd89a; color:#6b4200}
+.hub-pane{min-width:0}
+.hub-pane.off{display:none}
+.hub-foot{margin-top:11px; padding-top:8px; border-top:1px dashed var(--line); font-size:10px; color:var(--muted); line-height:1.5}
+.hub-foot b{color:#33475d}
+
+/* ── 건물 운영 정보 ── */
+.ops-top{display:grid; grid-template-columns:minmax(0,1.05fr) minmax(0,1fr); gap:7px; margin-bottom:7px}
+.ops-status{display:flex; align-items:center; gap:8px; padding:9px 10px; border-radius:9px; border:1px solid var(--line); background:#fff; min-width:0}
+.ops-status .os-dot{flex:0 0 auto; width:9px; height:9px; border-radius:50%; background:var(--emerald); box-shadow:0 0 0 3px rgba(14,143,110,.16)}
+.ops-status.partial{background:#fffaf1; border-color:#efd6a8}
+.ops-status.partial .os-dot{background:var(--amber); box-shadow:0 0 0 3px rgba(184,115,10,.16)}
+.ops-status.inspect{background:#f3f8ff; border-color:#c3d8f4}
+.ops-status.inspect .os-dot{background:var(--accent); box-shadow:0 0 0 3px rgba(11,94,215,.16)}
+.ops-status b{display:block; font-size:12.5px; font-weight:800; color:var(--navy); line-height:1.3}
+.ops-status em{display:block; font-style:normal; font-size:10px; color:var(--muted); line-height:1.4; margin-top:1px}
+.ops-util{padding:8px 10px; border-radius:9px; border:1px solid var(--line); background:var(--panel2); min-width:0}
+.ops-util-h{display:flex; align-items:baseline; justify-content:space-between; gap:6px; font-size:10px; font-weight:700; color:var(--muted)}
+.ops-util-h b{font-family:'Barlow Condensed',Pretendard,sans-serif; font-size:20px; font-weight:800; color:var(--navy); line-height:1}
+.ops-bar{height:7px; border-radius:4px; background:#e4e9f0; overflow:hidden; margin:5px 0 4px}
+.ops-bar i{display:block; height:100%; border-radius:4px; background:linear-gradient(90deg,#0e8f6e,#39a7c8)}
+.ops-util em{display:block; font-style:normal; font-size:9.6px; color:var(--muted); line-height:1.4}
+.ops-kpi3{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:6px}
+.ops-k{border:1px solid var(--line); border-radius:8px; padding:7px 8px; background:#fff; min-width:0}
+.ops-k span{display:block; font-size:9.3px; font-weight:700; color:var(--muted)}
+.ops-k b{display:block; font-size:11.3px; font-weight:800; color:var(--navy); margin-top:2px; line-height:1.35; word-break:keep-all}
+.ops-k em{display:block; font-style:normal; font-size:9.3px; color:var(--muted); line-height:1.4; margin-top:2px}
+.ops-sec-h{display:flex; align-items:baseline; justify-content:space-between; gap:8px; margin:12px 0 6px; padding-top:10px; border-top:1px solid var(--line)}
+.ops-sec-h b{font-size:12px; font-weight:800; color:var(--navy)}
+.ops-sec-h span{font-size:9.5px; color:var(--faint); font-weight:700; font-family:'JetBrains Mono',monospace; white-space:nowrap}
+.ops-tbl{border:1px solid var(--line); border-radius:8px; background:#fff; padding:2px 9px 4px}
+.ops-row{display:flex; align-items:baseline; justify-content:space-between; gap:10px; padding:6px 0; border-top:1px solid var(--line); font-size:10.6px; line-height:1.5}
+.ops-row:first-child{border-top:0}
+.ops-row > span{flex:0 0 86px; color:var(--muted); font-weight:700}
+.ops-row > b{flex:1 1 auto; min-width:0; color:var(--navy); font-weight:800; text-align:right}
+.ops-row > b em{display:block; font-style:normal; font-weight:600; color:var(--muted); font-size:9.6px; margin-top:1px}
+.ops-mini{display:inline-block; font-size:9px; font-weight:800; padding:1px 6px; border-radius:999px; white-space:nowrap; background:#eef2f7; color:var(--muted)}
+.ops-mini.done{background:#e8f6f0; color:#0c6b53}
+.ops-mini.wait{background:#fdf3e2; color:#8a5a08}
+.ops-mini.run{background:#eef4fd; color:#1c4b8a}
+.ops-wo-wrap{display:flex; flex-direction:column; gap:5px; margin-top:5px}
+.ops-wo{border:1px solid var(--line); border-radius:8px; padding:7px 9px; background:#fff}
+.ops-wo.auto{border-color:#bfd9f5; background:#f7fbff}
+.ops-wo-h{display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:3px}
+.ops-wo-code{font-family:'JetBrains Mono',monospace; font-size:9.2px; font-weight:700; color:#1c4b8a; background:#eef4fd; border-radius:3px; padding:1px 5px}
+.ops-wo b{display:block; font-size:11.3px; font-weight:800; color:var(--navy); line-height:1.4}
+.ops-wo em{display:block; font-style:normal; font-size:9.8px; color:var(--muted); line-height:1.45; margin-top:1px}
+.ops-wo .btn.renew{min-height:34px; padding:0 10px; font-size:10.5px; margin-top:5px; display:inline-block}
+.ops-grid2{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:6px}
+.ops-g{border:1px solid var(--line); border-radius:8px; padding:7px 8px; background:var(--panel2); min-width:0}
+.ops-g span{display:block; font-size:9.3px; font-weight:700; color:var(--muted)}
+.ops-g b{display:block; font-size:11.2px; font-weight:800; color:var(--navy); margin-top:2px; line-height:1.4; word-break:keep-all}
+.ops-g em{display:block; font-style:normal; font-size:9.4px; color:var(--muted); line-height:1.4; margin-top:2px}
+.ops-safety{margin:8px 0 0; padding:0; list-style:none; display:flex; flex-direction:column; gap:4px}
+.ops-safety li{position:relative; padding-left:11px; font-size:10.4px; color:#33475d; line-height:1.5}
+.ops-safety li::before{content:''; position:absolute; left:1px; top:5px; width:4px; height:4px; border-radius:50%; background:var(--accent)}
+
+/* ── 건물 승인 서류 ── */
+.doc-summary{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:5px; margin-bottom:8px}
+.ds-cell{border:1px solid var(--line); border-radius:8px; padding:6px 7px; background:var(--panel2); min-width:0}
+.ds-cell span{display:block; font-size:9px; font-weight:700; color:var(--muted); line-height:1.3}
+.ds-cell b{display:block; font-family:'Barlow Condensed',Pretendard,sans-serif; font-size:20px; font-weight:800; color:var(--navy); line-height:1.1; margin-top:2px}
+.ds-cell b small{font-family:Pretendard,sans-serif; font-size:9.5px; font-weight:700; color:var(--muted); margin-left:2px}
+.ds-cell.ok b{color:#0c6b53}
+.ds-cell.attn b{color:#8a5a08}
+.doc-filters{display:flex; gap:5px; flex-wrap:wrap; margin-bottom:8px}
+.doc-filters button{
+  min-height:36px; padding:0 10px; border:1px solid var(--line); border-radius:999px;
+  background:#fff; color:var(--muted); font-size:11px; font-weight:800; cursor:pointer;
+}
+.doc-filters button.on{background:var(--navy); border-color:var(--navy); color:#fff}
+.doc-filters button i{font-style:normal; margin-left:3px; opacity:.75; font-family:'JetBrains Mono',monospace; font-size:9.6px}
+.doc-list{display:flex; flex-direction:column; gap:6px; max-height:470px; overflow:auto; padding-right:2px}
+.adoc{
+  display:block; width:100%; text-align:left; padding:8px 9px; border:1px solid var(--line); border-radius:9px;
+  background:#fff; color:inherit; cursor:pointer; transition:border-color .15s, background .15s, transform .12s;
+}
+.adoc:hover{border-color:#9dc0ef; background:#f6faff}
+.adoc:active{transform:scale(.995)}
+.adoc.sel{border-color:var(--accent); background:#f2f8ff}
+.adoc-top{display:flex; align-items:center; gap:8px}
+.adoc-ic{flex:0 0 auto; width:32px; height:36px; border-radius:5px; border:1px solid #9db2c8; background:#f4f8fc; display:grid; place-items:center; font-size:8px; font-weight:800; color:#3d5773; letter-spacing:.02em; text-align:center; line-height:1.2}
+.adoc-ic.pdf{border-color:#e2b1ae; background:#fdf3f2; color:#8f2b25}
+.adoc-ic.ifc{border-color:#a9c9a0; background:#f2f9ef; color:#2d6a35}
+.adoc-ic.dwg{border-color:#d6b98a; background:#fdf8ee; color:#7a5a20}
+.adoc-main{flex:1 1 auto; min-width:0}
+.adoc-main b{display:block; font-size:12.2px; font-weight:800; color:#16283d; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.adoc-main em{display:block; font-style:normal; font-size:10px; color:var(--muted); line-height:1.45; margin-top:1px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.adoc-st{flex:0 0 auto; font-size:9.5px; font-weight:800; padding:2px 7px; border-radius:999px; white-space:nowrap}
+.adoc-st.ok{background:#e8f6f0; color:#0c6b53}
+.adoc-st.soon{background:#fdf3e2; color:#8a5a08}
+.adoc-st.wait{background:#fdeceb; color:#a12c22}
+.adoc-meta{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:2px 10px; margin-top:7px; padding-top:6px; border-top:1px dashed var(--line); font-size:9.8px; color:#33475d; line-height:1.45}
+.adoc-meta span{min-width:0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.adoc-meta span.wide{grid-column:1 / -1; white-space:normal}
+.adoc-meta span i{font-style:normal; color:var(--muted); font-weight:700; margin-right:3px}
+.adoc-meta span b{font-weight:800; color:var(--navy)}
+.adoc-detail{margin-top:4px; font-size:9.7px; color:#586a7e; line-height:1.45}
+.adoc-foot{display:flex; align-items:center; justify-content:space-between; gap:8px; margin-top:4px; font-size:9.3px; color:var(--muted)}
+.adoc-foot .am-ver{font-family:'JetBrains Mono',monospace; color:#1c4b8a; font-weight:700; letter-spacing:.01em; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.adoc-foot .am-go{flex:0 0 auto; font-weight:800; color:var(--accent)}
+
+/* ── 승인 서류 미리보기 모달 ── */
+.doc-modal{position:fixed; inset:0; z-index:78; display:none; align-items:flex-start; justify-content:center; padding:18px; background:rgba(8,18,32,.62); -webkit-backdrop-filter:blur(3px); backdrop-filter:blur(3px); overflow-y:auto}
+.doc-modal.show{display:flex}
+.doc-sheet{width:min(840px,100%); margin:auto; background:#eef1f5; border:1px solid var(--line2); border-radius:14px; box-shadow:0 30px 80px -30px rgba(10,20,40,.6); overflow:hidden}
+.doc-sheet-bar{display:flex; align-items:center; justify-content:space-between; gap:10px; padding:10px 13px; background:#0f2942; color:#eaf2ff}
+.doc-sheet-bar b{font-size:12px; font-weight:800; letter-spacing:-.01em}
+.doc-sheet-bar em{font-style:normal; font-weight:600; font-size:10px; color:#9fb6cf; margin-left:6px}
+.doc-x{flex:0 0 auto; width:36px; height:36px; border:1px solid rgba(255,255,255,.28); border-radius:8px; background:transparent; color:#fff; font-size:14px; font-weight:800; cursor:pointer; line-height:1}
+.doc-x:hover{background:rgba(255,255,255,.12)}
+.doc-paper{margin:12px; background:#fff; border:1px solid #cfd8e3; border-radius:6px; padding:20px 20px 16px; position:relative; box-shadow:0 1px 0 #e8edf3, inset 0 0 0 5px #fbfcfe; color:#16283d}
+.doc-paper::before{content:''; position:absolute; left:20px; right:20px; top:0; height:4px; background:linear-gradient(90deg,#0f2942 0 38%, #0b5ed7 38% 62%, #c92a2a 62% 100%); border-radius:0 0 2px 2px}
+.dp-head{display:flex; align-items:flex-start; justify-content:space-between; gap:12px; padding-top:6px; border-bottom:1.5px solid #16283d; padding-bottom:9px; margin-bottom:11px}
+.dp-issuer{min-width:0}
+.dp-emblem{display:inline-flex; align-items:center; gap:6px; font-size:9px; font-weight:800; letter-spacing:.08em; color:#0f2942; text-transform:uppercase}
+.dp-emblem i{display:inline-block; width:18px; height:18px; border-radius:50%; border:2px solid #0f2942; background:radial-gradient(circle at 50% 35%, #0b5ed7 0 28%, transparent 30%), linear-gradient(90deg, transparent 46%, #0f2942 46% 54%, transparent 54%), linear-gradient(0deg, transparent 46%, #0f2942 46% 54%, transparent 54%)}
+.dp-issuer b{display:block; font-size:15px; font-weight:800; letter-spacing:-.01em; margin-top:5px; line-height:1.3}
+.dp-issuer em{display:block; font-style:normal; font-size:10.5px; color:var(--muted); margin-top:2px}
+.dp-no{flex:0 0 auto; text-align:right}
+.dp-no span{display:block; font-size:8.5px; font-weight:700; color:var(--muted); letter-spacing:.06em; text-transform:uppercase}
+.dp-no b{display:block; font-family:'JetBrains Mono',monospace; font-size:12px; font-weight:700; color:#16283d; margin-top:2px; white-space:nowrap}
+.dp-title{display:flex; align-items:flex-start; justify-content:space-between; gap:12px; margin-bottom:10px}
+.dp-title h3{font-size:19px; font-weight:800; letter-spacing:-.02em; line-height:1.25; color:#0f2942; margin:0}
+.dp-title h3 small{display:block; font-size:11px; font-weight:700; color:var(--muted); letter-spacing:0; margin-top:3px}
+.doc-stamp{flex:0 0 auto; width:96px; height:96px; display:flex; flex-direction:column; align-items:center; justify-content:center; border:2.5px solid #c92a2a; border-radius:50%; color:#c92a2a; transform:rotate(-9deg); font-weight:800; text-align:center; line-height:1.15; box-shadow:inset 0 0 0 3px rgba(201,42,42,.14); opacity:.9}
+.doc-stamp b{font-size:13px; letter-spacing:.02em}
+.doc-stamp em{font-style:normal; font-size:8.2px; letter-spacing:.12em; margin-top:2px}
+.doc-stamp.soon{border-color:#b8730a; color:#b8730a; box-shadow:inset 0 0 0 3px rgba(184,115,10,.14)}
+.doc-stamp.wait{border-color:#1c4b8a; color:#1c4b8a; box-shadow:inset 0 0 0 3px rgba(28,75,138,.14)}
+.dp-grid{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:1px; background:#cfd8e3; border:1px solid #cfd8e3; border-radius:4px; overflow:hidden; margin-bottom:11px}
+.dp-g{background:#fff; padding:6px 8px; min-width:0}
+.dp-g.wide{grid-column:span 2}
+.dp-g.full{grid-column:1 / -1}
+.dp-g span{display:block; font-size:8.6px; font-weight:700; color:var(--muted); letter-spacing:.04em}
+.dp-g b{display:block; font-size:11.5px; font-weight:800; color:#16283d; margin-top:2px; line-height:1.4; word-break:keep-all}
+.dp-g b.mono{font-family:'JetBrains Mono',monospace; font-size:10.4px; word-break:break-all; font-weight:700}
+.dp-sec-h{display:flex; align-items:baseline; justify-content:space-between; gap:8px; margin:11px 0 5px; padding-bottom:4px; border-bottom:1px solid #d8e0e9}
+.dp-sec-h b{font-size:11.5px; font-weight:800; color:#0f2942}
+.dp-sec-h span{font-size:8.8px; color:var(--muted); font-weight:700; font-family:'JetBrains Mono',monospace}
+.dp-summary ul{margin:0; padding:0 0 0 15px; display:flex; flex-direction:column; gap:3px}
+.dp-summary li{font-size:10.8px; line-height:1.55; color:#243a52}
+.dp-kv{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:4px 12px}
+.dp-kv div{display:flex; align-items:baseline; justify-content:space-between; gap:8px; font-size:10.3px; padding:3px 0; border-bottom:1px dashed #dde4ec; line-height:1.45}
+.dp-kv span{color:var(--muted); font-weight:700; flex:0 0 auto}
+.dp-kv b{color:#16283d; font-weight:800; text-align:right; min-width:0}
+.dp-kv b.ok{color:#0c6b53}
+.dp-kv b.warn{color:#8a5a08}
+.dp-kv b.bad{color:#a12c22}
+.dp-hist{display:flex; flex-direction:column; gap:4px}
+.dp-hrow{display:flex; align-items:baseline; gap:7px; font-size:9.9px; color:#33475d; line-height:1.5}
+.dp-hrow em{flex:0 0 auto; font-style:normal; font-family:'JetBrains Mono',monospace; font-size:9.2px; color:var(--muted); white-space:nowrap}
+.dp-hrow b{flex:0 0 auto; font-size:8.4px; font-weight:800; color:#0a4fb5; border:1px solid #b9d7f7; border-radius:3px; padding:0 3px}
+.dp-sign{display:flex; align-items:flex-end; justify-content:space-between; gap:14px; margin-top:12px; padding-top:10px; border-top:1px solid #cfd8e3; flex-wrap:wrap}
+.dp-sign-tx{flex:1 1 240px; font-size:9.6px; color:var(--muted); line-height:1.55}
+.dp-sign-tx b{display:block; color:#16283d; font-size:11px; font-weight:800}
+.dp-sign-box{flex:0 0 190px; text-align:center}
+.dp-sign-box .sg{height:34px; border-bottom:1.5px solid #16283d; display:flex; align-items:flex-end; justify-content:center; font-family:Gaegu,'Nanum Pen',cursive; font-size:23px; color:#1c3f6e; transform:rotate(-2deg); letter-spacing:.02em}
+.dp-sign-box em{display:block; font-style:normal; font-size:8.8px; color:var(--muted); margin-top:3px}
+.dp-foot{margin-top:11px; padding-top:7px; border-top:1px dashed #cfd8e3; font-size:9px; color:var(--muted); line-height:1.55}
+.dp-renew-box{margin-top:10px; display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap; padding:8px 9px; border-radius:7px; background:#fffaf0; border:1px solid #efcf93}
+.dp-renew-box.done{background:#f3fbf7; border-color:#bfe3d5}
+.dp-renew-box p{flex:1 1 180px; font-size:10px; color:#33475d; line-height:1.5; margin:0}
+.dp-renew-box p b{display:block; font-size:11px; color:var(--navy); font-weight:800}
+.doc-actions{display:flex; gap:7px; flex-wrap:wrap; justify-content:flex-end; padding:0 12px 12px}
+.doc-actions .btn{min-height:40px; font-size:11.5px; padding:0 11px}
+
+@media (max-width:720px){
+  .hub-tabs button{font-size:11px; padding:0 6px}
+  .ops-top{grid-template-columns:1fr}
+  .ops-grid2{grid-template-columns:1fr}
+  .ops-row{flex-direction:column; gap:1px}
+  .ops-row > span{flex:0 0 auto}
+  .ops-row > b{text-align:left}
+  .doc-summary{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .adoc-meta{grid-template-columns:1fr}
+  .doc-list{max-height:none}
+  .doc-modal{padding:8px}
+  .doc-sheet{margin:0 auto}
+  .doc-paper{margin:7px; padding:14px 12px}
+  .dp-title h3{font-size:16px}
+  .doc-stamp{width:76px; height:76px}
+  .doc-stamp b{font-size:10.5px}
+  .doc-stamp em{font-size:7.2px}
+  .dp-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .dp-kv{grid-template-columns:1fr}
+  .doc-actions{justify-content:stretch; padding:0 7px 9px}
+  .doc-actions .btn{flex:1 1 auto; min-height:44px}
+  .dp-sign-box{flex:1 1 100%}
+}
+
 /* ── 반응형 ── */
 @media (max-width:1120px){
   .campus-grid{grid-template-columns:minmax(0,1fr) 300px}
@@ -985,12 +1201,13 @@ button:focus-visible, a:focus-visible{outline:2px solid var(--accent); outline-o
   .layout{grid-template-columns:1fr}
   .colL,.colR{display:contents}
   .viewer{order:1}
-  .windows{order:2}
-  .compare{order:3}
-  .building{order:4}
-  .dossier{order:5}
-  .tools{order:6}
-  .assume{order:7}
+  .bldg-hub{order:2}
+  .windows{order:3}
+  .compare{order:4}
+  .comfort{order:5}
+  .building{order:6}
+  .tools{order:7}
+  .assume{order:8}
   .campus-grid{grid-template-columns:1fr}
   .bldg-list{max-height:280px}
   .floor-wrap{grid-template-columns:1fr}
@@ -1374,6 +1591,74 @@ button:focus-visible, a:focus-visible{outline:2px solid var(--accent); outline-o
 
     <div class="colR">
 
+      <!-- 건물 정보 허브: 운영 정보 · 승인 서류 · 외피·창호 · 패스포트·이력 · 문서함 -->
+      <section class="panel bldg-hub" id="bldgHub" aria-label="건물 운영 정보와 승인 서류">
+        <div class="p-head hub-head">
+          <div class="hub-title">
+            <h2>건물 정보 <span class="p-sub">Operations &amp; Approvals</span></h2>
+            <p class="hub-who" id="hubWho">—</p>
+          </div>
+          <div class="hub-pills">
+            <span class="pill" id="hubDocPill">—</span>
+            <span class="pp-ver" id="ppVer">v2.4</span>
+          </div>
+        </div>
+        <div class="hub-tabs" id="hubTabs" role="tablist" aria-label="건물 정보 분류">
+          <button type="button" role="tab" data-htab="ops">운영 정보</button>
+          <button type="button" role="tab" data-htab="docs">승인 서류<i class="ht-badge" id="hubDocsBadge">—</i></button>
+          <button type="button" role="tab" data-htab="env">외피·창호</button>
+          <button type="button" role="tab" data-htab="pass">패스포트·이력</button>
+          <button type="button" role="tab" data-htab="dossier">문서함</button>
+        </div>
+
+        <!-- 운영 정보 -->
+        <div class="hub-pane" data-hpane="ops" role="tabpanel" aria-label="건물 운영 정보" id="opsPane">
+          <div id="opsBody"></div>
+        </div>
+
+        <!-- 승인 서류 -->
+        <div class="hub-pane off" data-hpane="docs" role="tabpanel" aria-label="건물 승인 서류" id="docsPane">
+          <div class="doc-summary" id="docSummary"></div>
+          <div class="doc-filters" id="docFilters" role="group" aria-label="승인 서류 상태 필터"></div>
+          <div class="doc-list" id="docList"></div>
+          <p class="pp-note">서류를 누르면 문서 번호·발급기관·승인일·유효기간·승인권자·형식·용량·해시·검증 이력이 담긴 승인 서류 미리보기가 열리고, 인쇄 또는 HTML/TXT 요약본으로 내려받을 수 있습니다. Dachsanierung 완료 보고를 등록하면 개보수·지붕공사 승인서가 '승인 완료 · v2.5 반영'으로 자동 갱신됩니다.</p>
+        </div>
+
+        <!-- 외피·창호 (패스포트 일람표) -->
+        <div class="hub-pane off" data-hpane="env" role="tabpanel" aria-label="외피와 창호 일람표">
+          <div class="pp-sec-h" style="border-top:0;padding-top:0;margin-top:0"><b>외피·창호 일람표</b><span>Window &amp; Envelope Schedule</span></div>
+          <div class="pp-sched-wrap"><table class="pp-sched" id="ppSched" aria-label="방위별 창호 개구부 일람표"></table></div>
+          <p class="pp-note">방위별 개구부 수량·치수·유리/프레임 사양·열관류율(U_w, W/㎡·K)·선형 열교(Ψ_g, W/m·K)·기밀등급(EN 12207, 1등급 최우수)·점검 상태를 건축·외피 문서 기준으로 정리했습니다.</p>
+          <div class="pp-sec-h"><b>지붕·외벽 단열 구성</b><span>Roof &amp; Wall Assembly</span></div>
+          <div class="pp-assembly" id="ppAssembly"></div>
+          <div class="pp-sec-h"><b>설비·열원 정적 제원</b><span>HVAC · Heat source</span></div>
+          <div class="pp-hvac" id="ppHvac"></div>
+        </div>
+
+        <!-- 패스포트·이력 -->
+        <div class="hub-pane off passport" data-hpane="pass" role="tabpanel" aria-label="건물 데이터 패스포트와 이력" id="passportPanel">
+          <p class="pp-meta" id="ppMeta">—</p>
+          <div class="pp-grid" id="ppBasics"></div>
+          <div class="pp-renew" id="ppRenew"></div>
+          <div class="pp-sec-h"><b>데이터 버전 이력</b><span>Changelog</span></div>
+          <div class="pp-log" id="ppLog"></div>
+        </div>
+
+        <!-- 문서함 -->
+        <div class="hub-pane off" data-hpane="dossier" role="tabpanel" aria-label="건물 문서함" id="dossierPane">
+          <div class="dossier" id="dossierPanel">
+            <div class="p-head"><h2>건물 문서함 · Dossier</h2><span class="pill" id="dossierCount">—</span></div>
+            <p class="dossier-sub" id="dossierMeta">—</p>
+            <div class="dossier-tabs" id="dossierTabs" role="group" aria-label="문서 분류"></div>
+            <div class="dossier-list" id="dossierList"></div>
+            <div class="dossier-detail" id="dossierDetail">문서를 누르면 상세가 표시됩니다.</div>
+          </div>
+        </div>
+
+        <p class="hub-foot">건물 운영 정보·승인 서류·문서함은 Stuttgart-Feuerbach 실제 단지 배치도(IMG_0507)와 건물 용도·준공연도·지붕공사 상태를 기반으로 자동 생성되는 <b>예시 시나리오 데이터</b>이며 법적 효력이 없습니다.</p>
+      </section>
+
+
       <!-- 창호 5종 스펙 -->
       <section class="panel windows" aria-label="창호 5종 스펙">
         <div class="p-head"><h2>창호 5종 스펙</h2><span class="p-sub">카드를 누르면 개선 창호로 즉시 적용</span></div>
@@ -1449,32 +1734,6 @@ button:focus-visible, a:focus-visible{outline:2px solid var(--accent); outline-o
         </div>
       </section>
 
-      <!-- 건물 데이터 패스포트 (Stammdaten) -->
-      <section class="panel passport" id="passportPanel" aria-label="건물 데이터 패스포트">
-        <div class="p-head"><h2>건물 데이터 패스포트 <span class="p-sub">Stammdaten · Building Passport</span></h2><span class="pp-ver" id="ppVer">v2.4</span></div>
-        <p class="pp-meta" id="ppMeta">—</p>
-        <div class="pp-grid" id="ppBasics"></div>
-        <div class="pp-renew" id="ppRenew"></div>
-        <div class="pp-sec-h"><b>외피·창호 일람표</b><span>Window &amp; Envelope Schedule</span></div>
-        <div class="pp-sched-wrap"><table class="pp-sched" id="ppSched" aria-label="방위별 창호 개구부 일람표"></table></div>
-        <p class="pp-note">방위별 개구부 수량·치수·유리/프레임 사양·열관류율(U_w, W/㎡·K)·선형 열교(Ψ_g, W/m·K)·기밀등급(EN 12207, 1등급 최우수)·점검 상태를 건축·외피 문서 기준으로 정리했습니다.</p>
-        <div class="pp-sec-h"><b>지붕·외벽 단열 구성</b><span>Roof &amp; Wall Assembly</span></div>
-        <div class="pp-assembly" id="ppAssembly"></div>
-        <div class="pp-sec-h"><b>설비·열원 정적 제원</b><span>HVAC · Heat source</span></div>
-        <div class="pp-hvac" id="ppHvac"></div>
-        <div class="pp-sec-h"><b>데이터 버전 이력</b><span>Changelog</span></div>
-        <div class="pp-log" id="ppLog"></div>
-      </section>
-
-      <!-- 건물 문서함 (Dossier) -->
-      <section class="panel dossier" id="dossierPanel" aria-label="건물 문서함">
-        <div class="p-head"><h2>건물 문서함 · Dossier</h2><span class="pill" id="dossierCount">—</span></div>
-        <p class="dossier-sub" id="dossierMeta">—</p>
-        <div class="dossier-tabs" id="dossierTabs" role="group" aria-label="문서 분류"></div>
-        <div class="dossier-list" id="dossierList"></div>
-        <div class="dossier-detail" id="dossierDetail">문서를 누르면 상세가 표시됩니다.</div>
-      </section>
-
     </div>
   </main>
 
@@ -1527,6 +1786,22 @@ button:focus-visible, a:focus-visible{outline:2px solid var(--accent); outline-o
     <div class="share-act">
       <button type="button" class="btn ghost" id="textRetryBtn">다시 복사</button>
       <button type="button" class="btn" id="textCloseBtn">닫기</button>
+    </div>
+  </div>
+</div>
+
+<div class="doc-modal" id="docModal" aria-hidden="true">
+  <div class="doc-sheet" role="dialog" aria-modal="true" aria-labelledby="docModalTitle">
+    <div class="doc-sheet-bar">
+      <b id="docModalTitle">건물 승인 서류 미리보기 <em>Document Preview</em></b>
+      <button type="button" class="doc-x" id="docCloseBtn" aria-label="미리보기 닫기">✕</button>
+    </div>
+    <div class="doc-paper" id="docModalBody"></div>
+    <div class="doc-actions">
+      <button type="button" class="btn ghost" id="docPrintBtn">인쇄 / PDF</button>
+      <button type="button" class="btn ghost" id="docDlHtmlBtn">요약본 HTML 다운로드</button>
+      <button type="button" class="btn ghost" id="docDlTxtBtn">TXT 다운로드</button>
+      <button type="button" class="btn" id="docCloseBtn2">닫기</button>
     </div>
   </div>
 </div>
@@ -1639,7 +1914,7 @@ var DEFAULTS = {
   viewMode:'arch', sunSeason:'summer', sunHour:14,
   level:'campus', campus:'feuerbach', bldId:null, floor:1, zone:null, campusView:'3d',
   metric:'priority', zoneUnit:'total', campusTab:'overview', coords:false, minimap:true,
-  gasPrice:78, elecPrice:187, roiBasis:'extra', renewed:''
+  gasPrice:78, elecPrice:187, roiBasis:'extra', renewed:'', hubTab:'ops'
 };
 
 var state = clone(DEFAULTS);
@@ -1660,7 +1935,7 @@ function lsDel(k){ try { localStorage.removeItem('we.'+k); } catch(e){ STORE_OK=
 /* ── 공유 링크(URL 상태) ── */
 var ORIENT_CODE = { '남':'S', '동':'E', '서':'W', '북':'N' };
 var ORIENT_FROM_CODE = { S:'남', E:'동', W:'서', N:'북', '남':'남', '동':'동', '서':'서', '북':'북' };
-var SHARE_KEYS = ['lv','cp','bg','fl','zn','mt','zu','ct','mm','cbt','pv','bld','floors','w','d','wwr','reg','orient','base','tgt','view','mode','season','hour','face','yaw','pitch','zoom','pp','gp','ep','rb','rn'];
+var SHARE_KEYS = ['lv','cp','bg','fl','zn','mt','zu','ct','mm','cbt','pv','bld','floors','w','d','wwr','reg','orient','base','tgt','view','mode','season','hour','face','yaw','pitch','zoom','pp','gp','ep','rb','rn','ht'];
 var lastSharedUrl = '';
 var urlTimer = 0;
 
@@ -1730,6 +2005,7 @@ function applyShareState(qp){
   if(qp.ct !== undefined) s.coords = (qp.ct === '1');
   if(qp.mm !== undefined) s.minimap = (qp.mm !== '0');
   if((v = qp.cbt) && /^(overview|metric)$/.test(v)) s.campusTab = v;
+  if((v = qp.ht) && HUB_TAB_KEYS[v]) s.hubTab = v;
   if((v = qp.pv) && /^(3d|2d)$/.test(v)) s.campusView = v;
   if(qp.gp !== undefined && qp.gp !== '') s.gasPrice = clamp(Math.round(num(qp.gp, s.gasPrice)), 10, 2000);
   if(qp.ep !== undefined && qp.ep !== '') s.elecPrice = clamp(Math.round(num(qp.ep, s.elecPrice)), 10, 2000);
@@ -1773,6 +2049,7 @@ function buildShareQuery(){
   p.push('ct=' + (state.coords ? 1 : 0));
   p.push('mm=' + (state.minimap ? 1 : 0));
   p.push('cbt=' + state.campusTab);
+  p.push('ht=' + (HUB_TAB_KEYS[state.hubTab] ? state.hubTab : 'ops'));
   p.push('pv=' + (state.campusView === '2d' ? '2d' : '3d'));
   p.push('rb=' + (state.roiBasis === 'total' ? 'total' : 'extra'));
   if(state.renewed) p.push('rn=' + encodeURIComponent(state.renewed));
@@ -1850,6 +2127,7 @@ function loadState(){
   r = lsGet('metric'); if(r && METRIC_BY_KEY[r]) s.metric = r;
   r = lsGet('zoneUnit'); if(r && /^(total|m2)$/.test(r)) s.zoneUnit = r;
   r = lsGet('campusTab'); if(r && /^(overview|metric)$/.test(r)) s.campusTab = r;
+  r = lsGet('hubTab'); if(r && HUB_TAB_KEYS[r]) s.hubTab = r;
   r = lsGet('campusView'); if(r && /^(3d|2d)$/.test(r)) s.campusView = r;
   r = lsGet('coords'); if(r !== null) s.coords = (r === 'true');
   r = lsGet('minimap'); if(r !== null) s.minimap = (r === 'true');
@@ -3587,6 +3865,7 @@ function renderAll(){
     renderComfort(ev);
     renderPassport(ev);
     renderDossier(ev);
+    renderHub(ev);
     if(state.level === 'floor') renderFloorView(ev);
     renderMinimap();
   }
@@ -3607,6 +3886,7 @@ function renderLight(){
   updateViewerChrome(ev);
   renderFaceInfo();
   renderPassport(ev);
+  renderHub(ev);
   if(state.level === 'floor') renderFloorView(ev);
   renderMinimap();
   requestDraw();
@@ -5606,6 +5886,7 @@ function doRenew(bid){
   for(var i=0;i<parts.length;i++){ if(parts[i] && parts[i].split(':')[0] !== b.id) cur.push(parts[i]); }
   cur.push(b.id + ':' + nextVer.toFixed(1) + ':' + raw);
   setState({ renewed: cur.join('|') });
+  refreshDocModal();
   var at = now.getFullYear() + '-' + bPad2(now.getMonth()+1) + '-' + bPad2(now.getDate()) + ' ' + bPad2(now.getHours()) + ':' + bPad2(now.getMinutes());
   toast('Dachsanierung 완료 보고 등록 · ' + b.id + ' 데이터 v' + prevVer.toFixed(1) + ' → v' + nextVer.toFixed(1) + ' 자동 갱신 (' + at + ')');
 }
@@ -5613,12 +5894,13 @@ function undoRenew(bid){
   var parts = state.renewed ? state.renewed.split('|') : [], out = [];
   for(var i=0;i<parts.length;i++){ if(parts[i] && parts[i].split(':')[0] !== bid) out.push(parts[i]); }
   setState({ renewed: out.join('|') });
+  refreshDocModal();
   toast('갱신 기록을 되돌렸습니다 · ' + bid + ' 데이터 v2.4');
 }
 function openDossierDoc(did){
   dossierState.cat = '전체';
   dossierState.sel = did;
-  setState({ level:'building' });
+  setState({ level:'building', hubTab:'dossier' });
   renderDossier();
   setTimeout(function(){
     if(ui.dossierPanel && ui.dossierPanel.scrollIntoView){
@@ -5696,6 +5978,1082 @@ function renderDossier(ev){
   } else {
     ui.dossierDetail.innerHTML = '문서를 누르면 상세가 표시됩니다. 문서함은 행정·허가 / 도면·모델 / 지붕·외피 / 관리·유지 / 에너지·창호로 분류됩니다.';
   }
+}
+
+/* =========================================================
+   8-5b. 건물 운영 정보 (Operations & Facility) · 승인 서류 (Approval Documents)
+   ========================================================= */
+var HUB_TAB_KEYS = { ops:1, docs:1, env:1, pass:1, dossier:1 };
+var HUB_TAB_ORDER = ['ops','docs','env','pass','dossier'];
+var OPS_TODAY = new Date(2026, 11, 21);
+var DOC_FILTER_DEFS = [
+  { key:'all', label:'전체' },
+  { key:'ok', label:'유효' },
+  { key:'attn', label:'갱신 필요·대기' }
+];
+var hubState = { docFilter:'all', docSel:null, modalDoc:null };
+var hubbCache = { bid:null, docs:[], ops:null, b:null, ctx:null, ev:null };
+
+var OPS_ASSEMBLY = {
+  feuerbach: [
+    { name:'SAMMELPLATZ N-1', loc:'Leobener Straße 주차장', x:-81, z:-250 },
+    { name:'SAMMELPLATZ N-2', loc:'Tor 1 · Wernerstraße 광장', x:-33, z:-27.5 },
+    { name:'SAMMELPLATZ E-1', loc:'Siegelbergstraße 녹지대', x:110, z:-100 },
+    { name:'SAMMELPLATZ S-1', loc:'IT-Campus 중앙 광장', x:-150, z:150 },
+    { name:'SAMMELPLATZ S-2', loc:'Siemensstraße 광장', x:-200, z:123 }
+  ],
+  seoul_office: [
+    { name:'제1 집결지', loc:'중앙 광장 (분수대 앞)', x:0, z:0 },
+    { name:'제2 집결지', loc:'동측 주차장', x:46, z:16 }
+  ],
+  seoul_renew: [
+    { name:'제1 집결지', loc:'중앙 광장', x:0, z:0 },
+    { name:'제2 집결지', loc:'남측 녹지', x:34, z:34 }
+  ]
+};
+var OPS_GATE_ROAD = {
+  'Tor 1':'Wernerstraße', 'Tor 2':'Bregenzer Straße', 'Tor 5':'Wernerstraße', 'Tor 6':'Am Boschwerk',
+  'Tor 7':'Leobener Straße', 'Tor 10':'Wernerstraße', 'Tor 15':'Borsigstraße', 'Tor 22':'Siegelstraße', 'Tor 23':'Siegelstraße'
+};
+
+function dtAddDays(d, n){ var x = new Date(d.getTime()); x.setDate(x.getDate() + n); return x; }
+function dtFmt(d){ return d.getFullYear() + '-' + bPad2(d.getMonth() + 1) + '-' + bPad2(d.getDate()); }
+function dtDiff(a, b){ return Math.round((b.getTime() - a.getTime()) / 86400000); }
+function ddayTxt(days){ return days === 0 ? 'D-DAY' : (days > 0 ? ('D-' + days) : ('D+' + Math.abs(days))); }
+function docHex(str){
+  var out = '', k;
+  for(k = 0; k < 8; k++) out += ('00000000' + bHash(str + '#' + k).toString(16)).slice(-8);
+  return out;
+}
+function seq4(idKey, k){
+  return ('000' + ((bHash(idKey + '|SEQ' + k) % 8999) + 1000)).slice(-4);
+}
+
+function civicProfile(campus){
+  var ck = campus ? campus.key : '';
+  if(ck === 'feuerbach'){
+    return {
+      de:true, code:'BW', nation:'Bundesrepublik Deutschland · Baden-Württemberg',
+      bau:'Landeshauptstadt Stuttgart · Baurechtsamt 61',
+      nutz:'Landeshauptstadt Stuttgart · Bauaufsicht',
+      fire:'Feuerwehr Stuttgart · Brandschutzdienststelle',
+      energy:'dena · Deutsche Energie-Agentur',
+      statik:'Prüfingenieur für Standsicherheit · TÜV SÜD',
+      sanier:'Landeshauptstadt Stuttgart · Sanierungsbeirat',
+      addr:'Wernerstraße, 70469 Stuttgart-Feuerbach',
+      lawBau:'LBO BW § 49 · BauGB',
+      lawNutz:'LBO BW § 33 (Nutzungsabnahme)',
+      lawFire:'LBO BW § 38 · DIN 14406',
+      lawEnergy:'GEG 2024 · Bedarfsausweis',
+      lawStatik:'LBO BW § 52 · DIN 4149 (Erdbebenzone 1)',
+      lawSanier:'LBO BW § 50 · Sanierungsförderung',
+      extPrefix:'+49 711 811-',
+      vsPrefix:'M'
+    };
+  }
+  var renew = ck === 'seoul_renew';
+  return {
+    de:false, code:'KR', nation:'대한민국 · 지방자치단체',
+    bau:'서울특별시청 · 건축위원회',
+    nutz:'서울특별시청 · 건축안전팀 (사용승인)',
+    fire:'서울종합방재센터 · 소방재난본부',
+    energy:'한국에너지공단 · 건축물 에너지효율등급 인증센터',
+    statik:'한국시설안전공단 · 구조안전진단센터',
+    sanier:'서울특별시청 · 노후건축물 정비지원센터',
+    addr: renew ? '서울특별시 · 리모델링 단지' : '서울특별시 중구 · 오피스 캠퍼스',
+    lawBau:'건축법 § 11 · 국토의 계획 및 이용에 관한 법률',
+    lawNutz:'건축법 § 22 (사용승인)',
+    lawFire:'소방시설 설치·유지 및 안전관리에 관한 법률 § 25',
+    lawEnergy:'건축물 에너지효율등급 인증제 · 녹색건축물 조성 지원법',
+    lawStatik:'시설물의 안전 및 유지관리에 관한 특별법 · KDS 41 (내진등급 II)',
+    lawSanier:'건축법 § 23 (대수선) · 노후건축물 정비지원',
+    extPrefix:'02-3700-',
+    vsPrefix:'S'
+  };
+}
+
+function energyGradeOf(b, seed){
+  if(b.year >= 2012) return { k:'B', kwh:58 + (seed % 26) };
+  if(b.year >= 2005) return { k:'C', kwh:78 + (seed % 28) };
+  if(b.year >= 1995) return { k:'D', kwh:104 + (seed % 32) };
+  if(b.year >= 1980) return { k:'E', kwh:138 + (seed % 38) };
+  return { k:'F', kwh:168 + (seed % 44) };
+}
+
+/* ── 건물 운영 정보 생성 ── */
+function opsHours(use){
+  if(/데이터/.test(use)) return '24시간 · 365일 (설비동 N+1)';
+  if(/주차/.test(use)) return '24시간 출입 (주간 관리 07:00~20:00)';
+  if(/유틸리티|설비/.test(use)) return '24시간 교대 운전';
+  if(/제조|물류|창고|정비|프로토/.test(use)) return '05:00~23:00 (2교대 · 주말 06:00~18:00)';
+  if(/어린이|복지|교육|세미나|연수|카페|컨퍼런스/.test(use)) return '07:00~21:00 (행사 시 연장)';
+  return '06:00~22:00 (보안 출입 24시간)';
+}
+function opsSecurity(use){
+  if(/데이터|연구|R&D|랩|시험|개발|IT/.test(use)) return { code:'L3', name:'연구·보안구역', desc:'출입카드 + 생체인증 · 방문 승인·에스코트 필수' };
+  if(/주차/.test(use)) return { code:'L1', name:'공용', desc:'차량 번호판 인식 · 야간 순찰 2회' };
+  if(/제조|물류|창고|유틸리티|설비|정비|기술/.test(use)) return { code:'L2', name:'임직원', desc:'사원증 필수 · 방문자 동반 · 업무구역 카드 출입' };
+  if(/어린이|복지|카페/.test(use)) return { code:'L1', name:'공용', desc:'로비 개방 · 보육·복지 구역은 사전 등록' };
+  return { code:'L2', name:'임직원', desc:'사원증 필수 · 로비 프리패스 · 업무구역 카드 출입' };
+}
+function opsHvacMode(use){
+  if(/데이터/.test(use)) return '24h 항온항습 (22±1℃ · RH 45±5%) · 칠러 이중화';
+  if(/주차/.test(use)) return '자연환기 + CO 센서 연동 제트팬 · 동절기 서리방지';
+  if(/제조|물류|창고|정비|프로토/.test(use)) return '공정 배기 + 루프탑 AHU · 동절기 가스 복사난방';
+  if(/유틸리티|설비/.test(use)) return '24h 기계환기 · 설비 발열 대응 냉각 (인버터 칠러)';
+  return '냉난방 자동 (주간 21~24℃ · 야간 셋백 17℃) · BMS 스케줄 운전';
+}
+function opsLogistics(use){
+  if(/창고|물류/.test(use)) return '도크 4면 (높이 1.2 m) · 40t 크레인 진입 가능 · 대형 화물 07:00~19:00';
+  if(/제조|프로토/.test(use)) return '지상 하역장 2면 · 25t 크레인 진입 가능 · 자재 반입 08:00~18:00';
+  if(/주차/.test(use)) return '차량 진입 램프 1개소 · 층고 2.3 m · 적재하중 5t';
+  if(/데이터|유틸리티|설비/.test(use)) return '전용 장비 반입구 (1F 동측) · 10t 리프트 · 사전 승인 필수';
+  return '주출입구 서측 하역 베이 1면 · 15t 크레인 진입 가능 (사전 신청)';
+}
+function opsGateFor(b, campus){
+  if(campus && campus.gates && campus.gates.length){
+    var best = null, bd = Infinity, i;
+    for(i = 0; i < campus.gates.length; i++){
+      var g = campus.gates[i];
+      var dx = g.x - b.x, dz = g.z - b.z, d = Math.sqrt(dx * dx + dz * dz);
+      if(d < bd){ bd = d; best = g; }
+    }
+    if(best){
+      var road = OPS_GATE_ROAD[best.t] || '단지 진입로';
+      return { name:best.t, road:road, txt:best.t + ' · ' + road + ' 진입', walk:Math.max(1, Math.round(bd / 55)) };
+    }
+  }
+  return { name:'정문', road:'중앙 진입로', txt:'정문 (Main Gate) · 중앙 진입로', walk:2 };
+}
+function opsAssemblyFor(b, campus){
+  var ck = campus ? campus.key : '';
+  var list = OPS_ASSEMBLY[ck] || OPS_ASSEMBLY.seoul_office;
+  var best = list[0], bd = Infinity, i;
+  for(i = 0; i < list.length; i++){
+    var p = list[i];
+    var dx = p.x - b.x, dz = p.z - b.z, d = Math.sqrt(dx * dx + dz * dz);
+    if(d < bd){ bd = d; best = p; }
+  }
+  return { name:best.name, loc:best.loc, walk:Math.max(1, Math.round(bd / 60)) };
+}
+
+function bldOpsFor(b, ev, campus){
+  var idKey = b.id || 'CUSTOM';
+  var ck = campus ? campus.key : 'seoul_office';
+  var civ = civicProfile(campus);
+  var use = b.use || '';
+  var seed = bHash(idKey + '|OPS');
+  var rn = renewalOf(idKey);
+  var pending = roofPending(b);
+  var gfa = ev.base.floorArea;
+  var roofArea = ev.base.roofArea;
+  var verText = bldVersionText(b);
+
+  /* 정기 점검 */
+  var cycle = /데이터|제조|물류|창고|유틸리티|설비|주차|정비/.test(use) ? 90 : 180;
+  var h3 = bHash(idKey + '|INS');
+  var lastAgo = 12 + (h3 % (cycle - 24));
+  var lastIns = dtAddDays(OPS_TODAY, -lastAgo);
+  var nextIns = dtAddDays(lastIns, cycle);
+  var nextDays = dtDiff(OPS_TODAY, nextIns);
+  var inspect = {
+    last: dtFmt(lastIns), next: dtFmt(nextIns), days: nextDays, cycle: cycle,
+    result: (h3 % 7 === 0 ? '보완 1건 · 조치 완료' : 'A · 적합')
+  };
+
+  /* 운영 상태 */
+  var h2 = seed % 100;
+  var statusKey, statusLabel, statusDetail;
+  if(pending && h2 < 42){
+    statusKey = 'partial'; statusLabel = '부분 개보수 중';
+    statusDetail = 'Dachsanierung (지붕 방수·단열 교체) 승인·시공 대기';
+  } else if(h2 >= 86){
+    statusKey = 'inspect'; statusLabel = '점검 예정';
+    statusDetail = '정기 종합점검 ' + inspect.next + ' 예정 (' + ddayTxt(nextDays) + ')';
+  } else {
+    statusKey = 'normal'; statusLabel = '정상 운영';
+    statusDetail = '이상 없음 · 최근 점검 ' + inspect.last;
+  }
+
+  /* 가동률 */
+  var utilBase, utilSpan;
+  if(/데이터/.test(use)){ utilBase = 96; utilSpan = 3; }
+  else if(/제조|물류|창고|정비|프로토/.test(use)){ utilBase = 76; utilSpan = 18; }
+  else if(/주차/.test(use)){ utilBase = 72; utilSpan = 24; }
+  else if(/유틸리티|설비/.test(use)){ utilBase = 88; utilSpan = 10; }
+  else if(/어린이|복지|교육|세미나|연수|카페/.test(use)){ utilBase = 64; utilSpan = 26; }
+  else if(/연구|R&D|랩|시험|개발|IT/.test(use)){ utilBase = 82; utilSpan = 15; }
+  else { utilBase = 80; utilSpan = 17; }
+  var utilPct = utilBase + (seed % (utilSpan + 1));
+  if(utilPct > 99) utilPct = 99;
+  var utilLabel = /주차/.test(use) ? '주차 가동률' : (/데이터/.test(use) ? '설비 가동률' : '건물 가동률');
+  var utilDetail = /주차/.test(use) ? ('유휴면 ' + (100 - utilPct) + '% · 주간 회전 2.4회 · 최근 30일 평균') : ('BMS 스냅샷 기준 최근 30일 평균 (' + dtFmt(OPS_TODAY) + ')');
+
+  /* 관리 주체 & 조직 */
+  var fm, team;
+  if(ck === 'feuerbach'){
+    if(b.zone === 'IT-Campus'){ fm = { code:'FM-IT', facility:'FM-IT · IT-Campus 시설운영팀' }; team = 'IT-Campus 시설팀'; }
+    else if(b.zone === '별도 인셋'){ fm = { code:'FM-E', facility:'FM-East · 별도 인셋 구역 시설팀' }; team = '인셋 구역 시설팀'; }
+    else { fm = { code:'FM-N', facility:'FM-Nord · 캠퍼스 시설관리단 (Facility Management Nord)' }; team = '시설운영팀'; }
+  } else if(ck === 'seoul_renew'){
+    fm = { code:'FM-SR', facility:'FM-Renew · 리모델링 단지 관리사무소' }; team = '단지 시설관리팀';
+  } else {
+    fm = { code:'FM-SO', facility:'FM-Seoul · 서울 오피스 운영팀' }; team = '빌딩 운영팀';
+  }
+  var leadNo = ('0' + (1 + (bHash(idKey + '|LD') % 9))).slice(-2);
+  var lead = fm.code + '-' + leadNo + ' · ' + team + ' 건물책임자';
+  var extNo = String(1000 + (bHash(idKey + '|EX') % 9000));
+  var ext = civ.extPrefix + extNo;
+  var extSub = '24시간 당직 · 내선 ' + extNo.slice(-4);
+
+  var perPerson, occMain, occSub;
+  if(/주차/.test(use)){
+    var stalls = Math.max(12, Math.round(gfa / 26));
+    var mgr = 3 + (seed % 4);
+    occMain = '주차 ' + stalls + '면 · 관리 ' + mgr + '명';
+    occSub = '연면적 기준 · 주차 26㎡/면 · 주간 1명 · 야간 1명 상주';
+  } else {
+    if(/데이터/.test(use)) perPerson = 70;
+    else if(/물류|창고/.test(use)) perPerson = 46;
+    else if(/제조|정비|프로토/.test(use)) perPerson = 33;
+    else if(/어린이|복지|교육|세미나|연수|카페|컨퍼런스/.test(use)) perPerson = 17;
+    else if(/연구|R&D|랩|시험|개발|IT/.test(use)) perPerson = 23;
+    else perPerson = 26;
+    var staff = Math.max(4, Math.round(gfa / perPerson));
+    var capacity = Math.round(staff * 1.35);
+    occMain = '상주 ' + fmtNum(staff) + '명 · 최대 수용 ' + fmtNum(capacity) + '명';
+    occSub = '연면적 기준 · ' + perPerson + '㎡/인 · 화재 정원 ' + fmtNum(Math.round(capacity * 1.1)) + '명';
+  }
+
+  /* 설비·열원 공급 계통 */
+  var vs = civ.vsPrefix + '-' + (1 + (seed % 4));
+  var pv = b.roof === 'solar' ? Math.max(15, Math.round(roofArea * 0.18 / 5) * 5) : 0;
+  var source;
+  if(/데이터/.test(use)){
+    source = '전력: ' + (civ.de ? '20kV' : '22.9kV') + ' 이중 수전 + UPS(2N) + 비상발전기 2기 · 열원: 터보칠러 2대 + 냉각탑';
+  } else if(/제조|물류|창고|주차|정비/.test(use)){
+    source = '전력: ' + (civ.de ? '20kV' : '22.9kV') + ' 수전 2회선 (' + (civ.de ? '캠퍼스 변전소 ' : '수변전실 ') + vs + ') · 열원: ' + (civ.de ? '도시가스 + 루프탑 히터' : '도시가스 보일러 + 유닛히터');
+  } else {
+    source = '전력: ' + (civ.de ? '20kV' : '22.9kV') + ' 수전 2회선 (' + (civ.de ? '캠퍼스 변전소 ' : '수변전실 ') + vs + ') · 열원: ' + (civ.de ? '지역난방(Fernwärme) + 가스 응축보일러' : '가스 응축보일러 + 터보칠러');
+  }
+  if(pv) source += ' · 옥상 PV ' + pv + ' kWp (자가소비)';
+  else if(b.roof === 'green') source += ' · 옥상 녹화 (열섬 저감)';
+
+  /* 진행 중 작업 (Work Order) */
+  var woNum = 'WO-2026-' + ('00' + (100 + (seed % 899))).slice(-3);
+  var workOrders = [];
+  if(pending){
+    workOrders.push({ code:woNum, title:'Dachsanierung — 지붕 방수·단열 교체', state:'승인 대기', cls:'wait', detail:'공사 완료 보고 등록 전 · 승인 서류(Sanierungsfreigabe) 심사 대기', act:'renew', bld:idKey });
+  } else if(rn){
+    workOrders.push({ code:woNum, title:'Dachsanierung — 지붕 방수·단열 교체', state:'완료 · v' + rn.ver.toFixed(1), cls:'done', detail:rn.at + ' 완료 보고 등록 · 지붕 상세 Rev.3 · 승인 서류 자동 갱신', auto:true });
+  } else if(b.roof === 'solar'){
+    workOrders.push({ code:'WO-2025-PV-' + seq4(idKey, 8), title:'옥상 태양광(PV) 설치', state:'완료', cls:'done', detail:'2025-08 준공 · PV 지붕 Rev.3 · 설비용량 ' + pv + ' kWp' });
+  } else if(b.roof === 'green'){
+    workOrders.push({ code:'WO-2024-GR-' + seq4(idKey, 8), title:'옥상 녹화(Extensive) 조성', state:'완료', cls:'done', detail:'2024-06 준공 · 녹화 지붕 Rev.3' });
+  }
+  if(!pending){
+    var h4 = bHash(idKey + '|WO');
+    if(h4 % 3 === 0){
+      workOrders.push({ code:'WO-2026-' + ('00' + (100 + (h4 % 899))).slice(-3), title:(h4 % 2 ? '외피 창호 실링 보수 (일부 구역)' : '공조 필터·밸브 정기 교체'), state:'진행 중', cls:'run', detail:'착수 ' + dtFmt(dtAddDays(OPS_TODAY, -(3 + (h4 % 10)))) + ' · 예정일 ' + dtFmt(dtAddDays(OPS_TODAY, 2 + (h4 % 12))) });
+    } else {
+      workOrders.push({ code:'—', title:'진행 중 작업 없음', state:'대기', cls:'', detail:'차기 정기점검 ' + inspect.next + ' (' + ddayTxt(nextDays) + ') 예정' });
+    }
+  }
+
+  /* 접근·물류·안전 */
+  var fireN = Math.max(2, Math.ceil(gfa / 900));
+  var aedSpots = ['1F 중앙 로비 (주출입구 옆)', '1F 승강기 홀 벽면', 'B1 주차 승강기 홀', '2F 계단실 입구'];
+  var aedIdx = seed % aedSpots.length;
+  if(!bldBasement(b) && aedIdx === 2) aedIdx = 1;
+  var aedLoc = aedSpots[aedIdx];
+  var aedAt = dtFmt(dtAddDays(OPS_TODAY, -(5 + (seed % 25))));
+  var assembly = opsAssemblyFor(b, campus);
+  var safety = [];
+  if(/제조|정비|프로토/.test(use)) safety.push('화기작업(용접·절단) 시 Hot-Work Permit 사전 발급 및 소화기 대기');
+  if(/데이터/.test(use)) safety.push('전기실·배터리실 출입 통제 (2인 1조 · LOTO 절차 준수)');
+  if(/연구|R&D|랩|시험|개발|IT/.test(use)) safety.push('L3 연구·보안구역 방문 시 사전 승인 및 에스코트 필수');
+  if(/물류|창고/.test(use)) safety.push('도크 작업 시 차량 고정목(Chock) 설치 · 2m 이상 고소작업 안전벨트');
+  if(/주차/.test(use)) safety.push('EV 충전구역 화재 대응 SOP · 주차장 내 흡연 금지');
+  safety.push('비상구·피난유도등 월 1회 점검 · 비상 집결지 ' + assembly.name + ' (' + assembly.walk + '분)');
+  safety.push('건물 출입 시 신분증 상시 패용 · 외부 방문자 로비 접견');
+  if(safety.length > 4) safety = safety.slice(0, 4);
+
+  return {
+    bid:idKey, verText:verText,
+    status:{ key:statusKey, label:statusLabel, detail:statusDetail },
+    util:{ pct:utilPct, label:utilLabel, detail:utilDetail },
+    hours: opsHours(use),
+    security: opsSecurity(use),
+    gate: opsGateFor(b, campus),
+    org:{ facility:fm.facility, team:team, lead:lead, ext:ext, extSub:extSub, occMain:occMain, occSub:occSub },
+    hvac:{ mode:opsHvacMode(use), source:source, pv:pv },
+    inspect:inspect,
+    workOrders:workOrders,
+    access:{ logistics:opsLogistics(use), fireN:fireN, aedLoc:aedLoc, aedAt:aedAt, assembly:assembly, safety:safety }
+  };
+}
+
+/* ── 건물 승인 서류 생성 ── */
+function bldApprovalDocs(b, ev, campus){
+  var idKey = b.id || 'CUSTOM';
+  var civ = civicProfile(campus);
+  var seed = bHash(idKey + '|DOC');
+  var rn = renewalOf(idKey);
+  var year = b.year || 1995;
+  var verText = bldVersionText(b);
+  var gfa = ev.base.floorArea;
+  var roofArea = ev.base.roofArea;
+  var roof = bldRoofAssembly(b), wall = bldWallAssembly(b);
+  var baseW = byId(b.base);
+  var below = bldBasement(b);
+  var fireN = Math.max(2, Math.ceil(gfa / 900));
+  var jobj = bldNum(b) + ' ' + b.name;
+  var bmeta = b.use + ' · 지상 ' + b.floors + 'F' + (below ? ' / 지하 B' + below : ' / 지하 없음') + ' · ' + bldStructure(b);
+  var addr = (civ.de ? ((b.zone || 'Feuerbach') + ' · ') : '') + civ.addr;
+  var docs = [];
+
+  /* 1) 건축 인허가 (Baugenehmigung) */
+  var bgYear = Math.max(1960, year - 1);
+  var bgAt = bgYear + '-' + bPad2(2 + (seed % 9)) + '-' + bPad2(3 + (seed % 24));
+  var bgRev = 1 + (bHash(idKey + '|BGVR') % 2);
+  docs.push({
+    id:'baugenehmigung', cat:'건축 인허가', de:'Baugenehmigung', name:'건축허가서 · Baugenehmigung',
+    no:'BG-' + civ.code + '-' + bgYear + '-' + seq4(idKey, 1), issuer:civ.bau,
+    approvedAt:bgAt, validUntil:'무기한 (건물 존속 기간)', validTxt:'무기한',
+    status:'ok', statusT:'유효', statusDetail:'원본 대장 등재 · 용도변경 시 재승인',
+    approver:'BAU-03 · 허가 심의 책임자 (Sachgebietsleiter Baurecht)',
+    fmt:'PDF', fmtTag:'PDF', fmtCls:'pdf', size:(2.1 + (seed % 12) * 0.1).toFixed(1) + ' MB', pages:14 + (seed % 8),
+    rev:'Rev. ' + bgRev, hash:docHex(idKey + '|baugenehmigung|' + bgRev + '|' + year), sig:'BAU-03',
+    summary:[
+      '허가 대상: ' + jobj + ' 신축 (' + b.use + ' · 지상 ' + b.floors + '층' + (below ? ' / 지하 ' + below + '층' : '') + ')',
+      '허가 조건: ' + (civ.de ? '주차 1면/80㎡ 이상 확보, 외부 조경·방재 계획 승인 포함' : '부설주차장 설치 기준 충족, 공개공지 확보 및 방재 계획 적합'),
+      bgRev > 1 ? ('변경 이력: 증축·설비 변경 허가 (' + Math.min(2026, year + 12) + '년) 반영') : '변경 이력: 최초 허가 이후 주요 용도 변경 없음'
+    ],
+    details:[
+      ['허가 연도', String(bgYear)],
+      ['대상지', addr + ' · ' + (b.zone || '단지 내')],
+      ['건축 규모', '지상 ' + b.floors + '층 · 연면적 ' + fmtNum(gfa) + '㎡'],
+      ['허가 용도', b.use || '일반업무시설'],
+      ['구조 형식', bldStructure(b)],
+      ['적용 법령', civ.lawBau]
+    ],
+    history:[
+      { date:bgAt, txt:'최초 건축허가 발급 · 원본 대장 등재 (Rev. ' + bgRev + ')' },
+      { date:'2026-03-15', txt:'v2.4 연례 데이터 갱신 · 원문 대조 일치' },
+      { date:'2026-12-01', txt:'SHA-256 문서 해시 검증 일치', verify:true }
+    ]
+  });
+
+  /* 2) 사용승인서 (Nutzungsfreigabe) */
+  var nfYear = Math.min(2026, year + (b.floors >= 4 ? 2 : 1));
+  var nfAt = nfYear + '-' + bPad2(3 + ((seed + 3) % 8)) + '-' + bPad2(5 + ((seed + 5) % 20));
+  docs.push({
+    id:'nutzungsfreigabe', cat:'사용승인', de:'Nutzungsfreigabe', name:'사용승인서 · Nutzungsfreigabe',
+    no:'NF-' + civ.code + '-' + nfYear + '-' + seq4(idKey, 2), issuer:civ.nutz,
+    approvedAt:nfAt, validUntil:'무기한 (용도 변경 시 재승인)', validTxt:'무기한',
+    status:'ok', statusT:'유효', statusDetail:'준공 검사 완료 · 사용 승인',
+    approver:'BAU-07 · 사용승인 검사관 (Bauaufsicht)',
+    fmt:'PDF', fmtTag:'PDF', fmtCls:'pdf', size:(1.5 + ((seed + 2) % 8) * 0.1).toFixed(1) + ' MB', pages:10 + (seed % 6),
+    rev:'Rev. 1', hash:docHex(idKey + '|nutzungsfreigabe|1|' + nfYear), sig:'BAU-07',
+    summary:[
+      '준공·사용승인 대상: ' + jobj + ' (' + b.use + ')',
+      '준공 검사: 구조 안전 · 소방·방재 · 전기·통신 · 급수·위생 · 승강기 전 항목 적합',
+      '사용 승인 조건: ' + (civ.de ? 'Nutzungsaufnahme nach Bauabnahme · Mängel 0건' : '허가 조건 이행 확인 후 사용 승인 (조건부 사항 없음)')
+    ],
+    details:[
+      ['승인 연도', String(nfYear)],
+      ['검사 항목', '구조 · 소방 · 전기 · 급수 · 승강기' + (b.floors >= 3 ? ' · 외피' : '')],
+      ['판정 결과', '전 항목 적합', 'ok'],
+      ['건물 용도', b.use || '일반업무시설'],
+      ['층수·연면적', '지상 ' + b.floors + 'F' + (below ? ' / B' + below : '') + ' · ' + fmtNum(gfa) + '㎡'],
+      ['적용 법령', civ.lawNutz]
+    ],
+    history:[
+      { date:nfAt, txt:'준공 검사 합격 · 사용승인서 발급' },
+      { date:'2026-03-15', txt:'v2.4 연례 데이터 갱신 · 준공 도서 대조 일치' },
+      { date:'2026-12-01', txt:'SHA-256 문서 해시 검증 일치', verify:true }
+    ]
+  });
+
+  /* 3) 소방·안전 필증 (Brandschutznachweis) */
+  var bsSeed = bHash(idKey + '|BS');
+  var bsMode = bsSeed % 10;   /* 0 → 승인 대기, 1~2 → 갱신 예정, 그 외 → 유효 */
+  var bsCycle = 1095;
+  var bsLast, bsUntil, bsStatus, bsStatusT, bsDetail;
+  if(bsMode === 0){
+    bsLast = dtAddDays(OPS_TODAY, -(bsCycle - 4 - (bsSeed % 10)));
+    bsUntil = dtAddDays(OPS_TODAY, 4 + (bsSeed % 10));
+    bsStatus = 'wait'; bsStatusT = '승인 대기';
+    bsDetail = '재점검 신청 접수 · ' + dtFmt(bsUntil) + ' 만료 (' + ddayTxt(dtDiff(OPS_TODAY, bsUntil)) + ')';
+  } else if(bsMode <= 2){
+    bsUntil = dtAddDays(OPS_TODAY, 20 + (bsSeed % 65));
+    bsLast = dtAddDays(bsUntil, -bsCycle);
+    bsStatus = 'soon'; bsStatusT = '갱신 예정';
+    bsDetail = ddayTxt(dtDiff(OPS_TODAY, bsUntil)) + ' · ' + dtFmt(bsUntil) + ' 만료 · 재점검 예약';
+  } else {
+    bsLast = dtAddDays(OPS_TODAY, -(60 + (bsSeed % 200)));
+    bsUntil = dtAddDays(bsLast, bsCycle);
+    bsStatus = 'ok'; bsStatusT = '유효';
+    bsDetail = ddayTxt(dtDiff(OPS_TODAY, bsUntil)) + ' · ' + dtFmt(bsUntil) + ' 만료';
+  }
+  docs.push({
+    id:'brandschutz', cat:'소방·안전', de:'Brandschutznachweis', name:'소방·안전 필증 · Brandschutznachweis',
+    no:'BS-' + civ.code + '-' + bsLast.getFullYear() + '-' + seq4(idKey, 3), issuer:civ.fire,
+    approvedAt:dtFmt(bsLast), validUntil:dtFmt(bsUntil), validTxt:dtFmt(bsUntil) + ' (' + ddayTxt(dtDiff(OPS_TODAY, bsUntil)) + ')',
+    status:bsStatus, statusT:bsStatusT, statusDetail:bsDetail,
+    approver:'BRD-02 · 화재안전 책임자 (Brandschutzbeauftragter)',
+    fmt:'PDF', fmtTag:'PDF', fmtCls:'pdf', size:(1.9 + ((bsSeed + 1) % 9) * 0.1).toFixed(1) + ' MB', pages:12 + (bsSeed % 10),
+    rev:'Rev. ' + (bsStatus === 'wait' ? 3 : 2), hash:docHex(idKey + '|brandschutz|' + bsStatus + '|' + dtFmt(bsUntil)), sig:'BRD-02',
+    summary:[
+      '점검 대상: ' + jobj + ' · 방화구획 ' + fireN + '개소 (F90)',
+      '설비 적합: 자동화재탐지설비 · 스프링클러 · 옥내소화전 · 피난계단 2개소 · 완강기',
+      '판정: ' + (bsStatus === 'wait' ? '재점검 결과 승인 심사 중 (Mängel 0건 보고)' : '종합 적합 (Mängel 0건)')
+    ],
+    details:[
+      ['방화 구획', fireN + '개소 (F90 · 방화문 자동폐쇄)'],
+      ['스프링클러', '전 층 설치 (예비전원 60분)'],
+      ['피난 계단', '2개소 · 비상구 유도등 100%'],
+      ['소화 설비', '옥내소화전 6 · 소화기 ' + (8 + (bsSeed % 14)) + ' · 완강기 4'],
+      ['점검 주기', '3년 (정기 · 재점검 시 1년)'],
+      ['적용 법령', civ.lawFire]
+    ],
+    history:[
+      { date:dtFmt(bsLast), txt:(bsStatus === 'wait' ? '재점검 실시 · 승인 심사 접수 (Rev. 3)' : '정기 소방·안전점검 실시 · 적합 판정 (Rev. 2)') },
+      { date:'2026-03-15', txt:'v2.4 연례 데이터 갱신 · 필증 유효기간 대조' },
+      { date:'2026-12-01', txt:'SHA-256 문서 해시 검증 일치', verify:true }
+    ]
+  });
+
+  /* 4) 에너지효율등급 인증서 (Energieausweis · GEG) */
+  var eaSeed = bHash(idKey + '|EA');
+  var eg = energyGradeOf(b, eaSeed);
+  var eaAt = '2024-09-' + bPad2(8 + (eaSeed % 18));
+  var eaUntil = '2034-09-' + bPad2(8 + (eaSeed % 18));
+  var eaUntilD = new Date(2034, 8, 8 + (eaSeed % 18));
+  docs.push({
+    id:'energieausweis', cat:'에너지 인증', de:'Energieausweis', name:'에너지효율등급 인증서 · Energieausweis',
+    no:'EA-' + civ.code + '-2024-' + seq4(idKey, 4), issuer:civ.energy,
+    approvedAt:eaAt, validUntil:eaUntil, validTxt:eaUntil + ' (유효기간 10년)',
+    status:'ok', statusT:'유효', statusDetail:ddayTxt(dtDiff(OPS_TODAY, eaUntilD)) + ' · ' + eaUntil + ' 만료 (GEG 10년)',
+    approver:'ENV-01 · 에너지 인증 담당 (Energieberater)',
+    fmt:'PDF', fmtTag:'PDF', fmtCls:'pdf', size:(1.0 + ((eaSeed + 4) % 7) * 0.1).toFixed(1) + ' MB', pages:8 + (eaSeed % 5),
+    rev:'Rev. 2', hash:docHex(idKey + '|energieausweis|2|2024'), sig:'ENV-01',
+    summary:[
+      '건물 에너지효율등급: ' + eg.k + '등급 · 1차 에너지 ' + eg.kwh + ' kWh/㎡·a',
+      '기준: ' + civ.lawEnergy,
+      '개선 여지: 기준 창호(' + baseW.short + ', U_w ' + baseW.u.toFixed(2) + ') 교체 시 외피 성능 개선으로 등급 상향 가능'
+    ],
+    details:[
+      ['에너지 등급', eg.k + '등급 (' + eg.kwh + ' kWh/㎡·a)', eg.k <= 'C' ? 'ok' : (eg.k === 'D' ? '' : 'warn')],
+      ['외벽 U-value', wall.u.toFixed(2) + ' W/㎡·K'],
+      ['지붕 U-value', roof.u.toFixed(2) + ' W/㎡·K · ' + roof.stT],
+      ['기준 창호', baseW.short + ' · U_w ' + baseW.u.toFixed(2) + ' · WWR ' + Math.round(b.wwr * 100) + '%'],
+      ['인증 유효', eaAt + ' ~ ' + eaUntil + ' (10년)'],
+      ['평가 기준', civ.lawEnergy]
+    ],
+    history:[
+      { date:eaAt, txt:'에너지효율등급 인증서 발급 (Rev. 2) · ' + eg.k + '등급' },
+      { date:'2026-03-15', txt:'v2.4 연례 데이터 갱신 · Energieausweis 2024 재검증' },
+      { date:'2026-12-01', txt:'SHA-256 문서 해시 검증 일치', verify:true }
+    ]
+  });
+
+  /* 5) 구조·내진·외피 안전진단서 (Tragwerksprüfung) */
+  var stSeed = bHash(idKey + '|ST');
+  var stMode = stSeed % 10;   /* 0 → 승인 대기, 1~2 → 갱신 예정, 그 외 → 유효 */
+  var stCycle = 5 * 365;
+  var stLast, stUntil, stStatus, stStatusT, stDetail;
+  if(stMode === 0){
+    stLast = dtAddDays(OPS_TODAY, -(stCycle - 5 - (stSeed % 30)));
+    stUntil = dtAddDays(OPS_TODAY, 5 + (stSeed % 30));
+    stStatus = 'wait'; stStatusT = '승인 대기';
+    stDetail = '정밀안전진단 승인 심사 중 · ' + dtFmt(stUntil) + ' 만료 (' + ddayTxt(dtDiff(OPS_TODAY, stUntil)) + ')';
+  } else if(stMode <= 2){
+    stUntil = dtAddDays(OPS_TODAY, 15 + (stSeed % 55));
+    stLast = dtAddDays(stUntil, -stCycle);
+    stStatus = 'soon'; stStatusT = '갱신 예정';
+    stDetail = ddayTxt(dtDiff(OPS_TODAY, stUntil)) + ' · ' + dtFmt(stUntil) + ' 만료 · 재진단 예약';
+  } else {
+    stLast = dtAddDays(OPS_TODAY, -(150 + (stSeed % 700)));
+    stUntil = dtAddDays(stLast, stCycle);
+    stStatus = 'ok'; stStatusT = '유효';
+    stDetail = ddayTxt(dtDiff(OPS_TODAY, stUntil)) + ' · ' + dtFmt(stUntil) + ' 만료 (주기 5년)';
+  }
+  var gradeMap = [['A','양호'], ['B','양호'], ['C','주의']];
+  var gsel = gradeMap[stSeed % 3];
+  docs.push({
+    id:'statik', cat:'구조·외피 진단', de:'Tragwerksprüfung · Fassade', name:'구조·내진·외피 안전진단서 · Tragwerksprüfung',
+    no:'ST-' + civ.code + '-' + stLast.getFullYear() + '-' + seq4(idKey, 5), issuer:civ.statik,
+    approvedAt:dtFmt(stLast), validUntil:dtFmt(stUntil), validTxt:dtFmt(stUntil) + ' (' + ddayTxt(dtDiff(OPS_TODAY, stUntil)) + ')',
+    status:stStatus, statusT:stStatusT, statusDetail:stDetail,
+    approver:'STR-04 · 구조안전 책임자 (Prüfingenieur für Standsicherheit)',
+    fmt:'IFC · PDF', fmtTag:'IFC', fmtCls:'ifc', size:(28 + (stSeed % 20) * 0.6).toFixed(1) + ' MB', pages:38 + (stSeed % 16),
+    rev:'Rev. 2', hash:docHex(idKey + '|statik|' + stStatus + '|' + dtFmt(stUntil)), sig:'STR-04',
+    summary:[
+      '진단 대상: ' + jobj + ' · ' + bldStructure(b),
+      '내진·외피: ' + civ.lawStatik + ' · 외벽 U ' + wall.u.toFixed(2) + ' · ' + roof.stT,
+      '판정: 종합 ' + gsel[0] + '등급 (' + gsel[1] + ') · 보수 권고 없음' + (stStatus === 'wait' ? ' · 정밀안전진단 승인 심사 중' : (stStatus === 'soon' ? ' · 재진단 예약' : ''))
+    ],
+    details:[
+      ['구조 형식', bldStructure(b) + (below ? ' · 지하 B' + below : '')],
+      ['내진 설계', civ.de ? 'Erdbebenzone 1 · DIN 4149' : '내진등급 II · KDS 41'],
+      ['진단 결과', '종합 ' + gsel[0] + '등급 (' + gsel[1] + ')', gsel[0] === 'C' ? 'warn' : 'ok'],
+      ['외피 상태', '균열·누수 없음 · 외벽 U ' + wall.u.toFixed(2) + ' (' + wall.insul + ')'],
+      ['지붕 상태', roof.stT + ' · ' + roof.insul + ' · U ' + roof.u.toFixed(2)],
+      ['진단 주기', '5년 (정밀안전진단)' + (stStatus === 'soon' ? ' · 차기 재진단 예약' : '')]
+    ],
+    history:[
+      { date:dtFmt(stLast), txt:(stStatus === 'wait' ? '정밀안전진단 실시 · 승인 심사 접수' : '정기 안전진단 실시 · ' + gsel[0] + '등급 판정') },
+      { date:'2026-03-15', txt:'v2.4 연례 데이터 갱신 · 진단서 대조 일치' },
+      { date:'2026-12-01', txt:'SHA-256 문서 해시 검증 일치', verify:true }
+    ]
+  });
+
+  /* 6) 개보수·지붕공사 승인서 (Sanierungsfreigabe · Dachsanierung) */
+  var sfYear = b.roof === 'solar' ? 2025 : (b.roof === 'green' ? 2024 : 2026);
+  var sfNo = 'SF-' + civ.code + '-D-' + sfYear + '-' + seq4(idKey, 6);
+  var sfHash = docHex(idKey + '|sanierung|' + sfYear + '|' + bldVersion(b));
+  var pvK = b.roof === 'solar' ? Math.max(15, Math.round(roofArea * 0.18 / 5) * 5) : 0;
+  var sfBase = {
+    id:'sanierung', cat:'개보수 승인', de:'Sanierungsfreigabe · Dachsanierung', name:'개보수·지붕공사 승인서 · Sanierungsfreigabe',
+    no:sfNo, issuer:civ.sanier,
+    approver:'SAN-05 · 개보수 승인 담당 (Sanierungsbeirat)',
+    fmt:'PDF · DWG', fmtTag:'DWG', fmtCls:'dwg', sig:'SAN-05',
+    hash:sfHash, bld:idKey
+  };
+  if(b.roof === 'solar'){
+    docs.push({
+      id:sfBase.id, cat:sfBase.cat, de:sfBase.de, name:sfBase.name, no:sfBase.no, issuer:sfBase.issuer,
+      approvedAt:'2025-08-22', validUntil:'무기한 (준공 확인)', validTxt:'무기한',
+      status:'ok', statusT:'승인 완료', statusDetail:'PV 지붕 준공 승인 · Rev.3',
+      approver:sfBase.approver, fmt:sfBase.fmt, fmtTag:sfBase.fmtTag, fmtCls:sfBase.fmtCls,
+      size:'8.4 MB', pages:26, rev:'Rev. 3', hash:sfBase.hash, sig:sfBase.sig,
+      summary:[
+        '공사: 옥상 태양광(PV) 일체형 지붕 — 설비용량 ' + pvK + ' kWp',
+        '사양: EPDM 시트 방수 2겹 · PUR 140 mm · U 0.16 W/㎡·K',
+        '준공 검사: 구조·방수·전기(계통연계) 적합 · 승인 완료'
+      ],
+      details:[
+        ['지붕 유형', '태양광(PV) 일체형 지붕'],
+        ['방수·단열', 'EPDM 2겹 · PUR 140 mm'],
+        ['열관류율 U', '0.16 W/㎡·K'],
+        ['완공일', '2025-08'],
+        ['발전 용량', pvK + ' kWp'],
+        ['연결 데이터', '건물 데이터 ' + verText + ' · 지붕 상세 Rev.3']
+      ],
+      history:[
+        { date:'2025-08-22', txt:'PV 지붕 준공 검사 합격 · 승인 완료 (Rev. 3)' },
+        { date:'2026-03-15', txt:'v2.4 연례 데이터 갱신 · 준공 도서 대조 일치' },
+        { date:'2026-12-01', txt:'SHA-256 문서 해시 검증 일치', verify:true }
+      ]
+    });
+  } else if(b.roof === 'green'){
+    docs.push({
+      id:sfBase.id, cat:sfBase.cat, de:sfBase.de, name:sfBase.name, no:sfBase.no, issuer:sfBase.issuer,
+      approvedAt:'2024-06-18', validUntil:'무기한 (준공 확인)', validTxt:'무기한',
+      status:'ok', statusT:'승인 완료', statusDetail:'녹화 지붕 준공 승인 · Rev.3',
+      approver:sfBase.approver, fmt:sfBase.fmt, fmtTag:sfBase.fmtTag, fmtCls:sfBase.fmtCls,
+      size:'7.8 MB', pages:24, rev:'Rev. 3', hash:sfBase.hash, sig:sfBase.sig,
+      summary:[
+        '공사: 옥상 녹화(Extensive) 지붕 조성 — ' + fmtNum(roofArea) + '㎡',
+        '사양: TPO 시트 방수 · XPS 160 mm · U 0.15 W/㎡·K',
+        '준공 검사: 구조·방수·배수·식생 적합 · 승인 완료'
+      ],
+      details:[
+        ['지붕 유형', '녹화(Extensive) 지붕'],
+        ['방수·단열', 'TPO 시트 · XPS 160 mm'],
+        ['열관류율 U', '0.15 W/㎡·K'],
+        ['완공일', '2024-06'],
+        ['녹화 면적', fmtNum(roofArea) + '㎡'],
+        ['연결 데이터', '건물 데이터 ' + verText + ' · 지붕 상세 Rev.3']
+      ],
+      history:[
+        { date:'2024-06-18', txt:'녹화 지붕 준공 검사 합격 · 승인 완료 (Rev. 3)' },
+        { date:'2026-03-15', txt:'v2.4 연례 데이터 갱신 · 준공 도서 대조 일치' },
+        { date:'2026-12-01', txt:'SHA-256 문서 해시 검증 일치', verify:true }
+      ]
+    });
+  } else if(rn){
+    var rnDate = rn.at.slice(0, 10);
+    docs.push({
+      id:sfBase.id, cat:sfBase.cat, de:sfBase.de, name:sfBase.name, no:sfBase.no, issuer:sfBase.issuer,
+      approvedAt:rnDate, validUntil:'무기한 (시공 완료 확인)', validTxt:'무기한',
+      status:'ok', statusT:'승인 완료', statusDetail:'v' + rn.ver.toFixed(1) + ' 반영 · ' + rn.at + ' 완료 보고',
+      approver:sfBase.approver, fmt:sfBase.fmt, fmtTag:sfBase.fmtTag, fmtCls:sfBase.fmtCls,
+      size:'8.6 MB', pages:27, rev:'Rev. 3', hash:sfBase.hash, sig:sfBase.sig,
+      summary:[
+        'Dachsanierung 완료 보고 등록과 연동되어 승인 완료 · v' + rn.ver.toFixed(1) + ' 반영 상태로 자동 갱신됨',
+        '공사: 평지붕 방수·단열 교체 — EPDM 시트 2겹 · PIR 160 mm (U 0.22 → 0.14 W/㎡·K)',
+        '검증: 완료 보고(' + rn.at + ') · 지붕 상세 Rev.3 · 건물 데이터 ' + verText + ' 일치'
+      ],
+      details:[
+        ['지붕 유형', '평지붕 · Dachsanierung 완료'],
+        ['방수·단열', 'EPDM 2겹 · PIR 160 mm (교체)'],
+        ['열관류율 U', '0.22 → 0.14 W/㎡·K'],
+        ['완료 보고', rn.at],
+        ['버전 반영', '건물 데이터 ' + verText + ' · 승인서 자동 갱신', 'ok'],
+        ['상태', '승인 완료 · v' + rn.ver.toFixed(1) + ' 반영', 'ok']
+      ],
+      history:[
+        { date:rnDate, txt:'v' + rn.ver.toFixed(1) + ' 반영 · Dachsanierung 완료 보고 검증 완료 (지붕 상세 Rev.3)', auto:true },
+        { date:'2026-02-14', txt:'개보수 승인 신청 접수 · Rev. 2 (지붕 방수·단열 교체)' },
+        { date:'2026-03-15', txt:'v2.4 연례 데이터 갱신 · 원문 대조 일치' }
+      ],
+      act:'unrenew', bld:idKey
+    });
+  } else {
+    docs.push({
+      id:sfBase.id, cat:sfBase.cat, de:sfBase.de, name:sfBase.name, no:sfBase.no, issuer:sfBase.issuer,
+      approvedAt:'— (승인 신청 접수)', validUntil:'— (완료 보고 후 확정)', validTxt:'— (승인 대기)',
+      status:'wait', statusT:'승인 대기', statusDetail:'공사 완료 보고 등록 대기 · Rev.2',
+      approver:sfBase.approver, fmt:sfBase.fmt, fmtTag:sfBase.fmtTag, fmtCls:sfBase.fmtCls,
+      size:'6.2 MB', pages:18, rev:'Rev. 2', hash:sfBase.hash, sig:sfBase.sig,
+      summary:[
+        '개보수·지붕공사(Dachsanierung) 승인 신청 접수 — 평지붕 방수·단열 교체',
+        '신청 사양: EPDM 시트 2겹 · 단열 PIR 160 mm · U 0.22 → 0.14 W/㎡·K',
+        '공사 완료 보고가 등록되면 이 서류가 승인 완료 · v2.5 반영 상태로 자동 갱신됩니다.'
+      ],
+      details:[
+        ['지붕 유형', '평지붕 · Dachsanierung 대상'],
+        ['신청 공사', '방수 EPDM 2겹 · 단열 PIR 160 mm'],
+        ['열관류율 U', '0.22 → 0.14 W/㎡·K (개선 예정)'],
+        ['현재 상태', '승인 신청 접수 · 완료 보고 대기', 'warn'],
+        ['승인 번호', '심사 완료 시 부여'],
+        ['연결 데이터', '건물 데이터 ' + verText + ' → v2.5 갱신 예정']
+      ],
+      history:[
+        { date:'2026-02-14', txt:'개보수 승인 신청 접수 · Rev. 2 (지붕 방수·단열 교체)' },
+        { date:'2026-03-15', txt:'v2.4 연례 데이터 갱신 · 승인 대기 유지' }
+      ],
+      act:'renew', bld:idKey
+    });
+  }
+  return docs;
+}
+
+/* ── 렌더링 ── */
+function opsRow(label, valHtml){
+  return '<div class="ops-row"><span>' + esc(label) + '</span><b>' + valHtml + '</b></div>';
+}
+function renderOps(ops){
+  if(!ui.opsBody || !ops) return;
+  var st = ops.status, o = ops.org, hv = ops.hvac, ins = ops.inspect, ac = ops.access;
+  var h = '';
+  h += '<div class="ops-top">'
+    + '<div class="ops-status ' + st.key + '" data-op-status="' + st.key + '"><span class="os-dot" aria-hidden="true"></span><div><b>' + esc(st.label) + '</b><em>' + esc(st.detail) + '</em></div></div>'
+    + '<div class="ops-util"><div class="ops-util-h"><span>' + esc(ops.util.label) + '</span><b>' + ops.util.pct + '%</b></div>'
+    + '<div class="ops-bar"><i style="width:' + ops.util.pct + '%"></i></div><em>' + esc(ops.util.detail) + '</em></div>'
+    + '</div>';
+  h += '<div class="ops-kpi3">'
+    + '<div class="ops-k"><span>주간 가동 시간</span><b>' + esc(ops.hours) + '</b></div>'
+    + '<div class="ops-k"><span>보안 출입 등급</span><b>' + esc(ops.security.code + ' ' + ops.security.name) + '</b><em>' + esc(ops.security.desc) + '</em></div>'
+    + '<div class="ops-k"><span>연결 게이트</span><b>' + esc(ops.gate.name) + '</b><em>' + esc(ops.gate.road + ' 진입 · 도보 ' + ops.gate.walk + '분') + '</em></div>'
+    + '</div>';
+
+  h += '<div class="ops-sec-h"><b>관리 주체 &amp; 조직</b><span>Facility Management</span></div><div class="ops-tbl">';
+  h += opsRow('관할 부서·운영사', esc(o.facility));
+  h += opsRow('현장 책임자', esc(o.lead) + '<em>' + esc(o.team + ' · 실명 대신 역할 코드') + '</em>');
+  h += opsRow('비상 연락 내선', esc(o.ext) + '<em>' + esc(o.extSub) + '</em>');
+  h += opsRow('상주 · 수용 인원', esc(o.occMain) + '<em>' + esc(o.occSub) + '</em>');
+  h += '</div>';
+
+  h += '<div class="ops-sec-h"><b>설비·유지보수 운영 현황</b><span>HVAC · Maintenance</span></div><div class="ops-tbl">';
+  h += opsRow('공조 운전 모드', esc(hv.mode));
+  h += opsRow('전력 · 열원 계통', esc(hv.source));
+  h += opsRow('정기 점검', esc(ins.last) + ' → ' + esc(ins.next) + ' (' + ddayTxt(ins.days) + ')<em>점검 주기 ' + ins.cycle + '일 · 최근 판정 ' + esc(ins.result) + '</em>');
+  h += '</div>';
+
+  var woh = '';
+  for(var i = 0; i < ops.workOrders.length; i++){
+    var w = ops.workOrders[i];
+    woh += '<div class="ops-wo' + (w.auto ? ' auto' : '') + '" data-wo-state="' + esc(w.state) + '">'
+      + '<div class="ops-wo-h"><span class="ops-wo-code">' + esc(w.code) + '</span><span class="ops-mini ' + esc(w.cls || '') + '">' + esc(w.state) + '</span></div>'
+      + '<b>' + esc(w.title) + '</b><em>' + esc(w.detail) + '</em>'
+      + (w.act === 'renew' ? '<button type="button" class="btn renew" data-act="renew" data-bld="' + esc(w.bld) + '">공사 완료 보고 → 데이터 v2.5 자동 갱신</button>' : '')
+      + '</div>';
+  }
+  h += '<div class="ops-wo-wrap" aria-label="진행 중 작업 (Work Order)">' + woh + '</div>';
+
+  h += '<div class="ops-sec-h"><b>접근·물류·안전 수칙</b><span>Access · Logistics · Safety</span></div>';
+  h += '<div class="ops-grid2">'
+    + '<div class="ops-g"><span>화물 하역 · 크레인</span><b>' + esc(ac.logistics) + '</b></div>'
+    + '<div class="ops-g"><span>방화 구획</span><b>' + ac.fireN + '개 구획</b><em>Brandabschnitte · F90 · 스프링클러 전 층</em></div>'
+    + '<div class="ops-g"><span>AED 위치</span><b>' + esc(ac.aedLoc) + '</b><em>최근 점검 ' + esc(ac.aedAt) + ' · 배터리 정상</em></div>'
+    + '<div class="ops-g"><span>비상 집결지</span><b>' + esc(ac.assembly.name) + ' · ' + esc(ac.assembly.loc) + '</b><em>도보 ' + ac.assembly.walk + '분 · 피난 유도등 연동</em></div>'
+    + '</div>';
+  var sh = '';
+  for(i = 0; i < ac.safety.length; i++) sh += '<li>' + esc(ac.safety[i]) + '</li>';
+  h += '<ul class="ops-safety">' + sh + '</ul>';
+  h += '<p class="pp-note">운영 정보는 실시간 계측이 아닌 시나리오 기준 정적 운영 데이터(예시)입니다. 가동률·점검일·Work Order는 건물 용도·층수·지붕공사 진행 상태에 따라 자동 생성됩니다.</p>';
+  ui.opsBody.innerHTML = h;
+}
+
+function renderApprovals(docs){
+  if(!ui.docList) return;
+  docs = docs || hubbCache.docs || [];
+  var cnt = { all:docs.length, ok:0, attn:0 }, i;
+  for(i = 0; i < docs.length; i++){ if(docs[i].status === 'ok') cnt.ok++; else cnt.attn++; }
+  var rate = docs.length ? Math.round(cnt.ok / docs.length * 100) : 0;
+  ui.docSummary.innerHTML =
+    '<div class="ds-cell"><span>전체 서류</span><b>' + cnt.all + '<small>건</small></b></div>'
+    + '<div class="ds-cell ok"><span>유효</span><b>' + cnt.ok + '<small>건</small></b></div>'
+    + '<div class="ds-cell attn"><span>갱신 필요·대기</span><b>' + cnt.attn + '<small>건</small></b></div>'
+    + '<div class="ds-cell"><span>승인 완비율</span><b>' + rate + '<small>%</small></b></div>';
+  var fh = '';
+  for(i = 0; i < DOC_FILTER_DEFS.length; i++){
+    var f = DOC_FILTER_DEFS[i], n = f.key === 'all' ? cnt.all : (f.key === 'ok' ? cnt.ok : cnt.attn);
+    var on = hubState.docFilter === f.key;
+    fh += '<button type="button" data-dfilter="' + f.key + '" class="' + (on ? 'on' : '') + '" aria-pressed="' + (on ? 'true' : 'false') + '">' + esc(f.label) + '<i>' + n + '</i></button>';
+  }
+  ui.docFilters.innerHTML = fh;
+  var lh = '';
+  for(i = 0; i < docs.length; i++){
+    var d = docs[i];
+    if(hubState.docFilter === 'ok' && d.status !== 'ok') continue;
+    if(hubState.docFilter === 'attn' && d.status === 'ok') continue;
+    lh += '<button type="button" class="adoc' + (hubState.docSel === d.id ? ' sel' : '') + '" data-doc-id="' + esc(d.id) + '" data-status="' + esc(d.status) + '" aria-label="' + esc(d.name + ' 미리보기') + '">'
+      + '<div class="adoc-top"><span class="adoc-ic ' + esc(d.fmtCls) + '" aria-hidden="true">' + esc(d.fmtTag) + '</span>'
+      + '<span class="adoc-main"><b>' + esc(d.name) + '</b><em>' + esc(d.cat) + ' · ' + esc(d.no) + '</em></span>'
+      + '<span class="adoc-st ' + esc(d.status) + '">' + esc(d.statusT) + '</span></div>'
+      + '<div class="adoc-meta">'
+      + '<span class="wide"><i>발급·승인</i><b>' + esc(d.issuer) + '</b></span>'
+      + '<span><i>승인일</i><b>' + esc(d.approvedAt) + '</b></span>'
+      + '<span><i>유효기간</i><b>' + esc(d.validTxt) + '</b></span>'
+      + '<span class="wide"><i>승인권자</i><b>' + esc(d.approver) + '</b></span>'
+      + '<span><i>형식</i><b>' + esc(d.fmt) + '</b></span>'
+      + '<span><i>용량</i><b>' + esc(d.size) + '</b></span>'
+      + '</div>'
+      + '<div class="adoc-detail">' + esc(d.statusDetail) + '</div>'
+      + '<div class="adoc-foot"><span class="am-ver">' + esc(d.rev) + ' · SHA-256 ' + esc(d.hash.slice(0, 12)) + '…' + esc(d.hash.slice(-6)) + '</span><span class="am-go">미리보기 →</span></div>'
+      + '</button>';
+  }
+  ui.docList.innerHTML = lh || '<div class="scn-empty">이 상태의 서류가 없습니다.</div>';
+  if(ui.hubDocsBadge){
+    if(cnt.attn > 0){ ui.hubDocsBadge.textContent = String(cnt.attn); ui.hubDocsBadge.className = 'ht-badge warn'; }
+    else { ui.hubDocsBadge.textContent = String(cnt.ok); ui.hubDocsBadge.className = 'ht-badge'; }
+  }
+  if(ui.hubDocPill){
+    ui.hubDocPill.textContent = cnt.attn > 0 ? ('승인 서류 ' + cnt.ok + '/' + cnt.all + ' 유효 · ' + cnt.attn + ' 대기') : ('승인 서류 ' + cnt.ok + '/' + cnt.all + ' 유효');
+    ui.hubDocPill.className = 'pill' + (cnt.attn > 0 ? ' warn' : '');
+  }
+}
+
+function hubValidTab(k){ return HUB_TAB_KEYS[k] ? k : 'ops'; }
+function syncHubTabs(){
+  if(!ui.hubTabs) return;
+  var cur = hubValidTab(state.hubTab);
+  var btns = ui.hubTabs.querySelectorAll('button[data-htab]'), i;
+  for(i = 0; i < btns.length; i++){
+    var on = btns[i].getAttribute('data-htab') === cur;
+    btns[i].classList.toggle('on', on);
+    btns[i].setAttribute('aria-selected', on ? 'true' : 'false');
+  }
+  if(!ui.hubPanes) return;
+  for(i = 0; i < ui.hubPanes.length; i++){
+    var pn = ui.hubPanes[i];
+    pn.classList.toggle('off', pn.getAttribute('data-hpane') !== cur);
+  }
+}
+function setHubTab(k){
+  k = hubValidTab(k);
+  if(state.hubTab !== k) setState({ hubTab:k });
+  else syncHubTabs();
+}
+function renderHub(ev){
+  if(!ui.bldgHub) return;
+  ev = ev || evaluate(state);
+  var ctx = currentBldCtx(), b = ctx.b, campus = ctx.campus;
+  var docs = bldApprovalDocs(b, ev, campus);
+  var ops = bldOpsFor(b, ev, campus);
+  hubbCache = { bid:b.id, docs:docs, ops:ops, b:b, ctx:ctx, ev:ev };
+  var nm = campus ? (campus.name + ' · ' + bldNum(b) + ' ' + b.name) : presetName();
+  var below = bldBasement(b);
+  ui.hubWho.innerHTML = '<b>' + esc(nm) + '</b> · ' + esc(b.use || '건물') + ' · 지상 ' + b.floors + 'F' + (below ? ' / 지하 B' + below : '') + ' · ' + esc(bldStructure(b));
+  renderOps(ops);
+  renderApprovals(docs);
+  syncHubTabs();
+}
+
+/* ── 승인 서류 미리보기 모달 ── */
+function docById(docId){
+  var docs = (hubbCache && hubbCache.docs) || [], i;
+  for(i = 0; i < docs.length; i++) if(docs[i].id === docId) return docs[i];
+  return null;
+}
+function openDocModal(docId){
+  var d = docById(docId);
+  if(!d) return;
+  hubState.docSel = docId;
+  hubState.modalDoc = docId;
+  if(ui.docModal){ ui.docModal.classList.add('show'); ui.docModal.setAttribute('aria-hidden', 'false'); }
+  renderDocModal();
+  renderApprovals();
+}
+function closeDocModal(){
+  hubState.modalDoc = null;
+  if(ui.docModal){ ui.docModal.classList.remove('show'); ui.docModal.setAttribute('aria-hidden', 'true'); }
+}
+function refreshDocModal(){
+  if(hubState.modalDoc && ui.docModal && ui.docModal.classList.contains('show')) renderDocModal();
+}
+function renderDocModal(){
+  var d = docById(hubState.modalDoc);
+  if(!d || !ui.docModalBody) return;
+  var ctx = (hubbCache && hubbCache.ctx) || currentBldCtx();
+  var b = (hubbCache && hubbCache.b) || ctx.b;
+  var campus = ctx.campus;
+  var nm = campus ? (campus.name + ' · ' + bldNum(b) + ' ' + b.name) : presetName();
+  var below = bldBasement(b);
+  var civ = civicProfile(campus);
+  var stampWord = d.status === 'ok' ? '승인 완료' : (d.status === 'soon' ? '갱신 예정' : '승인 대기');
+  var stampEn = d.status === 'ok' ? 'GENEHMIGT' : (d.status === 'soon' ? 'BEFRISTET' : 'IN PRÜFUNG');
+  var h = '';
+  h += '<div class="dp-head"><div class="dp-issuer"><span class="dp-emblem"><i aria-hidden="true"></i>' + esc(civ.nation) + '</span>'
+    + '<b>' + esc(d.issuer) + '</b><em>' + esc(d.cat) + ' · 공식 승인 문서 양식 (예시)</em></div>'
+    + '<div class="dp-no"><span>Document No.</span><b>' + esc(d.no) + '</b><span style="margin-top:4px">' + esc(d.rev) + '</span></div></div>';
+  h += '<div class="dp-title"><div><h3>' + esc(d.name) + '<small>' + esc(d.de) + ' · ' + esc(d.cat) + '</small></h3></div>'
+    + '<div class="doc-stamp ' + esc(d.status) + '" aria-label="' + esc(d.statusT) + '"><b>' + esc(stampWord) + '</b><em>' + esc(stampEn) + '</em></div></div>';
+  h += '<div class="dp-grid">'
+    + '<div class="dp-g wide"><span>대상 건물</span><b>' + esc(nm) + '<br>' + esc(b.use || '') + ' · 지상 ' + b.floors + 'F' + (below ? ' / 지하 B' + below : ' / 지하 없음') + ' · ' + esc(bldStructure(b)) + '</b></div>'
+    + '<div class="dp-g"><span>승인일</span><b>' + esc(d.approvedAt) + '</b></div>'
+    + '<div class="dp-g"><span>유효기간 · 상태</span><b>' + esc(d.validTxt) + '<br>' + esc(d.statusT) + ' · ' + esc(d.statusDetail) + '</b></div>'
+    + '<div class="dp-g wide"><span>담당 승인권자</span><b>' + esc(d.approver) + '</b></div>'
+    + '<div class="dp-g"><span>파일 형식</span><b>' + esc(d.fmt) + '</b></div>'
+    + '<div class="dp-g"><span>용량 · 쪽수</span><b>' + esc(d.size) + ' · ' + d.pages + 'p</b></div>'
+    + '<div class="dp-g full"><span>SHA-256 문서 해시 (검증값)</span><b class="mono">' + esc(d.hash) + '</b></div>'
+    + '</div>';
+  var i, sh = '';
+  for(i = 0; i < d.summary.length; i++) sh += '<li>' + esc(d.summary[i]) + '</li>';
+  h += '<div class="dp-sec-h"><b>승인 개요 · 조건 요약</b><span>Summary</span></div><div class="dp-summary"><ul>' + sh + '</ul></div>';
+  var dh = '';
+  for(i = 0; i < d.details.length; i++){
+    dh += '<div><span>' + esc(d.details[i][0]) + '</span><b' + (d.details[i][2] ? ' class="' + esc(d.details[i][2]) + '"' : '') + '>' + esc(d.details[i][1]) + '</b></div>';
+  }
+  h += '<div class="dp-sec-h"><b>문서 세부 정보</b><span>Details</span></div><div class="dp-kv">' + dh + '</div>';
+  var vh = '';
+  for(i = 0; i < d.history.length; i++){
+    var hs = d.history[i];
+    vh += '<div class="dp-hrow"><em>' + esc(hs.date) + '</em><span>' + esc(hs.txt) + (hs.auto ? ' <b>AUTO</b>' : '') + '</span></div>';
+  }
+  h += '<div class="dp-sec-h"><b>검증 이력</b><span>Verification Log</span></div><div class="dp-hist">' + vh + '</div>';
+  if(d.act === 'renew' && d.status !== 'ok'){
+    h += '<div class="dp-renew-box"><p><b>개보수·지붕공사 승인 연결 (v2.5 자동 반영)</b>공사 완료 보고를 등록하면 이 승인 서류가 <b>승인 완료 · v2.5 반영</b> 상태로 즉시 갱신됩니다.</p>'
+      + '<button type="button" class="btn renew" data-act="renew" data-bld="' + esc(d.bld) + '">공사 완료 보고 → 데이터 v2.5 자동 갱신</button></div>';
+  } else if(d.act === 'unrenew'){
+    var rnNow = renewalOf(d.bld);
+    h += '<div class="dp-renew-box done"><p><b>✓ 승인 완료 · v' + (rnNow ? rnNow.ver.toFixed(1) : '2.5') + ' 반영됨</b>갱신 기록을 되돌리면 이 승인 서류도 승인 대기 상태로 환원됩니다.</p>'
+      + '<button type="button" class="pp-undo" data-act="unrenew" data-bld="' + esc(d.bld) + '">갱신 기록 되돌리기</button></div>';
+  }
+  var verTxt = (hubbCache && hubbCache.ops) ? hubbCache.ops.verText : bldVersionText(b);
+  h += '<div class="dp-sign"><div class="dp-sign-tx"><b>발급 기관 확인</b>본 문서는 ' + esc(d.issuer) + ' 명의로 발급되었으며, 승인권자 서명과 문서 해시(SHA-256)가 일치합니다.<br>열람일 ' + dtFmt(OPS_TODAY) + ' · 문서 버전 ' + esc(d.rev) + ' · 건물 데이터 ' + esc(verTxt) + '</div>'
+    + '<div class="dp-sign-box"><div class="sg" aria-hidden="true">' + esc(d.sig) + '</div><em>승인권자 서명 · ' + esc(d.approver.split(' · ')[0]) + '</em></div></div>';
+  h += '<div class="dp-foot">※ 본 문서는 Stuttgart-Feuerbach 캠퍼스 디지털 트윈 시나리오를 위한 예시 승인 서류 양식이며 법적 효력이 없습니다. 문서 번호·승인일·승인권자·해시는 건물 용도·준공연도·지붕공사 상태에 따라 자동 생성됩니다.</div>';
+  ui.docModalBody.innerHTML = h;
+}
+
+/* ── 요약본 다운로드 · 인쇄 ── */
+function downloadBlob(name, content, mime){
+  try{
+    var blob = new Blob([content], { type:mime });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url; a.download = name; a.style.display = 'none';
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(function(){ try{ document.body.removeChild(a); URL.revokeObjectURL(url); }catch(e){} }, 1500);
+    return true;
+  } catch(e){ return false; }
+}
+function slugDoc(d){ return String(d.no).replace(/[^A-Za-z0-9._-]+/g, '_'); }
+function buildApprovalTxt(d){
+  var ctx = (hubbCache && hubbCache.ctx) || currentBldCtx();
+  var b = (hubbCache && hubbCache.b) || ctx.b;
+  var campus = ctx.campus;
+  var nm = campus ? (campus.name + ' · ' + bldNum(b) + ' ' + b.name) : presetName();
+  var lines = [], i;
+  lines.push('[' + d.cat + '] ' + d.name);
+  lines.push('대상 건물: ' + nm + ' (' + (b.use || '') + ')');
+  lines.push('문서 번호: ' + d.no + ' · ' + d.rev);
+  lines.push('발급·승인 기관: ' + d.issuer);
+  lines.push('승인일: ' + d.approvedAt);
+  lines.push('유효기간: ' + d.validTxt);
+  lines.push('상태: ' + d.statusT + ' (' + d.statusDetail + ')');
+  lines.push('담당 승인권자: ' + d.approver);
+  lines.push('파일 형식: ' + d.fmt + ' · ' + d.size + ' · ' + d.pages + '쪽');
+  lines.push('SHA-256: ' + d.hash);
+  lines.push('');
+  lines.push('[승인 개요 · 조건 요약]');
+  for(i = 0; i < d.summary.length; i++) lines.push('- ' + d.summary[i]);
+  lines.push('');
+  lines.push('[문서 세부 정보]');
+  for(i = 0; i < d.details.length; i++) lines.push('- ' + d.details[i][0] + ': ' + d.details[i][1]);
+  lines.push('');
+  lines.push('[검증 이력]');
+  for(i = 0; i < d.history.length; i++) lines.push('- ' + d.history[i].date + ' · ' + d.history[i].txt);
+  lines.push('');
+  lines.push('열람일 ' + dtFmt(OPS_TODAY) + ' · 건물 데이터 ' + bldVersionText(b));
+  lines.push('※ 예시 시나리오 문서이며 법적 효력이 없습니다.');
+  return lines.join('\n');
+}
+function buildApprovalHtml(d){
+  var ctx = (hubbCache && hubbCache.ctx) || currentBldCtx();
+  var b = (hubbCache && hubbCache.b) || ctx.b;
+  var campus = ctx.campus;
+  var civ = civicProfile(campus);
+  var nm = campus ? (campus.name + ' · ' + bldNum(b) + ' ' + b.name) : presetName();
+  var stampWord = d.status === 'ok' ? '승인 완료' : (d.status === 'soon' ? '갱신 예정' : '승인 대기');
+  var stampEn = d.status === 'ok' ? 'GENEHMIGT' : (d.status === 'soon' ? 'BEFRISTET' : 'IN PRÜFUNG');
+  var i, sum = '', det = '', his = '';
+  for(i = 0; i < d.summary.length; i++) sum += '<li>' + esc(d.summary[i]) + '</li>';
+  for(i = 0; i < d.details.length; i++) det += '<tr><th>' + esc(d.details[i][0]) + '</th><td>' + esc(d.details[i][1]) + '</td></tr>';
+  for(i = 0; i < d.history.length; i++) his += '<tr><td class="dt">' + esc(d.history[i].date) + '</td><td>' + esc(d.history[i].txt) + '</td></tr>';
+  var css = 'body{margin:0;background:#eef1f5;color:#16283d;font-family:Pretendard,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;line-height:1.5}'
+    + '.sheet{max-width:820px;margin:24px auto;background:#fff;border:1px solid #cfd8e3;border-radius:10px;padding:28px 30px;position:relative;box-shadow:0 12px 32px -22px rgba(15,41,66,.5)}'
+    + '.sheet:before{content:"";position:absolute;left:30px;right:30px;top:0;height:4px;background:linear-gradient(90deg,#0f2942 0 38%,#0b5ed7 38% 62%,#c92a2a 62% 100%)}'
+    + '.top{display:flex;justify-content:space-between;gap:16px;border-bottom:1.5px solid #16283d;padding:8px 0 10px;margin-bottom:12px}'
+    + '.top .em{font-size:10px;font-weight:800;letter-spacing:.08em;color:#0f2942}'
+    + '.top b{display:block;font-size:16px;font-weight:800;margin-top:4px}.top em{font-style:normal;font-size:11px;color:#586a7e}'
+    + '.no{text-align:right;font-family:"JetBrains Mono",monospace;font-size:12px;font-weight:700;white-space:nowrap}.no span{display:block;font-family:Pretendard,sans-serif;font-size:9px;color:#586a7e;letter-spacing:.05em}'
+    + 'h1{font-size:20px;margin:0;letter-spacing:-.02em;font-weight:800}h1 small{display:block;font-size:11px;color:#586a7e;font-weight:700;margin-top:3px}'
+    + '.title{display:flex;justify-content:space-between;gap:14px;align-items:flex-start;margin-bottom:12px}'
+    + '.stamp{flex:0 0 auto;width:92px;height:92px;border:2.5px solid ' + (d.status === 'ok' ? '#c92a2a' : (d.status === 'soon' ? '#b8730a' : '#1c4b8a')) + ';border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;font-weight:800;color:' + (d.status === 'ok' ? '#c92a2a' : (d.status === 'soon' ? '#b8730a' : '#1c4b8a')) + ';transform:rotate(-8deg);font-size:13px;line-height:1.2}'
+    + '.stamp em{font-style:normal;font-size:8px;letter-spacing:.1em;margin-top:2px}'
+    + 'table{width:100%;border-collapse:collapse;font-size:11.5px;margin:6px 0 12px}th{width:130px;text-align:left;padding:5px 7px;background:#f4f7fa;border:1px solid #d7dee7;color:#586a7e;font-weight:700;vertical-align:top}td{padding:5px 7px;border:1px solid #d7dee7;font-weight:700}td.dt{font-family:"JetBrains Mono",monospace;font-size:10px;white-space:nowrap;font-weight:600}'
+    + '.grid{display:grid;grid-template-columns:1fr 1fr;gap:0;border:1px solid #d7dee7;border-radius:3px;margin-bottom:12px}'
+    + '.grid div{padding:6px 9px;border-bottom:1px solid #d7dee7;font-size:11.5px}.grid div:nth-child(odd){border-right:1px solid #d7dee7}.grid span{display:block;font-size:9px;color:#586a7e;font-weight:700}.grid b{font-size:12px;font-weight:800}'
+    + '.grid .full{grid-column:1/-1;border-right:0!important}'
+    + 'h2{font-size:12px;margin:14px 0 4px;padding-bottom:4px;border-bottom:1px solid #d8e0e9;letter-spacing:-.01em}h2 span{float:right;font-family:"JetBrains Mono",monospace;font-size:9px;color:#8797a9;font-weight:700}'
+    + 'ul{margin:0;padding-left:16px;font-size:11.5px}li{margin:2px 0}.hash{font-family:"JetBrains Mono",monospace;font-size:10px;word-break:break-all;font-weight:600}'
+    + '.sign{display:flex;justify-content:space-between;gap:14px;align-items:flex-end;margin-top:16px;padding-top:10px;border-top:1px solid #cfd8e3;font-size:10.5px;color:#586a7e}'
+    + '.sbox{flex:0 0 190px;text-align:center}.sbox .sg{border-bottom:1.5px solid #16283d;height:32px;display:flex;align-items:flex-end;justify-content:center;font-family:Gaegu,"Nanum Pen",cursive;font-size:22px;color:#1c3f6e}'
+    + '.foot{margin-top:14px;padding-top:8px;border-top:1px dashed #cfd8e3;font-size:9.5px;color:#586a7e}'
+    + '@media print{body{background:#fff}.sheet{margin:0;border:0;box-shadow:none;border-radius:0}}';
+  return '<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>' + esc(d.name + ' · ' + d.no) + '</title><style>' + css + '</style></head><body><div class="sheet">'
+    + '<div class="top"><div><span class="em">' + esc(civ.nation) + '</span><b>' + esc(d.issuer) + '</b><em>' + esc(d.cat) + ' · 승인 서류 요약본</em></div>'
+    + '<div class="no"><span>DOCUMENT NO.</span>' + esc(d.no) + '<br>' + esc(d.rev) + '</div></div>'
+    + '<div class="title"><h1>' + esc(d.name) + '<small>' + esc(d.de) + ' · ' + esc(d.cat) + '</small></h1><div class="stamp">' + esc(stampWord) + '<em>' + esc(stampEn) + '</em></div></div>'
+    + '<div class="grid">'
+    + '<div class="full"><span>대상 건물</span><b>' + esc(nm) + ' · ' + esc(b.use || '') + ' · 지상 ' + b.floors + 'F' + (bldBasement(b) ? ' / 지하 B' + bldBasement(b) : '') + '</b></div>'
+    + '<div><span>승인일</span><b>' + esc(d.approvedAt) + '</b></div><div><span>유효기간 · 상태</span><b>' + esc(d.validTxt) + ' · ' + esc(d.statusT) + '</b></div>'
+    + '<div class="full"><span>담당 승인권자</span><b>' + esc(d.approver) + '</b></div>'
+    + '<div><span>파일 형식 · 용량</span><b>' + esc(d.fmt) + ' · ' + esc(d.size) + ' · ' + d.pages + 'p</b></div><div><span>건물 데이터 버전</span><b>' + esc(bldVersionText(b)) + ' · ' + esc(d.statusDetail) + '</b></div>'
+    + '<div class="full"><span>SHA-256 문서 해시</span><b class="hash">' + esc(d.hash) + '</b></div>'
+    + '</div>'
+    + '<h2>승인 개요 · 조건 요약<span>SUMMARY</span></h2><ul>' + sum + '</ul>'
+    + '<h2>문서 세부 정보<span>DETAILS</span></h2><table>' + det + '</table>'
+    + '<h2>검증 이력<span>VERIFICATION LOG</span></h2><table>' + his + '</table>'
+    + '<div class="sign"><div>본 문서는 ' + esc(d.issuer) + ' 명의 예시 승인 서류 요약본입니다. 열람일 ' + dtFmt(OPS_TODAY) + ' · 문서 버전 ' + esc(d.rev) + '</div>'
+    + '<div class="sbox"><div class="sg">' + esc(d.sig) + '</div>승인권자 서명 · ' + esc(d.approver.split(' · ')[0]) + '</div></div>'
+    + '<div class="foot">※ Stuttgart-Feuerbach 캠퍼스 디지털 트윈 시나리오를 위한 예시 문서이며 법적 효력이 없습니다. 문서 번호·승인일·해시는 건물 용도·준공연도·지붕공사 상태에 따라 자동 생성됩니다.</div>'
+    + '</div></body></html>';
+}
+function downloadDocSummary(kind){
+  var d = docById(hubState.modalDoc);
+  if(!d) return;
+  var base = 'approval_' + slugDoc(d) + '_' + ((hubbCache.b && hubbCache.b.id) || 'building');
+  var ok;
+  if(kind === 'txt') ok = downloadBlob(base + '.txt', buildApprovalTxt(d), 'text/plain;charset=utf-8');
+  else ok = downloadBlob(base + '.html', buildApprovalHtml(d), 'text/html;charset=utf-8');
+  toast(ok ? ('승인 서류 요약본 다운로드 · ' + base + '.' + kind) : '다운로드를 시작할 수 없습니다.');
+}
+function buildApprovalPrintHTML(d){
+  var ctx = (hubbCache && hubbCache.ctx) || currentBldCtx();
+  var b = (hubbCache && hubbCache.b) || ctx.b;
+  var campus = ctx.campus;
+  var nm = campus ? (campus.name + ' · ' + bldNum(b) + ' ' + b.name) : presetName();
+  var i, rows = '', sum = '', his = '';
+  for(i = 0; i < d.summary.length; i++) sum += '<li>' + esc(d.summary[i]) + '</li>';
+  for(i = 0; i < d.details.length; i++) rows += '<tr><th>' + esc(d.details[i][0]) + '</th><td>' + esc(d.details[i][1]) + '</td></tr>';
+  for(i = 0; i < d.history.length; i++) his += '<tr><td>' + esc(d.history[i].date) + '</td><td>' + esc(d.history[i].txt) + '</td></tr>';
+  return '<div class="ps-head"><div><h1>' + esc(d.name) + '</h1><div class="ps-sub">' + esc(d.de) + ' · ' + esc(d.cat) + ' · ' + esc(d.no) + ' (' + esc(d.rev) + ')</div></div>'
+    + '<div class="ps-date">대상 ' + esc(nm) + '<br>발급 ' + esc(d.issuer) + '</div></div>'
+    + '<div class="ps-kpis">'
+    + '<div class="ps-kpi"><span>승인 상태</span><b>' + esc(d.statusT) + '</b><em>' + esc(d.statusDetail) + '</em></div>'
+    + '<div class="ps-kpi"><span>승인일</span><b>' + esc(d.approvedAt) + '</b><em>' + esc(d.rev) + '</em></div>'
+    + '<div class="ps-kpi"><span>유효기간</span><b>' + esc(d.validTxt) + '</b><em>담당 ' + esc(d.approver.split(' · ')[0]) + '</em></div>'
+    + '<div class="ps-kpi"><span>파일 형식</span><b>' + esc(d.fmt) + '</b><em>' + esc(d.size) + ' · ' + d.pages + '쪽</em></div>'
+    + '</div>'
+    + '<div class="ps-sec"><h2 class="ps-h2">문서 세부 정보</h2><table class="ps-tbl"><tbody>' + rows + '<tr><th>담당 승인권자</th><td>' + esc(d.approver) + '</td></tr><tr><th>건물 데이터</th><td>' + esc(bldVersionText(b)) + ' · ' + esc((hubbCache.ops && hubbCache.ops.verText) || bldVersionText(b)) + '</td></tr></tbody></table></div>'
+    + '<div class="ps-sec"><h2 class="ps-h2">승인 개요 · 조건 요약</h2><ul style="margin:0;padding-left:5mm;font-size:8.8pt;line-height:1.65">' + sum + '</ul></div>'
+    + '<div class="ps-sec"><h2 class="ps-h2">검증 이력 · 문서 해시</h2><table class="ps-tbl"><tbody>' + his + '<tr><th>SHA-256</th><td style="word-break:break-all">' + esc(d.hash) + '</td></tr></tbody></table></div>'
+    + '<div class="ps-foot">※ Stuttgart-Feuerbach 캠퍼스 디지털 트윈 시나리오를 위한 예시 승인 서류 양식이며 법적 효력이 없습니다. 문서 번호·승인일·승인권자·해시는 건물 용도·준공연도·지붕공사 상태에 따라 자동 생성됩니다.</div>';
+}
+function printApprovalDoc(){
+  var d = docById(hubState.modalDoc);
+  if(!d || !ui.printSheet) return;
+  try { ui.printSheet.innerHTML = buildApprovalPrintHTML(d); } catch(e){ toast('인쇄 문서를 생성하지 못했습니다.'); return; }
+  setTimeout(function(){ try { window.print(); } catch(e){} }, 40);
+}
+
+function bindHubUI(){
+  if(ui.hubTabs){
+    ui.hubTabs.addEventListener('click', function(e){
+      var b = e.target.closest ? e.target.closest('button[data-htab]') : null;
+      if(!b) return;
+      setHubTab(b.getAttribute('data-htab'));
+    });
+  }
+  if(ui.bldgHub){
+    ui.bldgHub.addEventListener('click', function(e){
+      var b = e.target.closest ? e.target.closest('button[data-act]') : null;
+      if(!b) return;
+      var act = b.getAttribute('data-act');
+      var bid = b.getAttribute('data-bld') || state.bldId || 'CUSTOM';
+      if(act === 'renew') doRenew(bid);
+      else if(act === 'unrenew') undoRenew(bid);
+    });
+  }
+  if(ui.docFilters){
+    ui.docFilters.addEventListener('click', function(e){
+      var b = e.target.closest ? e.target.closest('button[data-dfilter]') : null;
+      if(!b) return;
+      hubState.docFilter = b.getAttribute('data-dfilter') || 'all';
+      renderApprovals();
+    });
+  }
+  if(ui.docList){
+    ui.docList.addEventListener('click', function(e){
+      var b = e.target.closest ? e.target.closest('button[data-doc-id]') : null;
+      if(!b) return;
+      openDocModal(b.getAttribute('data-doc-id'));
+    });
+  }
+  if(ui.docModal){
+    ui.docModal.addEventListener('click', function(e){
+      if(e.target === ui.docModal){ closeDocModal(); return; }
+      var act = e.target.closest ? e.target.closest('button[data-act]') : null;
+      if(act){
+        var bid = act.getAttribute('data-bld') || state.bldId || 'CUSTOM';
+        if(act.getAttribute('data-act') === 'renew') doRenew(bid);
+        else if(act.getAttribute('data-act') === 'unrenew') undoRenew(bid);
+      }
+    });
+  }
+  if(ui.docCloseBtn) ui.docCloseBtn.addEventListener('click', closeDocModal);
+  if(ui.docCloseBtn2) ui.docCloseBtn2.addEventListener('click', closeDocModal);
+  if(ui.docPrintBtn) ui.docPrintBtn.addEventListener('click', printApprovalDoc);
+  if(ui.docDlHtmlBtn) ui.docDlHtmlBtn.addEventListener('click', function(){ downloadDocSummary('html'); });
+  if(ui.docDlTxtBtn) ui.docDlTxtBtn.addEventListener('click', function(){ downloadDocSummary('txt'); });
+}
+
+/* ── 조회 헬퍼 (검증 · 테스트 훅) ── */
+function hubBuildingById(id){
+  if(id && id !== 'CUSTOM'){
+    var fb = findCampusBld(id);
+    if(fb) return { b:fb.b, campus:fb.campus };
+  }
+  var c = currentBldCtx();
+  return { b:c.b, campus:c.campus };
+}
+function hubDocsForId(id){
+  var h = hubBuildingById(id);
+  var ev = evaluate(h.campus ? buildingDef(h.campus, h.b) : state);
+  return bldApprovalDocs(h.b, ev, h.campus);
+}
+function hubOpsForId(id){
+  var h = hubBuildingById(id);
+  var ev = evaluate(h.campus ? buildingDef(h.campus, h.b) : state);
+  return bldOpsFor(h.b, ev, h.campus);
 }
 
 /* =========================================================
@@ -5937,8 +7295,7 @@ function bindTwinUI(){
     if(act === 'renew') doRenew(bid);
     else if(act === 'unrenew') undoRenew(bid);
   }
-  ui.passportPanel.addEventListener('click', onRenewClick);
-  ui.dossierDetail.addEventListener('click', onRenewClick);
+  /* 갱신 버튼 이벤트는 건물 정보 허브(#bldgHub) 위임으로 통합 (bindHubUI) */
 }
 
 /* =========================================================
@@ -6530,6 +7887,7 @@ function normalize(patch){
   if(out.metric !== undefined && !METRIC_BY_KEY[out.metric]) delete out.metric;
   if(out.zoneUnit !== undefined && !/^(total|m2)$/.test(out.zoneUnit)) delete out.zoneUnit;
   if(out.campusTab !== undefined && !/^(overview|metric)$/.test(out.campusTab)) delete out.campusTab;
+  if(out.hubTab !== undefined && !HUB_TAB_KEYS[out.hubTab]) delete out.hubTab;
   if(out.campusView !== undefined && !/^(3d|2d)$/.test(out.campusView)) delete out.campusView;
   if(out.floor !== undefined) out.floor = clamp(Math.round(num(out.floor, state.floor)), 1, 30);
   if(out.zone !== undefined && out.zone !== null && typeof out.zone !== 'string') delete out.zone;
@@ -6575,6 +7933,7 @@ function bindUI(){
     if(e.key === 'Escape' || e.keyCode === 27){
       if(ui.shareModal.classList.contains('show')) closeShareFallback();
       if(ui.textModal.classList.contains('show')) closeTextFallback();
+      if(ui.docModal && ui.docModal.classList.contains('show')) closeDocModal();
     }
   });
 
@@ -6856,6 +8215,7 @@ function buildAssume(){
     + '<p><b>지역별 기본 단가</b> 독일 Stuttgart-Feuerbach(HDD 3,450 · CDD 360 · 일사계수 0.84)는 도시가스 165원(€0.11)·전력 480원(€0.32)/kWh(1€=1,500원 환산, CO₂ 0.201·0.380 kg/kWh), 국내 4개 지역은 가스 78원·전력 187원/kWh을 기본값으로 쓰며, <b>건물 조건의 에너지 요금 입력</b>으로 바로 바꿀 수 있습니다.</p>'
     + '<p><b>캠퍼스 디지털 트윈</b> Level 1 단지는 Stuttgart-Feuerbach 실제 단지 배치도(IMG_0507)의 도로·게이트(Tor 1·2·5·6·7·10·15·22·23)·동 번호·형태·배치 각도를 그대로 재현한 2D 도면/3D 캠퍼스이며(별도 인셋 034/034a·063·048a·060~062 포함), 층수·준공연도·용도·에너지 수치는 예시 시나리오입니다. 모든 동에 동일 계산 엔진(analyze)을 적용합니다. 개보수 우선순위는 면적당 절감액 50% · 면적당 창호 열손실 30% · 노후도 20%를 0~100점으로 정규화한 값입니다. Level 3 존별 부하는 24시간 대표일 프로파일을 연간 부하에 맞춰 보정한 개략치입니다.</p>'
     + '<p><b>건물 데이터 패스포트</b> 준공연도·구조·층수·외피/지붕 면적·방위별 창호 개구부 일람(치수·수량·유리/프레임·U_w·Ψ_g·EN 12207 기밀등급·점검 상태)·지붕/외벽 단열 구성·설비 정적 제원은 건축·외피 문서와 3D 스캔(NavVis · E57)·BIM(IFC 4) 기준의 건물 고정 데이터입니다. 실시간 전력 계측은 포함하지 않으며, 에너지 개략 계산은 표준 외피 U(외벽 ' + CFG.wallU + ' · 지붕 ' + CFG.roofU + ')를 사용합니다. 지붕공사(Dachsanierung) 완료 보고 등록 시 건물 데이터 버전이 v2.4 → v2.5로 자동 갱신됩니다.</p>'
+    + '<p><b>건물 운영 정보 · 승인 서류</b> Level 2 건물 정보 허브의 운영 정보(운영 상태·가동률·가동 시간·보안 출입 등급·연결 게이트·관리 주체·조직·설비/열원 계통·정기 점검·Work Order·하역/방재/AED/비상 집결지)와 승인 서류(건축 인허가 Baugenehmigung, 사용승인서 Nutzungsfreigabe, 소방·안전 필증 Brandschutznachweis, 에너지효율등급 인증서 Energieausweis(GEG), 구조·내진·외피 안전진단서 Tragwerksprüfung, 개보수·지붕공사 승인서 Sanierungsfreigabe)는 건물 용도·준공연도·층수·지붕공사(Dachsanierung) 상태를 기준으로 자동 생성되는 예시 시나리오 데이터이며 법적 효력이 없는 데모 문서입니다. Dachsanierung 완료 보고를 등록하면 개보수·지붕공사 승인서가 승인 완료 · v2.5 반영 상태로 자동 갱신되고, 문서 해시(SHA-256)와 검증 이력도 함께 갱신됩니다.</p>'
     + '<p><b>한계</b> 개략 검토용입니다(±20~30%). 내부 발열·축열·차양·열교는 모델에 없으며, 정밀 진단은 현장 실측과 ECO2·EnergyPlus 같은 시뮬레이션이 필요합니다.</p>';
 }
 
@@ -6957,6 +8317,9 @@ function init(){
   ui.minimap = $('minimap'); ui.minimapCanvas = $('minimapCanvas'); ui.minimapLabel = $('minimapLabel'); ui.minimapSub = $('minimapSub');
   ui.passportPanel = $('passportPanel'); ui.ppVer = $('ppVer'); ui.ppMeta = $('ppMeta'); ui.ppBasics = $('ppBasics'); ui.ppRenew = $('ppRenew'); ui.ppSched = $('ppSched'); ui.ppAssembly = $('ppAssembly'); ui.ppHvac = $('ppHvac'); ui.ppLog = $('ppLog');
   ui.dossierPanel = $('dossierPanel'); ui.dossierCount = $('dossierCount'); ui.dossierMeta = $('dossierMeta'); ui.dossierTabs = $('dossierTabs'); ui.dossierList = $('dossierList'); ui.dossierDetail = $('dossierDetail');
+  ui.bldgHub = $('bldgHub'); ui.hubWho = $('hubWho'); ui.hubDocPill = $('hubDocPill'); ui.hubDocsBadge = $('hubDocsBadge'); ui.hubTabs = $('hubTabs'); ui.hubPanes = document.querySelectorAll('#bldgHub .hub-pane');
+  ui.opsPane = $('opsPane'); ui.opsBody = $('opsBody'); ui.docsPane = $('docsPane'); ui.docSummary = $('docSummary'); ui.docFilters = $('docFilters'); ui.docList = $('docList');
+  ui.docModal = $('docModal'); ui.docModalBody = $('docModalBody'); ui.docCloseBtn = $('docCloseBtn'); ui.docCloseBtn2 = $('docCloseBtn2'); ui.docPrintBtn = $('docPrintBtn'); ui.docDlHtmlBtn = $('docDlHtmlBtn'); ui.docDlTxtBtn = $('docDlTxtBtn');
   ui.floorMain = $('floorMain'); ui.floorTitle = $('floorTitle'); ui.floorSub = $('floorSub'); ui.floorSeg = $('floorSeg'); ui.floorWinSel = $('floorWinSel'); ui.inspectorToggle = $('inspectorToggle'); ui.floorWrap = $('floorWrap'); ui.planStage = $('planStage'); ui.planSvg = $('planSvg'); ui.inspector = $('inspector');
 
   loadState();
@@ -6967,6 +8330,7 @@ function init(){
   bindUI();
   bindScene();
   bindTwinUI();
+  bindHubUI();
   bindCampusScene();
   renderAll();
   renderScenarios();
@@ -7042,6 +8406,14 @@ function init(){
   window.__wi.bldVersionText = bldVersionText;
   window.__wi.zoneOpeningSchedule = zoneOpeningSchedule;
   window.__wi.openDossierDoc = openDossierDoc;
+  window.__wi.opsForBuilding = hubOpsForId;
+  window.__wi.docsForBuilding = hubDocsForId;
+  window.__wi.openDocModal = openDocModal;
+  window.__wi.closeDocModal = closeDocModal;
+  window.__wi.setHubTab = setHubTab;
+  window.__wi.getHubCache = function(){ return hubbCache; };
+  window.__wi.getHubState = function(){ return hubState; };
+  window.__wi.OPS_TODAY = OPS_TODAY;
 }
 
 if(document.readyState === 'loading'){
