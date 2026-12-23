@@ -2314,7 +2314,7 @@ table.mx td:first-child em{font-style:normal; font-weight:600; color:var(--oc-fa
       </span>
       <div>
         <b>창호 에너지 · FM 통합관제</b>
-        <span>Stuttgart-Feuerbach Campus · Facility Operations Console · 113 Bldgs / 678 Docs</span>
+        <span id="ocBrandSub">보쉬 독일 9거점 + 서울 · Facility Operations Console</span>
       </div>
     </div>
     <nav class="oc-nav" id="ocNav" role="tablist" aria-label="운영 모듈">
@@ -10817,6 +10817,8 @@ function renderKpis(){
   var fw = d.byCampus.feuerbach || [], so = d.byCampus.seoul_office || [], sr = d.byCampus.seoul_renew || [];
   var deN = 0, deSites = 0;
   for(var ck in d.byCampus){ if(CAMPUSES[ck] && ocSiteRegionOf(ck) !== 'kr' && d.byCampus[ck].length){ deSites++; deN += d.byCampus[ck].length; } }
+  var bsub = document.getElementById('ocBrandSub');
+  if(bsub) bsub.textContent = '보쉬 독일 ' + deSites + '거점 ' + deN + '동 + 서울 ' + (so.length + sr.length) + '동 · ' + all.n + ' Bldgs · Facility Operations Console';
   var costBig = ocWonBig(all.cost);
   var mon = all.monthly, dec = mon[11], jan = mon[0];
   var decBig = ocWonBig(dec);
