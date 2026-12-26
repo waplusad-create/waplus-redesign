@@ -5,19 +5,19 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#ffffff">
-<title>디고 AI · 커머스 누수 진단 — 5단계 퍼널 · 개선안 5종 · 회수기간 1장</title>
-<meta name="description" content="노출·클릭·상세·장바구니·결제 5단계에서 어디서 돈이 새는지 먼저 보여주고, 개선안 5종의 월 추가 매출·ROAS·회수기간을 즉시 계산합니다. (예시 시나리오 데이터)">
+<title>디고 AI · 퍼포먼스 누수 진단 v2 — 실측 × 2026 시장 벤치마크 · 레버 4종 시뮬레이터 · 1장 리포트</title>
+<meta name="description" content="손맨삭스·디고 실측 데이터와 2026 시장 벤치마크(Datarize·Triple Whale·PowerReviews)를 대조한 격차 매트릭스, 고임팩트 레버 4종 조합 시뮬레이터, 이번 주 A/B 플레이북, 1장 리포트.">
 <meta property="og:type" content="website">
-<meta property="og:title" content="디고 AI · 커머스 누수 진단 — 5단계 퍼널 · 개선안 5종 · 회수기간">
-<meta property="og:description" content="새는 돈을 먼저 보여주고 → 개선안 5종 시뮬레이션 → 우선순위 TOP 5 → 1장 리포트 (예시 시나리오 데이터)">
+<meta property="og:title" content="디고 AI · 퍼포먼스 누수 진단 v2 — 실측 × 시장 매쉬업">
+<meta property="og:description" content="실측(손맨삭스·디고) × 2026 시장 벤치마크 격차 매트릭스 → 레버 4종 시뮬레이터 → 이번 주 실행 플레이북 TOP 5 → 1장 리포트">
 <meta property="og:locale" content="ko_KR">
 <style>
 :root{
   --bg:#eef1f5; --panel:#ffffff; --surface:#f5f8fb;
   --line:#dde3ea; --line2:#c9d3de;
-  --ink:#0f1d2e; --muted:#5d6d80; --faint:#8494a6;
+  --ink:#0f1d2e; --muted:#4d5f74; --faint:#566579;
   --navy:#0f2942; --accent:#0b5ed7; --accent-d:#0a4fb5; --accent-soft:#eaf2ff;
-  --emerald:#0e8f6e; --emerald-soft:#e6f6ef; --amber:#c5861a; --amber-soft:#fdf3e2; --red:#c0392b; --red-soft:#fdeceb;
+  --emerald:#0b6d54; --emerald-soft:#e6f6ef; --amber:#8a5a0e; --amber-soft:#fdf3e2; --red:#912018; --red-soft:#fee4e2;
   --radius:14px;
   --shadow:0 18px 44px -24px rgba(15,41,66,.42), 0 2px 6px rgba(15,41,66,.05);
   --shadow-sm:0 10px 24px -18px rgba(15,41,66,.4), 0 1px 3px rgba(15,41,66,.06);
@@ -36,12 +36,19 @@ button{font:inherit; color:inherit}
 [hidden]{display:none !important}
 a{color:var(--accent)}
 
+/* ───────── 출처 배지 3종 ───────── */
+.src{display:inline-flex; align-items:center; height:18px; padding:0 6px; border-radius:999px; font-size:9.5px; font-weight:800; letter-spacing:.01em; white-space:nowrap; border:1px solid transparent; line-height:1; vertical-align:1px}
+.src-real{background:var(--emerald-soft); color:var(--emerald); border-color:#bfe3d5}
+.src-mkt{background:var(--accent-soft); color:var(--accent-d); border-color:#c5d9f7}
+.src-asm{background:var(--amber-soft); color:var(--amber); border-color:#efd9ae}
+.src-cap{background:#efe9fb; color:#4a2fa3; border-color:#d9cdf5}
+
 /* ───────── 상단 바 ───────── */
 #topbar{
   position:sticky; top:0; z-index:30;
-  height:50px; padding:0 16px;
+  min-height:52px; padding:0 16px;
   display:grid; grid-template-columns:auto 1fr auto; align-items:center; gap:12px;
-  background:rgba(255,255,255,.96); backdrop-filter:saturate(1.1) blur(6px);
+  background:rgba(255,255,255,.97); backdrop-filter:saturate(1.1) blur(6px);
   border-bottom:1px solid var(--line);
   box-shadow:0 8px 24px -22px rgba(15,41,66,.45);
 }
@@ -51,110 +58,164 @@ a{color:var(--accent)}
 .brand-t{display:flex; align-items:baseline; gap:5px; font-size:14.5px; font-weight:800; letter-spacing:-.02em; white-space:nowrap}
 .brand-dot{color:var(--faint)}
 .brand-n{font-size:11.5px; color:var(--muted); font-weight:700}
+.brand-v{font-size:10px; font-weight:800; color:#fff; background:var(--navy); border-radius:5px; padding:1px 5px; align-self:center}
 .scen-tabs{justify-self:center; display:inline-flex; align-items:center; gap:2px; padding:3px; background:#eef2f6; border:1px solid #e3e9f0; border-radius:10px; max-width:100%; overflow-x:auto; scrollbar-width:none}
 .scen-tabs::-webkit-scrollbar{display:none}
 .scen-tabs button{
-  border:0; background:transparent; padding:6px 13px; border-radius:7px; display:flex; flex-direction:column; align-items:flex-start; gap:0;
-  font-size:12.5px; font-weight:800; color:#54657a; cursor:pointer; white-space:nowrap; line-height:1.25;
+  border:0; background:transparent; padding:5px 12px; border-radius:7px; display:flex; flex-direction:column; align-items:flex-start; gap:0;
+  font-size:12.5px; font-weight:800; color:#46586e; cursor:pointer; white-space:nowrap; line-height:1.25;
   transition:background .15s, color .15s, box-shadow .15s;
 }
 .scen-tabs button small{font-size:10px; font-weight:700; color:var(--faint); letter-spacing:-.01em}
 .scen-tabs button:hover{color:var(--ink)}
-.scen-tabs button.on{background:#fff; color:var(--accent); box-shadow:0 1px 3px rgba(15,41,66,.16), 0 0 0 1px #d3e0f3 inset}
+.scen-tabs button.on{background:#fff; color:var(--accent-d); box-shadow:0 1px 3px rgba(15,41,66,.16), 0 0 0 1px #d3e0f3 inset}
 .scen-tabs button.on small{color:var(--muted)}
 .tb-right{justify-self:end; display:flex; align-items:center; gap:6px}
-.data-tag{
-  display:inline-flex; align-items:center; gap:5px; height:24px; padding:0 9px; border-radius:999px;
-  background:var(--amber-soft); color:#8a5a0e; border:1px solid #efd9ae; font-size:11px; font-weight:800; white-space:nowrap; cursor:help;
-}
-.data-tag i{width:6px; height:6px; border-radius:50%; background:var(--amber); flex:none}
-.tb-btn{height:32px; padding:0 12px; border-radius:9px; border:1px solid var(--line); background:#fff; font-size:12.5px; font-weight:800; color:#33465c; cursor:pointer; white-space:nowrap; display:inline-flex; align-items:center; gap:6px; transition:background .15s,border-color .15s}
+.tb-btn{height:32px; padding:0 12px; border-radius:9px; border:1px solid var(--line); background:#fff; font-size:12.5px; font-weight:800; color:#2c3e54; cursor:pointer; white-space:nowrap; display:inline-flex; align-items:center; gap:6px; transition:background .15s,border-color .15s}
 .tb-btn:hover{background:#f4f7fa}
 .tb-btn.primary{background:var(--accent); border-color:var(--accent); color:#fff; box-shadow:0 8px 16px -10px rgba(11,94,215,.8)}
 .tb-btn.primary:hover{background:var(--accent-d)}
-.icon-btn{width:32px; height:32px; border-radius:9px; border:1px solid var(--line); background:#fff; color:#3c4f66; display:grid; place-items:center; cursor:pointer; padding:0; position:relative; transition:background .15s}
+.icon-btn{width:32px; height:32px; border-radius:9px; border:1px solid var(--line); background:#fff; color:#2c3e54; display:grid; place-items:center; cursor:pointer; padding:0; position:relative; transition:background .15s}
 .icon-btn:hover{background:#f4f7fa}
-.icon-btn.share{background:#fff}
 .icon-btn .i-check{display:none}
 .icon-btn.copied{background:var(--emerald); border-color:var(--emerald); color:#fff}
 .icon-btn.copied .i-link{display:none}
 .icon-btn.copied .i-check{display:block}
 
 /* ───────── 페이지 ───────── */
-#page{max-width:1280px; margin:0 auto; padding:22px 24px 60px}
+#page{max-width:1280px; margin:0 auto; padding:20px 24px 60px}
 
 /* 히어로 */
-#hero{display:grid; grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr); gap:24px; align-items:end; padding:6px 2px 18px}
-.kicker{display:inline-flex; align-items:center; gap:7px; font-size:11px; font-weight:800; letter-spacing:.12em; color:var(--accent)}
+#hero{display:grid; grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr); gap:24px; align-items:start; padding:6px 2px 16px}
+.kicker{display:inline-flex; align-items:center; gap:7px; font-size:11px; font-weight:800; letter-spacing:.12em; color:var(--accent-d)}
 .kicker::before{content:''; width:18px; height:2px; background:var(--accent); border-radius:2px}
-#heroTitle{margin-top:9px; font-size:clamp(26px,2.7vw,40px); line-height:1.16; letter-spacing:-.035em; font-weight:800; color:var(--ink)}
-#heroSub{margin-top:11px; max-width:60ch; font-size:14px; color:var(--muted); line-height:1.6}
-.hero-meta{display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin-top:14px}
+#heroTitle{margin-top:9px; font-size:clamp(24px,2.45vw,36px); line-height:1.17; letter-spacing:-.035em; font-weight:800; color:var(--ink)}
+#heroSub{margin-top:10px; max-width:66ch; font-size:13.5px; color:var(--muted); line-height:1.6}
+.hero-meta{display:flex; flex-wrap:wrap; align-items:center; gap:6px 8px; margin-top:13px}
 .sc-chip{display:inline-flex; align-items:center; height:26px; padding:0 10px; border-radius:999px; background:var(--navy); color:#eaf3ff; font-size:11.5px; font-weight:800; white-space:nowrap}
 .sc-note{font-size:11.5px; font-weight:700; color:var(--muted)}
+.hero-legend{display:flex; flex-wrap:wrap; align-items:center; gap:5px 14px; margin-top:12px; font-size:11px; font-weight:700; color:var(--muted)}
+.hero-legend .lg{display:inline-flex; align-items:center; gap:5px; white-space:nowrap}
 
-.inputs-card{background:#fff; border:1px solid var(--line); border-radius:var(--radius); box-shadow:var(--shadow); padding:15px 16px 13px}
-.ic-head{display:flex; align-items:baseline; justify-content:space-between; gap:10px; margin-bottom:8px}
+.inputs-card{background:#fff; border:1px solid var(--line); border-radius:var(--radius); box-shadow:var(--shadow); padding:14px 16px 13px; min-width:0}
+.ic-head{display:flex; align-items:baseline; justify-content:space-between; gap:10px; margin-bottom:8px; flex-wrap:wrap}
 .ic-head b{font-size:13px; font-weight:800; letter-spacing:-.01em}
 .ic-head span{font-size:11px; color:var(--faint); font-weight:700}
-.sl-row{display:grid; grid-template-columns:88px 1fr 112px; align-items:center; gap:10px; padding:7px 0; border-top:1px dashed #e6ecf2}
-.sl-row:first-of-type{border-top:0}
-.sl-lab{font-size:12px; font-weight:800; color:#3d4f66; white-space:nowrap}
-.sl-val{font-size:14px; font-weight:800; color:var(--ink); text-align:right; white-space:nowrap}
-.sl-val small{font-size:10.5px; color:var(--faint); font-weight:700; margin-left:3px}
+.fchips{display:inline-flex; gap:2px; padding:3px; background:#eef2f6; border:1px solid #e3e9f0; border-radius:9px; flex-wrap:wrap}
+.fchips button{border:0; background:transparent; padding:5px 10px; border-radius:6px; font-size:11.5px; font-weight:800; color:#46586e; cursor:pointer; white-space:nowrap; line-height:1.2}
+.fchips button:hover{color:var(--ink)}
+.fchips button.on{background:#fff; color:var(--accent-d); box-shadow:0 1px 3px rgba(15,41,66,.16), 0 0 0 1px #d3e0f3 inset}
+.fchips.sm button{padding:4px 7px; font-size:10.5px}
+.mini{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:6px; margin-top:10px}
+.mini .mi{border:1px solid var(--line); border-radius:9px; padding:6px 8px; background:var(--surface); min-width:0}
+.mini .mi span{display:block; font-size:10px; color:var(--faint); font-weight:800; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.mini .mi b{display:block; font-size:13px; font-weight:800; letter-spacing:-.02em; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.mini .mi small{font-size:10px; color:var(--muted); font-weight:700; margin-left:3px}
+.ctl-note{margin-top:8px; font-size:11px; color:var(--muted); font-weight:700; line-height:1.45}
+.sl-row{display:grid; grid-template-columns:98px 1fr 104px; align-items:center; gap:10px; padding:6px 0 0}
+.sl-lab{font-size:12px; font-weight:800; color:#33465c; white-space:nowrap}
+.sl-val{font-size:13.5px; font-weight:800; color:var(--ink); text-align:right; white-space:nowrap}
 input[type=range]{-webkit-appearance:none; appearance:none; width:100%; height:22px; background:transparent; cursor:pointer; margin:0}
 input[type=range]::-webkit-slider-runnable-track{height:5px; border-radius:99px; background:#dbe3ec}
 input[type=range]::-moz-range-track{height:5px; border-radius:99px; background:#dbe3ec}
 input[type=range]::-webkit-slider-thumb{-webkit-appearance:none; width:18px; height:18px; margin-top:-6.5px; border-radius:50%; background:#fff; border:2px solid var(--accent); box-shadow:0 3px 8px -3px rgba(11,94,215,.6)}
 input[type=range]::-moz-range-thumb{width:16px; height:16px; border-radius:50%; background:#fff; border:2px solid var(--accent)}
 input[type=range]:focus-visible{outline:2px solid #9cc0f5; outline-offset:2px; border-radius:6px}
-.ic-derived{display:flex; flex-wrap:wrap; align-items:center; gap:6px 12px; margin-top:8px; padding-top:9px; border-top:1px solid var(--line); font-size:11.5px; font-weight:700; color:var(--muted)}
-.ic-derived b{color:var(--ink)}
-.ic-derived .bad{color:var(--red)}
-.ic-derived .ok{color:var(--emerald)}
+.sl-min{display:flex; justify-content:space-between; font-size:10px; color:var(--faint); font-weight:700; margin-top:-2px}
 
 /* KPI */
-#kpis{display:grid; grid-template-columns:1.18fr 1fr 1fr 1fr; gap:12px}
-.kpi{background:#fff; border:1px solid var(--line); border-radius:var(--radius); box-shadow:var(--shadow-sm); padding:13px 15px 14px; min-width:0; position:relative; overflow:hidden}
+#kpis{display:grid; grid-template-columns:1.22fr 1fr 1fr 1fr 1fr; gap:12px}
+.kpi{background:#fff; border:1px solid var(--line); border-radius:var(--radius); box-shadow:var(--shadow-sm); padding:12px 14px 13px; min-width:0; position:relative; overflow:hidden}
 .kpi.hero{background:var(--navy); border-color:var(--navy); color:#eaf3ff}
-.k-lab{font-size:11px; font-weight:800; color:var(--muted); letter-spacing:.01em; display:flex; align-items:center; gap:5px}
+.k-lab{font-size:11px; font-weight:800; color:var(--muted); letter-spacing:.01em; display:flex; align-items:center; gap:5px; flex-wrap:wrap}
 .kpi.hero .k-lab{color:#a9c0da}
-.k-val{margin-top:4px; font-size:clamp(22px,2.1vw,30px); font-weight:800; letter-spacing:-.03em; line-height:1.1; white-space:nowrap}
-.k-val .won{font-size:.62em; font-weight:800; margin-left:1px}
-.k-sub{margin-top:5px; font-size:11.5px; font-weight:700; color:var(--muted); line-height:1.4}
+.kpi.hero .src{background:rgba(255,255,255,.14); color:#dbe9fa; border-color:rgba(255,255,255,.25)}
+.k-val{margin-top:4px; font-size:clamp(20px,1.9vw,28px); font-weight:800; letter-spacing:-.03em; line-height:1.1; white-space:nowrap}
+.k-val small{font-size:.55em; font-weight:800; margin-left:2px; letter-spacing:-.01em}
+.k-sub{margin-top:5px; font-size:11px; font-weight:700; color:var(--muted); line-height:1.42}
 .kpi.hero .k-sub{color:#b9cbe0}
-.k-pill{display:inline-flex; align-items:center; height:19px; padding:0 7px; border-radius:999px; background:var(--red-soft); color:#a93226; font-size:10px; font-weight:800; margin-left:4px; vertical-align:2px}
-.pos{color:var(--emerald)}
-.neg{color:var(--red)}
+.pos{color:var(--emerald)} .neg{color:var(--red)} .warn{color:var(--amber)}
+.kpi.hero .pos{color:#8fe3c4} .kpi.hero .neg{color:#ffc2b8} .kpi.hero .warn{color:#f4d39a}
 
 /* 공통 섹션 */
-.sec{margin-top:22px; background:#fff; border:1px solid var(--line); border-radius:var(--radius); box-shadow:var(--shadow-sm); overflow:hidden}
-.sec-head{display:flex; align-items:flex-start; justify-content:space-between; gap:14px; padding:15px 18px 12px; border-bottom:1px solid var(--line); flex-wrap:wrap}
+.sec{margin-top:20px; background:#fff; border:1px solid var(--line); border-radius:var(--radius); box-shadow:var(--shadow-sm); overflow:hidden}
+.sec-head{display:flex; align-items:flex-start; justify-content:space-between; gap:14px; padding:14px 18px 11px; border-bottom:1px solid var(--line); flex-wrap:wrap}
 .sec-t{display:flex; flex-direction:column; gap:2px; min-width:0}
-.sec-k{font-size:10.5px; font-weight:800; letter-spacing:.1em; color:var(--accent)}
+.sec-k{font-size:10.5px; font-weight:800; letter-spacing:.1em; color:var(--accent-d)}
 .sec-h{font-size:17px; font-weight:800; letter-spacing:-.025em}
-.sec-d{font-size:12px; color:var(--muted); font-weight:600}
+.sec-d{font-size:12px; color:var(--muted); font-weight:600; line-height:1.5}
 .sec-side{display:flex; align-items:center; gap:6px; flex-wrap:wrap}
-.sec-body{padding:14px 18px 18px}
-.sec-foot{padding:10px 18px 13px; border-top:1px dashed var(--line); font-size:11.5px; color:var(--muted); font-weight:600; display:flex; flex-wrap:wrap; gap:4px 14px}
+.sec-body{padding:13px 18px 16px}
+.sec-foot{padding:10px 18px 12px; border-top:1px dashed var(--line); font-size:11.5px; color:var(--muted); font-weight:600; display:flex; flex-wrap:wrap; gap:4px 14px; line-height:1.5}
 .sec-foot b{color:var(--ink)}
 
+/* 격차 매트릭스 */
+.gh{display:grid; grid-template-columns:minmax(190px,1.35fr) 122px minmax(150px,1.7fr) 128px 92px 86px 132px; gap:10px; align-items:center; padding:0 8px 6px; font-size:10.5px; font-weight:800; color:var(--faint); letter-spacing:.02em}
+.gh span:nth-child(n+2){text-align:right}
+.gh span:nth-child(3){text-align:left}
+.grow{display:grid; grid-template-columns:minmax(190px,1.35fr) 122px minmax(150px,1.7fr) 128px 92px 86px 132px; gap:10px; align-items:center; padding:9px 8px; border-radius:10px; border:1px solid transparent}
+.grow + .grow{margin-top:4px}
+.grow.bad{background:#fdf3f2; border-color:#f2c8c1}
+.grow.good{background:#f3faf7; border-color:#cbe8dc}
+.g-name{min-width:0; display:flex; flex-direction:column; gap:2px}
+.g-name b{font-size:13px; font-weight:800; letter-spacing:-.015em}
+.g-name small{font-size:10.5px; color:var(--muted); font-weight:700; line-height:1.35}
+.g-srcs{display:flex; gap:3px; flex-wrap:wrap; margin-top:1px}
+.g-ours{text-align:right; font-size:15px; font-weight:800; letter-spacing:-.02em; white-space:nowrap}
+.g-ours small{display:block; font-size:9.5px; color:var(--faint); font-weight:700}
+.g-bar{position:relative; height:22px; min-width:0}
+.g-bar .track{position:absolute; left:0; right:0; top:5px; height:12px; border-radius:99px; background:#e6ecf2}
+.g-bar .fill{position:absolute; left:0; top:5px; height:12px; border-radius:99px; background:var(--accent)}
+.g-bar .fill.ghost{background:#f0b4ac}
+.g-bar .fill.ok{background:var(--emerald)}
+.g-bar .fill.no{background:#c0392b}
+.g-bar .mark{position:absolute; top:1px; width:2px; height:20px; background:var(--navy); border-radius:1px; transform:translateX(-50%)}
+.g-bar .mark::after{content:''; position:absolute; left:50%; top:-1px; width:7px; height:7px; border-radius:50%; background:var(--navy); transform:translate(-50%,0)}
+.g-bar .duo{position:absolute; left:0; top:2px; height:7px; border-radius:99px; background:#f0b4ac}
+.g-bar .duo2{position:absolute; left:0; top:12px; height:7px; border-radius:99px; background:var(--accent)}
+.g-bench{text-align:right; font-size:13px; font-weight:800; white-space:nowrap}
+.g-bench small{display:block; font-size:9.5px; color:var(--faint); font-weight:700}
+.g-delta{text-align:right; font-size:13px; font-weight:800; white-space:nowrap}
+.g-verdict{text-align:right; white-space:nowrap}
+.vd{display:inline-flex; align-items:center; height:20px; padding:0 7px; border-radius:999px; font-size:10.5px; font-weight:800; white-space:nowrap}
+.vd.good{background:var(--emerald-soft); color:var(--emerald)}
+.vd.bad{background:var(--red-soft); color:var(--red)}
+.vd.neu{background:#eef2f6; color:#4d5f74}
+.vd.warn{background:var(--amber-soft); color:var(--amber)}
+.g-opp{text-align:right; font-size:12px; font-weight:800; white-space:nowrap}
+.g-opp small{display:block; font-size:9.5px; color:var(--faint); font-weight:700}
+.g-opp.dim{color:var(--faint); font-weight:700}
+
+/* 광고→자사몰 연결 스트립 */
+.flow{display:flex; align-items:stretch; gap:0; overflow-x:auto; padding:2px 0 6px; scrollbar-width:thin}
+.fl{flex:1 1 0; min-width:126px; border:1px solid var(--line); border-radius:10px; padding:8px 10px; background:var(--surface); position:relative; margin-right:16px}
+.fl:last-child{margin-right:0}
+.fl::after{content:'→'; position:absolute; right:-14px; top:50%; transform:translateY(-50%); color:var(--faint); font-weight:800; font-size:13px}
+.fl:last-child::after{display:none}
+.fl span{display:block; font-size:10px; font-weight:800; color:var(--faint); letter-spacing:.02em}
+.fl b{display:block; font-size:16px; font-weight:800; letter-spacing:-.02em; white-space:nowrap}
+.fl small{display:block; font-size:10.5px; font-weight:700; color:var(--muted); line-height:1.35; white-space:normal}
+.fl.hot{background:#fdf3f2; border-color:#f2c8c1}
+.fl.hot b{color:var(--red)}
+.fl.win{background:#f3faf7; border-color:#cbe8dc}
+.fl.win b{color:var(--emerald)}
+
 /* 퍼널 */
-.frow{display:grid; grid-template-columns:34px minmax(132px,1fr) 96px minmax(182px,1.5fr) 112px minmax(0,1.45fr); align-items:center; gap:10px; padding:9px 8px; border-radius:10px; border:1px solid transparent}
+.frow{display:grid; grid-template-columns:34px minmax(126px,1fr) 88px minmax(170px,1.5fr) 116px minmax(0,1.4fr); align-items:center; gap:10px; padding:9px 8px; border-radius:10px; border:1px solid transparent}
 .frow + .frow{margin-top:4px}
-.frow.top{background:#fdf1ef; border-color:#f2c8c1}
+.frow.top{background:#fdf3f2; border-color:#f2c8c1}
 .frow.head{padding:0 8px 6px; font-size:10.5px; font-weight:800; color:var(--faint); letter-spacing:.02em}
-.f-num{width:26px; height:26px; border-radius:8px; background:#eef2f6; color:#4a5d73; font-size:11px; font-weight:800; display:grid; place-items:center}
+.f-num{width:26px; height:26px; border-radius:8px; background:#eef2f6; color:#41546b; font-size:11px; font-weight:800; display:grid; place-items:center}
 .frow.top .f-num{background:var(--red); color:#fff}
 .f-name{min-width:0; display:flex; flex-direction:column}
-.f-name b{font-size:13.5px; font-weight:800; letter-spacing:-.015em; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
-.f-name span{font-size:10.5px; color:var(--muted); font-weight:700; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.f-name b{font-size:13.5px; font-weight:800; letter-spacing:-.015em; display:flex; align-items:center; gap:0; flex-wrap:wrap}
+.f-name span{font-size:10.5px; color:var(--muted); font-weight:700}
 .f-cnt{text-align:right; white-space:nowrap}
 .f-cnt b{font-size:15px; font-weight:800; letter-spacing:-.02em}
 .f-cnt span{font-size:10.5px; color:var(--faint); font-weight:700; margin-left:2px}
 .f-rate{min-width:0}
-.rnum{display:flex; align-items:baseline; gap:5px; font-size:12px; font-weight:800}
-.rnum small{font-size:10px; color:var(--faint); font-weight:700}
+.rnum{display:flex; align-items:baseline; gap:5px; font-size:12.5px; font-weight:800; white-space:nowrap}
+.rnum small{font-size:10px; color:var(--faint); font-weight:700; overflow:hidden; text-overflow:ellipsis}
 .rmeta{display:flex; align-items:center; justify-content:space-between; gap:4px; margin-top:3px; font-size:10px; font-weight:700; color:var(--faint); white-space:nowrap}
 .rbar{position:relative; height:6px; border-radius:99px; background:#e6ecf2; margin-top:4px}
 .rbar i{position:absolute; left:0; top:0; bottom:0; border-radius:99px; background:var(--accent)}
@@ -167,198 +228,250 @@ input[type=range]:focus-visible{outline:2px solid #9cc0f5; outline-offset:2px; b
 .f-leak .lbar i{display:block; height:100%; background:#c8d2de; border-radius:99px}
 .frow.top .lbar i{background:var(--red)}
 .f-cause{font-size:11.5px; color:var(--muted); font-weight:600; line-height:1.4; min-width:0}
-.frow.top .f-cause{color:#7d2a20; font-weight:700}
-.f-tag{display:inline-flex; align-items:center; height:18px; padding:0 6px; border-radius:999px; background:var(--red); color:#fff; font-size:9.5px; font-weight:800; margin-left:5px; vertical-align:1px}
-.f-up{display:inline-flex; align-items:center; height:18px; padding:0 6px; border-radius:999px; background:var(--emerald-soft); color:#0b6d54; font-size:9.5px; font-weight:800; margin-left:5px}
+.frow.top .f-cause{color:#7a1f16; font-weight:700}
+.f-tag{display:inline-flex; align-items:center; height:19px; padding:0 7px; border-radius:999px; background:#fee4e2; color:#912018; border:1px solid #f0b9b3; font-size:9.5px; font-weight:800; margin-left:5px}
+.f-up{display:inline-flex; align-items:center; height:18px; padding:0 6px; border-radius:999px; background:var(--emerald-soft); color:var(--emerald); font-size:9.5px; font-weight:800; margin-left:5px}
+.f-na{display:inline-flex; align-items:center; height:18px; padding:0 6px; border-radius:999px; background:#eef2f6; color:#4d5f74; font-size:9.5px; font-weight:800; margin-left:5px}
 
-/* 개선안 5종 */
-#optGrid{display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:10px}
-.opt{position:relative; display:flex; flex-direction:column; gap:6px; text-align:left; background:#fff; border:1.5px solid var(--line); border-radius:12px; padding:12px 12px 11px; cursor:pointer; transition:border-color .15s, box-shadow .15s, background .15s}
-.opt:hover{border-color:#b9cbe0; background:#fbfcfe}
-.opt.sel{border-color:var(--accent); background:var(--accent-soft); box-shadow:0 0 0 3px rgba(11,94,215,.1)}
-.opt.sel::after{content:'✓ 선택'; position:absolute; top:-9px; right:9px; height:18px; padding:0 7px; border-radius:999px; background:var(--accent); color:#fff; font-size:10px; font-weight:800; display:inline-flex; align-items:center}
-.opt.no::after{display:none}
-.o-top{display:flex; align-items:center; gap:6px}
-.o-no{flex:none; width:20px; height:20px; border-radius:6px; background:#eef2f6; color:#4a5d73; font-size:10.5px; font-weight:800; display:grid; place-items:center}
-.opt.sel .o-no{background:var(--accent); color:#fff}
-.o-name{font-size:12.5px; font-weight:800; letter-spacing:-.015em; line-height:1.3}
-.o-tag{display:inline-flex; align-items:center; height:17px; padding:0 6px; border-radius:999px; background:#eef2f6; color:#54657a; font-size:9.5px; font-weight:800; align-self:flex-start}
-.o-tag.rec{background:var(--emerald-soft); color:#0b6d54}
-.o-tag.qa{background:#efe9fb; color:#5b3fb5}
-.o-desc{font-size:11px; color:var(--muted); line-height:1.45; font-weight:600; flex:1}
-.o-cost{font-size:10.5px; color:var(--faint); font-weight:700}
-.o-out{display:flex; flex-wrap:wrap; gap:2px 9px; padding-top:7px; border-top:1px dashed var(--line); font-size:10.5px; color:var(--muted); font-weight:700}
-.o-out b{font-size:11.5px; color:var(--ink); font-weight:800}
-.o-out .p{color:var(--emerald)}
-.o-out .n{color:var(--red)}
+/* 업종 비교 테이블 (s3) */
+.itbl{width:100%; border-collapse:collapse; font-size:12px}
+.itbl th{text-align:right; font-size:10.5px; color:var(--faint); font-weight:800; padding:6px 8px; border-bottom:1px solid var(--line); white-space:nowrap}
+.itbl th:first-child, .itbl td:first-child{text-align:left}
+.itbl td{padding:8px; border-bottom:1px dashed var(--line); font-weight:700; color:#33465c; text-align:right; white-space:nowrap}
+.itbl td b{color:var(--ink); font-weight:800}
+.itbl tr.on td{background:var(--accent-soft)}
+.itbl tr.on td:first-child{color:var(--accent-d)}
+.itbl td small{color:var(--faint); font-weight:700; font-size:10px; margin-left:4px}
 
-#simSummary{margin-top:14px; border:1px solid var(--line); border-radius:12px; overflow:hidden}
-.ss-head{display:flex; align-items:center; justify-content:space-between; gap:10px; padding:9px 13px; background:var(--surface); border-bottom:1px solid var(--line); font-size:12px; font-weight:800; flex-wrap:wrap}
-.ss-head span{font-size:11px; color:var(--muted); font-weight:700}
-.ss-row{display:grid; grid-template-columns:130px 1fr 118px 118px 92px; gap:10px; align-items:center; padding:8px 13px; border-top:1px dashed var(--line); font-size:12px}
-.ss-row:first-of-type{border-top:0}
-.ss-row.hd{border-top:0; background:#fff; font-size:10.5px; color:var(--faint); font-weight:800; padding:6px 13px}
-.ss-n{font-weight:800; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
-.ss-b{position:relative; height:8px; border-radius:99px; background:#e9eef4}
-.ss-b i{position:absolute; left:0; top:0; bottom:0; border-radius:99px; background:#9fb4c9}
-.ss-b i.new{background:var(--accent)}
-.ss-v{font-weight:800; text-align:right; white-space:nowrap}
-.ss-v small{color:var(--faint); font-weight:700; font-size:10.5px; margin-right:4px}
-.ss-d{text-align:right; font-weight:800; white-space:nowrap}
-.ss-d.up{color:var(--emerald)}
+/* 레버 */
+#levGrid{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:10px}
+.lev{display:flex; flex-direction:column; gap:6px; background:var(--surface); border:1.5px solid var(--line); border-radius:12px; padding:11px 12px 10px; min-width:0; transition:border-color .15s, background .15s, box-shadow .15s}
+.lev.on{border-color:var(--accent); background:#f5f9ff; box-shadow:0 0 0 3px rgba(11,94,215,.09)}
+.lev-head{display:flex; align-items:center; gap:6px; flex-wrap:wrap}
+.sw{display:inline-flex; align-items:center; gap:5px; cursor:pointer; font-size:10.5px; font-weight:800; color:var(--muted); user-select:none}
+.sw input{position:absolute; opacity:0; width:1px; height:1px}
+.sw i{width:28px; height:16px; border-radius:99px; background:#c9d3de; position:relative; display:inline-block; transition:background .15s; flex:none}
+.sw i::after{content:''; position:absolute; left:2px; top:2px; width:12px; height:12px; border-radius:50%; background:#fff; transition:left .15s; box-shadow:0 1px 2px rgba(15,41,66,.3)}
+.sw input:checked + i{background:var(--accent)}
+.sw input:checked + i::after{left:14px}
+.sw input:focus-visible + i{outline:2px solid #9cc0f5; outline-offset:2px}
+.lev-no{flex:none; width:22px; height:22px; border-radius:7px; background:#eef2f6; color:#41546b; font-size:10.5px; font-weight:800; display:grid; place-items:center}
+.lev.on .lev-no{background:var(--accent); color:#fff}
+.lev-name{font-size:12.5px; font-weight:800; letter-spacing:-.015em; line-height:1.3}
+.lev-tags{display:flex; gap:3px; flex-wrap:wrap}
+.lev-desc{font-size:11px; color:var(--muted); line-height:1.5; font-weight:600; flex:1}
+.lev-ctl{border-top:1px dashed var(--line); padding-top:7px; min-height:46px; display:flex; flex-direction:column; gap:5px; justify-content:center}
+.lev-ctl .ctl-note{margin-top:0; font-size:10.5px}
+.l1-line{font-size:11px; font-weight:700; color:#33465c; line-height:1.45}
+.l1-line b{font-weight:800; color:var(--ink)}
+.sl-head{display:flex; justify-content:space-between; align-items:baseline; font-size:11px; font-weight:800; color:#33465c}
+.sl-head b{font-size:13px; color:var(--ink)}
+.lev-out{display:flex; align-items:center; justify-content:space-between; gap:5px; padding-top:7px; border-top:1px dashed var(--line); font-size:10.5px; color:var(--muted); font-weight:700}
+.lev-out b{font-size:12.5px; color:var(--ink); font-weight:800}
+.lev.on .lev-out b{color:var(--accent-d)}
 
-/* TOP5 */
-#top5Grid{display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:10px}
-.t5{display:flex; flex-direction:column; gap:6px; background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:12px 12px 11px; min-width:0}
-.t5.r1{background:#fdf6ee; border-color:#eed7b4}
-.t5-head{display:flex; align-items:center; gap:7px}
-.t5-rank{flex:none; width:22px; height:22px; border-radius:7px; background:var(--navy); color:#fff; font-size:11px; font-weight:800; display:grid; place-items:center}
-.t5.r1 .t5-rank{background:var(--amber)}
-.t5-stage{font-size:10px; font-weight:800; color:var(--faint); letter-spacing:.02em}
-.t5-t{font-size:12.5px; font-weight:800; letter-spacing:-.015em; line-height:1.35; flex:1}
-.t5-meta{display:flex; flex-wrap:wrap; gap:2px 10px; font-size:10.5px; color:var(--muted); font-weight:700}
-.t5-meta b{color:var(--ink); font-size:11.5px; font-weight:800}
-.t5-bar{height:5px; border-radius:99px; background:#e3e9f0; overflow:hidden}
-.t5-bar i{display:block; height:100%; border-radius:99px; background:var(--accent)}
-.t5.r1 .t5-bar i{background:var(--amber)}
-.t5-ver{font-size:10px; font-weight:800; color:#5b3fb5; background:#efe9fb; border-radius:999px; padding:1px 6px; align-self:flex-start}
+/* 결과 */
+#levRes{margin-top:12px; display:flex; flex-direction:column; gap:10px}
+.res-grid{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:10px}
+.res{border:1px solid var(--line); border-radius:12px; padding:11px 13px; background:#fff; min-width:0}
+.res.hero{background:var(--navy); border-color:var(--navy); color:#eaf3ff}
+.res .rl{font-size:10.5px; font-weight:800; color:var(--muted); display:flex; align-items:center; gap:4px; flex-wrap:wrap}
+.res.hero .rl{color:#a9c0da}
+.res.hero .src{background:rgba(255,255,255,.14); color:#dbe9fa; border-color:rgba(255,255,255,.25)}
+.res .rv{font-size:clamp(20px,1.8vw,27px); font-weight:800; letter-spacing:-.03em; line-height:1.12; margin-top:3px; white-space:nowrap}
+.res .rv small{font-size:.56em; font-weight:800; margin-left:2px}
+.res .rs{font-size:10.5px; color:var(--muted); font-weight:700; margin-top:4px; line-height:1.4}
+.res.hero .rs{color:#b9cbe0}
+.res-two{display:grid; grid-template-columns:1fr 1fr; gap:10px}
+.res-box{border:1px solid var(--line); border-radius:12px; padding:11px 13px; background:#fff; min-width:0}
+.res-h{font-size:11.5px; font-weight:800; letter-spacing:-.01em; margin-bottom:7px; display:flex; align-items:center; gap:5px; flex-wrap:wrap}
+.lb{display:grid; grid-template-columns:minmax(92px,1.1fr) 1fr 98px; gap:8px; align-items:center; padding:4px 0; font-size:11px; font-weight:700; color:#33465c}
+.lb .n{white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.lb .b{height:7px; border-radius:99px; background:#e9eef4; overflow:hidden}
+.lb .b i{display:block; height:100%; border-radius:99px; background:#9fb4c9}
+.lb.on .b i{background:var(--accent)}
+.lb .v{text-align:right; font-weight:800; white-space:nowrap; color:var(--ink)}
+.lb.on .v{color:var(--accent-d)}
+.ba{display:grid; grid-template-columns:76px 1fr 14px 1fr 92px; gap:6px; align-items:center; padding:5px 0; border-top:1px dashed var(--line); font-size:11px; font-weight:700; color:#33465c}
+.ba:first-child{border-top:0}
+.ba .l{color:var(--muted); font-weight:800; white-space:nowrap}
+.ba .v1{text-align:right; white-space:nowrap}
+.ba .v2{text-align:right; white-space:nowrap; font-weight:800; color:var(--ink)}
+.ba .ar{text-align:center; color:var(--faint); font-weight:800}
+.ba .d{text-align:right; white-space:nowrap; font-weight:800}
+.mg-row{display:grid; grid-template-columns:auto 1fr 46px; gap:10px; align-items:center; font-size:11px; font-weight:800; color:#33465c; border:1px solid var(--line); border-radius:10px; padding:7px 12px; background:var(--surface)}
+.mg-row b{text-align:right; color:var(--ink)}
 
-/* 하지 않는 것 */
-#neverGrid{display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:10px}
-.nv{display:flex; gap:8px; align-items:flex-start; background:#fff; border:1px solid var(--line); border-left:3px solid #c9d3de; border-radius:10px; padding:10px 11px; font-size:11.5px; color:var(--muted); font-weight:600; line-height:1.45}
-.nv b{display:block; color:var(--ink); font-size:12px; font-weight:800; margin-bottom:2px}
-.nv i{flex:none; width:18px; height:18px; border-radius:50%; background:#eef2f6; color:#8494a6; font-style:normal; font-size:11px; font-weight:800; display:grid; place-items:center; margin-top:1px}
+/* 플레이북 */
+#pbGrid{display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:10px}
+.pb{display:flex; flex-direction:column; gap:6px; background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:11px 12px 10px; min-width:0}
+.pb.r1{background:#fdf6ee; border-color:#eed7b4}
+.pb-head{display:flex; align-items:center; gap:6px}
+.pb-rank{flex:none; width:22px; height:22px; border-radius:7px; background:var(--navy); color:#fff; font-size:11px; font-weight:800; display:grid; place-items:center}
+.pb.r1 .pb-rank{background:#7a4f0b; color:#fff}
+.pb-stage{font-size:10px; font-weight:800; color:var(--muted); letter-spacing:.02em}
+.pb-t{font-size:12.5px; font-weight:800; letter-spacing:-.015em; line-height:1.38; flex:1}
+.pb-rows{display:flex; flex-direction:column; gap:4px; padding-top:7px; border-top:1px dashed var(--line)}
+.pb-rows div{display:grid; grid-template-columns:62px 1fr; gap:5px; font-size:10.5px; line-height:1.4}
+.pb-rows span{color:var(--faint); font-weight:800; }
+.pb-rows b{color:#26384e; font-weight:700}
+.pb-rows .imp b{color:var(--accent-d)}
+.pb-rows .rb b{color:var(--red)}
 
 /* 체크리스트 */
-.fchips{display:inline-flex; gap:2px; padding:3px; background:#eef2f6; border:1px solid #e3e9f0; border-radius:9px}
-.fchips button{border:0; background:transparent; padding:4px 10px; border-radius:6px; font-size:11.5px; font-weight:800; color:#54657a; cursor:pointer; white-space:nowrap}
-.fchips button.on{background:#fff; color:var(--accent); box-shadow:0 1px 3px rgba(15,41,66,.16), 0 0 0 1px #d3e0f3 inset}
 #checkList{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px}
-.chk{display:flex; align-items:center; gap:10px; text-align:left; background:#fff; border:1px solid var(--line); border-radius:11px; padding:10px 12px; cursor:pointer; transition:border-color .15s, background .15s}
+.chk{display:flex; align-items:center; gap:10px; text-align:left; background:#fff; border:1px solid var(--line); border-radius:11px; padding:9px 12px; cursor:pointer; transition:border-color .15s, background .15s}
 .chk:hover{border-color:#b9cbe0; background:#fbfcfe}
 .chk-ico{flex:none; width:24px; height:24px; border-radius:8px; display:grid; place-items:center; font-size:12px; font-weight:800}
 .chk.done .chk-ico{background:var(--emerald-soft); color:var(--emerald)}
-.chk.wip .chk-ico{background:var(--amber-soft); color:#9a6410}
-.chk.todo .chk-ico{background:#eef2f6; color:#8494a6}
+.chk.wip .chk-ico{background:var(--amber-soft); color:var(--amber)}
+.chk.todo .chk-ico{background:#eef2f6; color:#5f6f82}
 .chk-body{min-width:0; display:flex; flex-direction:column; flex:1}
 .chk-body b{font-size:12.5px; font-weight:800; letter-spacing:-.015em}
 .chk-body span{font-size:11px; color:var(--muted); font-weight:600; line-height:1.4}
 .chk-st{flex:none; height:21px; padding:0 8px; border-radius:999px; font-size:10.5px; font-weight:800; display:inline-flex; align-items:center; white-space:nowrap}
-.chk.done .chk-st{background:var(--emerald-soft); color:#0b6d54}
-.chk.wip .chk-st{background:var(--amber-soft); color:#9a6410}
-.chk.todo .chk-st{background:#eef2f6; color:#6d7d90}
-.chk-empty{grid-column:1/-1; text-align:center; padding:18px; color:var(--faint); font-size:12px; font-weight:700}
+.chk.done .chk-st{background:var(--emerald-soft); color:var(--emerald)}
+.chk.wip .chk-st{background:var(--amber-soft); color:var(--amber)}
+.chk.todo .chk-st{background:#eef2f6; color:#4d5f74}
+.chk-empty{grid-column:1/-1; text-align:center; padding:16px; color:var(--faint); font-size:12px; font-weight:700}
 
-/* 실측 vs 예시 */
-#provGrid{display:grid; grid-template-columns:1fr 1fr; gap:12px}
-.pv{border:1px solid var(--line); border-radius:12px; padding:12px 14px; background:var(--surface)}
-.pv h3{font-size:12.5px; font-weight:800; display:flex; align-items:center; gap:6px; margin-bottom:7px}
-.pv h3 em{font-style:normal; font-size:10px; font-weight:800; padding:1px 6px; border-radius:999px}
-.pv.real h3 em{background:var(--emerald-soft); color:#0b6d54}
-.pv.ex h3 em{background:var(--amber-soft); color:#8a5a0e}
-.pv ul{margin:0; padding-left:16px; display:flex; flex-direction:column; gap:4px; font-size:11.5px; color:var(--muted); font-weight:600; line-height:1.45}
+/* 출처·방법론 */
+#srcGrid{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px}
+.pv{border:1px solid var(--line); border-radius:12px; padding:12px 14px; background:var(--surface); min-width:0}
+.pv h3{font-size:12.5px; font-weight:800; display:flex; align-items:center; gap:6px; margin-bottom:7px; flex-wrap:wrap}
+.pv ul{margin:0; padding-left:15px; display:flex; flex-direction:column; gap:5px; font-size:11px; color:#33465c; font-weight:600; line-height:1.5}
 .pv li b{color:var(--ink); font-weight:800}
-.pv.real ul{color:#33465c}
-
-#pageFoot{margin-top:18px; display:flex; flex-wrap:wrap; gap:6px 16px; justify-content:space-between; align-items:center; font-size:11px; color:var(--faint); font-weight:700; padding:0 2px}
+.pv li a{word-break:break-all; font-weight:700}
+.pv.real{border-left:3px solid var(--emerald)}
+.pv.mkt{border-left:3px solid var(--accent)}
+.pv.asm{border-left:3px solid #c5861a}
+#aiRow{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:10px; margin-top:12px}
+.ai{border:1px solid var(--line); border-radius:11px; padding:10px 12px; background:#fff; font-size:11px; color:var(--muted); font-weight:600; line-height:1.45}
+.ai b{display:block; color:var(--ink); font-size:12px; font-weight:800; margin-bottom:2px}
+.ai em{font-style:normal; font-size:10px; font-weight:800; color:#4a2fa3; background:#efe9fb; border-radius:999px; padding:1px 6px; margin-left:4px; white-space:nowrap}
+#pageFoot{margin-top:16px; display:flex; flex-wrap:wrap; gap:6px 16px; justify-content:space-between; align-items:center; font-size:11px; color:var(--faint); font-weight:700; padding:0 2px}
 #pageFoot b{color:var(--muted)}
 
 /* 토스트 */
-#toast{position:fixed; left:50%; bottom:26px; transform:translateX(-50%); z-index:80; background:var(--navy); color:#fff; font-size:12.5px; font-weight:800; padding:9px 16px; border-radius:999px; box-shadow:0 18px 40px -18px rgba(15,41,66,.8)}
+#toast{position:fixed; left:50%; bottom:26px; transform:translateX(-50%); z-index:80; background:var(--navy); color:#fff; font-size:12.5px; font-weight:800; padding:9px 16px; border-radius:999px; box-shadow:0 18px 40px -18px rgba(15,41,66,.8); white-space:nowrap}
 
 /* 모달 */
-.modal{position:fixed; inset:0; z-index:60; display:flex; align-items:flex-start; justify-content:center; padding:26px 16px}
-.modal-back{position:absolute; inset:0; background:rgba(15,29,46,.48)}
-.modal-wrap{position:relative; width:min(860px,100%); max-height:calc(100vh - 52px); display:flex; flex-direction:column; gap:10px}
+.modal{position:fixed; inset:0; z-index:60; display:flex; align-items:flex-start; justify-content:center; padding:22px 16px}
+.modal-back{position:absolute; inset:0; background:rgba(15,29,46,.5)}
+.modal-wrap{position:relative; width:min(900px,100%); max-height:calc(100vh - 44px); display:flex; flex-direction:column; gap:8px}
 .rep-actions{display:flex; align-items:center; justify-content:flex-end; gap:6px; flex-wrap:wrap}
 .rep-actions .tb-btn{height:34px}
 .rep-actions .tb-btn.primary{background:var(--navy); border-color:var(--navy)}
-.rep-sheet{background:#fff; border-radius:14px; box-shadow:0 30px 70px -30px rgba(15,41,66,.7); padding:22px 24px 18px; overflow:auto; color:var(--ink)}
-.rep-head{display:flex; align-items:flex-start; justify-content:space-between; gap:12px; border-bottom:2px solid var(--navy); padding-bottom:10px}
-.rep-kicker{font-size:10px; font-weight:800; letter-spacing:.12em; color:var(--accent)}
-.rep-head h2{font-size:22px; font-weight:800; letter-spacing:-.03em; margin-top:3px}
-.rep-date{font-size:11px; font-weight:800; color:#8a5a0e; background:var(--amber-soft); border:1px solid #efd9ae; border-radius:999px; padding:3px 9px; white-space:nowrap}
-.rep-scen{margin-top:9px; font-size:12px; font-weight:800; color:var(--navy)}
-.rep-kpis{display:grid; grid-template-columns:repeat(4,1fr); gap:8px; margin-top:10px}
-.rk{border:1px solid var(--line); border-radius:10px; padding:8px 10px; background:var(--surface); min-width:0}
+.rep-sheet{background:#fff; border-radius:14px; box-shadow:0 30px 70px -30px rgba(15,41,66,.7); padding:20px 22px 16px; overflow:auto; color:var(--ink)}
+.rep-head{display:flex; align-items:flex-start; justify-content:space-between; gap:12px; border-bottom:2px solid var(--navy); padding-bottom:9px}
+.rep-kicker{font-size:10px; font-weight:800; letter-spacing:.12em; color:var(--accent-d)}
+.rep-head h2{font-size:21px; font-weight:800; letter-spacing:-.03em; margin-top:2px}
+.rep-date{font-size:10.5px; font-weight:800; color:var(--amber); background:var(--amber-soft); border:1px solid #efd9ae; border-radius:999px; padding:3px 9px; white-space:nowrap}
+.rep-scen{margin-top:8px; font-size:12px; font-weight:800; color:var(--navy)}
+.rep-kpis{display:grid; grid-template-columns:repeat(4,1fr); gap:8px; margin-top:9px}
+.rk{border:1px solid var(--line); border-radius:10px; padding:7px 10px; background:var(--surface); min-width:0}
 .rk.hot{background:var(--navy); color:#eaf3ff; border-color:var(--navy)}
 .rk .l{font-size:10px; font-weight:800; color:var(--muted)}
 .rk.hot .l{color:#a9c0da}
-.rk .v{font-size:19px; font-weight:800; letter-spacing:-.03em; margin-top:1px; white-space:nowrap}
-.rk .s{font-size:10.5px; color:var(--muted); font-weight:700; margin-top:1px; line-height:1.35}
+.rk .v{font-size:18px; font-weight:800; letter-spacing:-.03em; margin-top:1px; white-space:nowrap}
+.rk .s{font-size:10px; color:var(--muted); font-weight:700; margin-top:1px; line-height:1.35}
 .rk.hot .s{color:#b9cbe0}
-.rep-sec{margin-top:12px}
-.rep-sec h3{font-size:11.5px; font-weight:800; color:var(--accent); letter-spacing:.02em; margin-bottom:4px}
-.rep-sec p{font-size:12px; color:#33465c; font-weight:600; line-height:1.55}
+.rep-sec{margin-top:10px}
+.rep-sec h3{font-size:11px; font-weight:800; color:var(--accent-d); letter-spacing:.02em; margin-bottom:3px; display:flex; align-items:center; gap:5px}
+.rep-sec p{font-size:11.5px; color:#26384e; font-weight:600; line-height:1.5}
 .rep-sec p b{color:var(--ink)}
-.rep-tbl{width:100%; border-collapse:collapse; font-size:11.5px}
-.rep-tbl th{text-align:left; font-size:10px; color:var(--faint); font-weight:800; padding:4px 6px; border-bottom:1px solid var(--line)}
-.rep-tbl td{padding:5px 6px; border-bottom:1px dashed var(--line); font-weight:700; color:#33465c}
+.rep-tbl{width:100%; border-collapse:collapse; font-size:11px}
+.rep-tbl th{text-align:left; font-size:9.5px; color:var(--faint); font-weight:800; padding:3px 5px; border-bottom:1px solid var(--line)}
+.rep-tbl td{padding:4px 5px; border-bottom:1px dashed var(--line); font-weight:700; color:#26384e}
 .rep-tbl td.r{text-align:right; white-space:nowrap}
 .rep-tbl td b{color:var(--ink)}
-.rep-tbl tr.top td{background:#fdf1ef}
+.rep-tbl tr.top td{background:#fdf3f2}
 .rep-tbl tr.top td:first-child{color:var(--red)}
-.rep-ol{margin:0; padding-left:18px; display:flex; flex-direction:column; gap:3px; font-size:11.5px; font-weight:700; color:#33465c}
+.rep-ol{margin:0; padding-left:17px; display:flex; flex-direction:column; gap:2px; font-size:11px; font-weight:700; color:#26384e}
 .rep-ol b{color:var(--ink)}
 .rep-ol small{color:var(--muted); font-weight:700; margin-left:5px}
-.rep-chks{display:grid; grid-template-columns:1fr 1fr; gap:3px 14px; font-size:11px; font-weight:700; color:#33465c}
+.rep-chks{display:grid; grid-template-columns:1fr 1fr; gap:2px 14px; font-size:10.5px; font-weight:700; color:#26384e}
 .rep-chks span{display:flex; gap:5px; align-items:baseline}
-.rep-chks em{font-style:normal; font-weight:800; font-size:10px; padding:0 5px; border-radius:999px; white-space:nowrap}
-.rep-chks em.done{background:var(--emerald-soft); color:#0b6d54}
-.rep-chks em.wip{background:var(--amber-soft); color:#9a6410}
-.rep-chks em.todo{background:#eef2f6; color:#6d7d90}
-.rep-foot{margin-top:14px; padding-top:9px; border-top:1px solid var(--line); font-size:10.5px; color:var(--muted); font-weight:600; line-height:1.5}
-.m-close{position:absolute; top:-12px; right:-8px; width:30px; height:30px; border-radius:50%; border:1px solid var(--line); background:#fff; font-size:16px; font-weight:700; cursor:pointer; box-shadow:var(--shadow-sm); display:none}
+.rep-chks em{font-style:normal; font-weight:800; font-size:9.5px; padding:0 5px; border-radius:999px; white-space:nowrap}
+.rep-chks em.done{background:var(--emerald-soft); color:var(--emerald)}
+.rep-chks em.wip{background:var(--amber-soft); color:var(--amber)}
+.rep-chks em.todo{background:#eef2f6; color:#4d5f74}
+.rep-foot{margin-top:10px; padding-top:7px; border-top:1px solid var(--line); font-size:9.5px; color:var(--muted); font-weight:600; line-height:1.5}
 
 /* ───────── 반응형 ───────── */
-@media (max-width:1100px){
-  #optGrid{grid-template-columns:repeat(3,minmax(0,1fr))}
-  #top5Grid{grid-template-columns:repeat(3,minmax(0,1fr))}
-  #neverGrid{grid-template-columns:repeat(3,minmax(0,1fr))}
-  #kpis{grid-template-columns:1fr 1fr}
+@media (max-width:1120px){
+  #kpis{grid-template-columns:repeat(3,minmax(0,1fr))}
+  #levGrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  #pbGrid{grid-template-columns:repeat(3,minmax(0,1fr))}
+  #aiRow{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .gh{display:none}
+  .grow{grid-template-columns:minmax(0,1.3fr) 110px minmax(120px,1.4fr) 112px; grid-template-areas:"name ours bar bench" "name delta verdict opp"; row-gap:5px}
+  .g-name{grid-area:name} .g-ours{grid-area:ours} .g-bar{grid-area:bar} .g-bench{grid-area:bench}
+  .g-delta{grid-area:delta; text-align:left} .g-verdict{grid-area:verdict; text-align:right} .g-opp{grid-area:opp}
 }
-@media (max-width:900px){
-  #topbar{height:auto; padding:8px 12px; grid-template-columns:auto auto; row-gap:8px}
+@media (max-width:920px){
+  #topbar{min-height:auto; padding:8px 12px; grid-template-columns:auto auto; row-gap:8px}
   .scen-tabs{grid-column:1/-1; grid-row:2; justify-self:stretch; justify-content:flex-start}
-  #hero{grid-template-columns:1fr; gap:16px; align-items:start}
-  .frow{grid-template-columns:30px minmax(0,1fr) 96px 108px; grid-template-areas:"num name cnt leak" ". rate rate rate" ". cause cause cause"; row-gap:6px}
+  #hero{grid-template-columns:1fr; gap:14px; align-items:start}
+  .frow{grid-template-columns:30px minmax(0,1fr) 88px 104px; grid-template-areas:"num name cnt leak" ". rate rate rate" ". cause cause cause"; row-gap:6px}
   .frow.head{display:none}
   .f-num{grid-area:num} .f-name{grid-area:name} .f-cnt{grid-area:cnt} .f-leak{grid-area:leak}
   .f-rate{grid-area:rate} .f-cause{grid-area:cause}
   #checkList{grid-template-columns:1fr}
-  #provGrid{grid-template-columns:1fr}
+  #srcGrid{grid-template-columns:1fr}
+  .res-two{grid-template-columns:1fr}
+  .res-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
   .rep-kpis{grid-template-columns:1fr 1fr}
 }
-@media (max-width:640px){
-  #page{padding:14px 12px 44px}
+@media (max-width:680px){
+  #page{padding:13px 12px 44px}
   .brand-n{display:none}
-  .data-tag{font-size:10px; padding:0 7px}
   .tb-btn .tb-t{display:none}
   #kpis{grid-template-columns:1fr 1fr; gap:8px}
-  .kpi{padding:11px 12px 12px}
-  .k-lab{flex-wrap:wrap; gap:3px}
-  .kpi.hero .k-pill{margin-left:0}
-  #optGrid,#top5Grid,#neverGrid{grid-template-columns:1fr}
-  .ss-row{grid-template-columns:96px 1fr 78px 78px; }
-  .ss-row .ss-d{display:none}
-  .ss-row.hd span:nth-child(4){display:none}
-  .sl-row{grid-template-columns:76px 1fr 96px}
-  .sec-head{padding:13px 14px 10px}
+  .kpi{padding:10px 11px 11px}
+  .kpi.hero{grid-column:1/-1}
+  #levGrid,#pbGrid{grid-template-columns:1fr}
+  #aiRow{grid-template-columns:1fr}
+  .mini{grid-template-columns:1fr 1fr}
+  .sl-row{grid-template-columns:84px 1fr 92px}
+  .sec-head{padding:12px 14px 10px}
   .sec-body{padding:12px 14px 14px}
-  .modal{padding:10px 8px}
-  .rep-sheet{padding:16px 14px 14px}
+  .sec-foot{padding:9px 14px 11px}
+  .grow{grid-template-columns:1fr 1fr; grid-template-areas:"name name" "ours bench" "bar bar" "delta verdict" "opp opp"}
+  .g-ours{text-align:left} .g-bench{text-align:right} .g-delta{text-align:left} .g-verdict{text-align:right} .g-opp{text-align:left}
+  .res-grid{grid-template-columns:1fr 1fr}
+  .res .rv{font-size:20px}
+  .lb{grid-template-columns:88px 1fr 84px}
+  .ba{grid-template-columns:64px 1fr 12px 1fr 74px; font-size:10.5px}
+  .mg-row{grid-template-columns:1fr auto; }
+  .mg-row input{grid-column:1/-1; grid-row:2}
+  .modal{padding:8px 6px}
+  .rep-sheet{padding:14px 12px 12px}
   .rep-chks{grid-template-columns:1fr}
   .rep-actions{justify-content:center}
+  .itbl{font-size:11px}
+  .itbl th, .itbl td{padding:6px 4px}
 }
 
 @media print{
-  body{background:#fff}
+  body{background:#fff; font-size:10px}
   body > *:not(#reportModal){display:none !important}
   #reportModal{position:static; padding:0; display:block}
-  .modal-back,.rep-actions,.m-close{display:none !important}
+  .modal-back,.rep-actions{display:none !important}
   .modal-wrap{width:100%; max-height:none; display:block}
   .rep-sheet{box-shadow:none; border-radius:0; overflow:visible; padding:0}
-  @page{margin:10mm}
+  .rep-head h2{font-size:17px}
+  .rep-kpis{margin-top:6px}
+  .rk .v{font-size:14px}
+  .rep-sec{margin-top:6px}
+  .rep-sec p{font-size:9.5px; line-height:1.4}
+  .rep-tbl{font-size:9px}
+  .rep-tbl td{padding:2px 4px}
+  .rep-tbl th{padding:2px 4px}
+  .rep-ol{font-size:9px}
+  .rep-chks{font-size:9px}
+  .rep-foot{font-size:8px; margin-top:6px}
+  @page{margin:8mm}
 }
 </style>
 </head>
@@ -369,17 +482,16 @@ input[type=range]:focus-visible{outline:2px solid #9cc0f5; outline-offset:2px; b
     <span class="brand-ic" aria-hidden="true">
       <svg width="16" height="16" viewBox="0 0 18 18" fill="none"><rect x="1.5" y="1.5" width="15" height="15" rx="2" stroke="currentColor" stroke-width="1.7"/><path d="M5 12.5l3-3 2.2 2 2.8-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
     </span>
-    <span class="brand-t"><b>DIGO AI</b><span class="brand-dot">·</span><span class="brand-n">커머스 누수 진단</span></span>
+    <span class="brand-t"><b>DIGO AI</b><span class="brand-dot">·</span><span class="brand-n">퍼포먼스 누수 진단</span><span class="brand-v">v2</span></span>
   </div>
 
   <div class="scen-tabs" id="scenTabs" role="tablist" aria-label="시나리오 전환">
-    <button type="button" role="tab" data-s="s1" aria-selected="true">손맨삭스<small>자사몰 기준 시나리오</small></button>
-    <button type="button" role="tab" data-s="s2" aria-selected="false">디고 리뷰어 모집<small>CPA 시나리오</small></button>
-    <button type="button" role="tab" data-s="s3" aria-selected="false">신규 광고주 제안<small>월 광고비 1,000만 원 예시</small></button>
+    <button type="button" role="tab" data-s="s1" aria-selected="true">손맨삭스 자사몰<small>실측 · 12/24~26</small></button>
+    <button type="button" role="tab" data-s="s2" aria-selected="false">디고 리뷰어 모집<small>실측 · 메타 30일</small></button>
+    <button type="button" role="tab" data-s="s3" aria-selected="false">신규 광고주 제안<small>시장 · 업종별 2026</small></button>
   </div>
 
   <div class="tb-right">
-    <span class="data-tag" title="이 화면의 유입·전환율·누수액·회수기간은 모두 예시 시나리오 데이터입니다. 실측·운영 기준은 페이지 하단에 출처와 함께 분리 표기."><i></i>예시 시나리오 데이터</span>
     <button type="button" id="reportBtn" class="tb-btn primary">
       <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5h12v17H6zM9 8h6M9 12h6M9 16h4"/></svg>
       <span class="tb-t">1장 리포트</span>
@@ -395,133 +507,216 @@ input[type=range]:focus-visible{outline:2px solid #9cc0f5; outline-offset:2px; b
 
   <section id="hero">
     <div class="hero-copy">
-      <span class="kicker">DIGO AI COMMERCE · LEAK DIAGNOSIS</span>
-      <h1 id="heroTitle">새는 돈을 먼저 보여줍니다</h1>
+      <span class="kicker">DIGO AI · PERFORMANCE LEAK DIAGNOSIS v2</span>
+      <h1 id="heroTitle">—</h1>
       <p id="heroSub"></p>
       <div class="hero-meta">
         <span class="sc-chip" id="scChip"></span>
         <span class="sc-note" id="scNote"></span>
       </div>
+      <div class="hero-legend">
+        <span class="lg"><span class="src src-real">실측</span>내부 검증 데이터 (2026-12-24~27)</span>
+        <span class="lg"><span class="src src-mkt">시장</span>2026 외부 리포트 중앙값</span>
+        <span class="lg"><span class="src src-asm">가정</span>시뮬레이션 추정치</span>
+      </div>
     </div>
 
-    <div class="inputs-card" aria-label="시나리오 입력">
-      <div class="ic-head"><b>시나리오 입력</b><span>슬라이더를 움직이면 즉시 재계산</span></div>
-      <div class="sl-row">
-        <label class="sl-lab" for="inM" id="labM">월 광고비</label>
-        <input type="range" id="inM" min="500000" max="10000000" step="100000" value="3000000" aria-label="월 광고비">
-        <div class="sl-val" id="valM"></div>
+    <div class="inputs-card" aria-label="기준 데이터 컨트롤">
+      <!-- ① 손맨삭스: 기준 기간 -->
+      <div class="ctl" id="ctlS1">
+        <div class="ic-head"><b>기준 기간</b><span>실측 · 클릭 시 KPI · 퍼널 · 격차 즉시 교체</span></div>
+        <div class="fchips" id="periodChips" role="group" aria-label="기준 기간">
+          <button type="button" data-p="p1225" class="on">12/25 확정</button>
+          <button type="button" data-p="p1224">12/24 확정</button>
+          <button type="button" data-p="p1226">12/26 시점</button>
+          <button type="button" data-p="p3d">3일 평균</button>
+        </div>
+        <div class="mini" id="periodMini"></div>
+        <div class="ctl-note" id="periodNote"></div>
       </div>
-      <div class="sl-row">
-        <label class="sl-lab" for="inA" id="labA">현재 객단가</label>
-        <input type="range" id="inA" min="9900" max="59900" step="100" value="24900" aria-label="객단가">
-        <div class="sl-val" id="valA"></div>
+      <!-- ② 디고 리뷰어 모집 -->
+      <div class="ctl" id="ctlS2" hidden>
+        <div class="ic-head"><b>메타 52574685501207 · 30일</b><span>실측 · 2026-11-27~12-26</span></div>
+        <div class="mini" id="s2Mini"></div>
+        <div class="ctl-note">12/24~25 이틀: 1,033노출 · 40클릭 · ₩17,446 · 랜딩 31 · <b>등록 0명</b> → 2026-12-25 23:54 KST <b>OFF</b>. 3일 연속 신규 승인 0명.</div>
       </div>
-      <div class="sl-row">
-        <label class="sl-lab" for="inR" id="labR">현재 ROAS</label>
-        <input type="range" id="inR" min="0.6" max="2.6" step="0.05" value="1.75" aria-label="현재 ROAS">
-        <div class="sl-val" id="valR"></div>
+      <!-- ③ 신규 광고주: 업종 선택 -->
+      <div class="ctl" id="ctlS3" hidden>
+        <div class="ic-head"><b>업종 선택</b><span>시장 · Datarize 2026 업종별 자사몰 인덱스</span></div>
+        <div class="fchips" id="indChips" role="group" aria-label="업종 선택">
+          <button type="button" data-ind="fashion" class="on">패션의류</button>
+          <button type="button" data-ind="beauty">뷰티</button>
+          <button type="button" data-ind="health">생활건강</button>
+          <button type="button" data-ind="food">식품</button>
+        </div>
+        <div class="sl-row">
+          <label class="sl-lab" for="inSpend">월 광고비</label>
+          <input type="range" id="inSpend" min="1000000" max="50000000" step="500000" value="10000000" aria-label="월 광고비">
+          <div class="sl-val" id="valSpend">—</div>
+        </div>
+        <div class="sl-row">
+          <label class="sl-lab" for="inCpc">가정 CPC</label>
+          <input type="range" id="inCpc" min="300" max="1500" step="10" value="650" aria-label="가정 CPC">
+          <div class="sl-val" id="valCpc">—</div>
+        </div>
+        <div class="mini" id="indMini"></div>
+        <div class="ctl-note" id="indNote"></div>
       </div>
-      <div class="ic-derived" id="derived"></div>
     </div>
   </section>
 
-  <section id="kpis" aria-label="핵심 지표">
-    <div class="kpi hero" id="kpiLeak">
-      <div class="k-lab">1순위 누수 구간 <span class="k-pill" id="kLeakStage"></span></div>
-      <div class="k-val" id="kLeakVal">—</div>
-      <div class="k-sub" id="kLeakSub">—</div>
+  <section id="kpis" aria-label="핵심 지표"></section>
+
+  <!-- ① 격차 매트릭스 -->
+  <section class="sec" id="gap">
+    <div class="sec-head">
+      <div class="sec-t">
+        <span class="sec-k">STEP 1 · REAL vs 2026 MARKET GAP</span>
+        <span class="sec-h" id="gapTitle">내부 실측 vs 2026 시장 격차 매트릭스</span>
+        <span class="sec-d" id="gapDesc"></span>
+      </div>
+      <div class="sec-side"><span class="src src-real">실측</span><span class="src src-mkt">시장</span><span class="src src-asm">가정</span></div>
     </div>
-    <div class="kpi">
-      <div class="k-lab">개선 후 추가 매출 (월)</div>
-      <div class="k-val" id="kAddVal">—</div>
-      <div class="k-sub" id="kAddSub">—</div>
+    <div class="sec-body">
+      <div class="gh" id="gapHead" aria-hidden="true">
+        <span>지표</span><span>우리 (실측)</span><span>막대 — 실측 vs 벤치마크 (세로선)</span><span>벤치마크</span><span>격차</span><span>판정</span><span>월 기회액 (가정)</span>
+      </div>
+      <div id="gapRows"></div>
     </div>
-    <div class="kpi">
-      <div class="k-lab">예상 ROAS</div>
-      <div class="k-val" id="kRoasVal">—</div>
-      <div class="k-sub" id="kRoasSub">—</div>
-    </div>
-    <div class="kpi">
-      <div class="k-lab">회수기간</div>
-      <div class="k-val" id="kPayVal">—</div>
-      <div class="k-sub" id="kPaySub">—</div>
-    </div>
+    <div class="sec-foot" id="gapFoot"></div>
   </section>
 
-  <!-- ① 5단계 퍼널 -->
+  <!-- ② 퍼널 -->
   <section class="sec" id="funnel">
     <div class="sec-head">
       <div class="sec-t">
-        <span class="sec-k">STEP 1 · WHERE MONEY LEAKS</span>
-        <span class="sec-h">5단계 퍼널 누수 — 어디서 돈이 새는가</span>
-        <span class="sec-d">단계별 전환율을 벤치마크(예시)와 비교해 가장 크게 새는 1순위 구간을 자동 강조합니다.</span>
+        <span class="sec-k">STEP 2 · FUNNEL — WHERE MONEY LEAKS</span>
+        <span class="sec-h" id="funTitle">단계별 퍼널 — 어디서 새는가</span>
+        <span class="sec-d" id="funDesc"></span>
       </div>
-      <div class="sec-side"><span class="data-tag" title="전환율·벤치마크·누수 금액은 예시 시나리오 데이터입니다."><i></i>예시 시나리오 데이터</span></div>
+      <div class="sec-side" id="funSide"><span class="src src-real">실측</span><span class="src src-mkt">시장</span><span class="src src-asm">가정</span></div>
     </div>
     <div class="sec-body">
-      <div class="frow head" aria-hidden="true">
-        <div></div><div>단계</div><div style="text-align:right">잔존 수</div><div>이전 단계 → 전환율 (막대=현행, 세로선=벤치마크)</div><div style="text-align:right">월 누수 추정</div><div>원인 1줄</div>
+      <div class="flow" id="flowStrip" aria-label="광고 → 자사몰 연결"></div>
+      <div id="funHead" class="frow head" aria-hidden="true">
+        <div></div><div>단계</div><div style="text-align:right">잔존 수</div><div>이전 단계 → 전환율 (막대=현행, 세로선=시장)</div><div style="text-align:right">월 누수 추정 <span class="src src-asm">가정</span></div><div>원인 1줄</div>
       </div>
       <div id="funnelRows"></div>
     </div>
-    <div class="sec-foot" id="funnelFoot"></div>
+    <div class="sec-foot" id="funFoot"></div>
   </section>
 
-  <!-- ② 개선안 5종 시뮬레이션 -->
-  <section class="sec" id="sim">
+  <!-- ③ 레버 시뮬레이터 -->
+  <section class="sec" id="levers">
     <div class="sec-head">
       <div class="sec-t">
-        <span class="sec-k">STEP 2 · 5 OPTIONS SIMULATION</span>
-        <span class="sec-h">개선안 5종 시뮬레이션 — 클릭 즉시 재계산</span>
-        <span class="sec-d">현행 유지 → 카피 정비 → 리뷰어 투입 → 승인 리뷰 기반 시각 소재 교체 → 풀패키지. 선택한 안으로 KPI·TOP 5·리포트가 갱신됩니다.</span>
+        <span class="sec-k">STEP 3 · LEVER SIMULATOR</span>
+        <span class="sec-h">고임팩트 성과 레버 4종 시뮬레이터 — 켜고 · 끄고 · 조합해서 계산</span>
+        <span class="sec-d" id="levDesc"></span>
       </div>
-      <div class="sec-side"><span class="data-tag" title="개선 효과 배수·도입 비용은 예시 시나리오 가정치입니다."><i></i>예시 시나리오 데이터</span></div>
+      <div class="sec-side"><span class="src src-real">실측</span><span class="src src-mkt">시장</span><span class="src src-asm">가정</span></div>
     </div>
     <div class="sec-body">
-      <div id="optGrid" role="radiogroup" aria-label="개선안 5종"></div>
-      <div id="simSummary"></div>
+      <div id="levGrid">
+        <div class="lev" data-l="1" id="lev1">
+          <div class="lev-head">
+            <label class="sw" title="레버 켜기/끄기"><input type="checkbox" id="lv1"><i></i><span>적용</span></label>
+            <span class="lev-no">L1</span>
+            <b class="lev-name" id="l1Name"></b>
+          </div>
+          <div class="lev-tags" id="l1Tags"></div>
+          <p class="lev-desc" id="l1Desc"></p>
+          <div class="lev-ctl"><div class="l1-line" id="l1Ctl"></div></div>
+          <div class="lev-out"><span>월 기여 <b id="l1Out">—</b></span><span class="src src-asm">가정</span></div>
+        </div>
+        <div class="lev" data-l="2" id="lev2">
+          <div class="lev-head">
+            <label class="sw" title="레버 켜기/끄기"><input type="checkbox" id="lv2"><i></i><span>적용</span></label>
+            <span class="lev-no">L2</span>
+            <b class="lev-name" id="l2Name"></b>
+          </div>
+          <div class="lev-tags" id="l2Tags"></div>
+          <p class="lev-desc" id="l2Desc"></p>
+          <div class="lev-ctl">
+            <div class="sl-head"><span id="l2Slab">목표 객단가</span><b id="l2Sval">—</b></div>
+            <input type="range" id="inAov" min="14400" max="49000" step="100" value="24000" aria-label="목표 객단가">
+            <div class="sl-min"><span id="l2Min">—</span><span id="l2Max">—</span></div>
+          </div>
+          <div class="lev-out"><span>월 기여 <b id="l2Out">—</b></span><span class="src src-asm">가정</span></div>
+        </div>
+        <div class="lev" data-l="3" id="lev3">
+          <div class="lev-head">
+            <label class="sw" title="레버 켜기/끄기"><input type="checkbox" id="lv3"><i></i><span>적용</span></label>
+            <span class="lev-no">L3</span>
+            <b class="lev-name" id="l3Name"></b>
+          </div>
+          <div class="lev-tags" id="l3Tags"></div>
+          <p class="lev-desc" id="l3Desc"></p>
+          <div class="lev-ctl">
+            <div class="fchips sm" id="l3Mode" role="group" aria-label="시각 UGC 배수">
+              <button type="button" data-m="cons">보수 +45.7%</button>
+              <button type="button" data-m="mid" class="on">중립 +91.4%</button>
+              <button type="button" data-m="opt">낙관 +119.1%</button>
+            </div>
+            <div class="ctl-note" id="l3Note"></div>
+          </div>
+          <div class="lev-out"><span>월 기여 <b id="l3Out">—</b></span><span class="src src-asm">가정</span></div>
+        </div>
+        <div class="lev" data-l="4" id="lev4">
+          <div class="lev-head">
+            <label class="sw" title="레버 켜기/끄기"><input type="checkbox" id="lv4"><i></i><span>적용</span></label>
+            <span class="lev-no">L4</span>
+            <b class="lev-name" id="l4Name"></b>
+          </div>
+          <div class="lev-tags" id="l4Tags"></div>
+          <p class="lev-desc" id="l4Desc"></p>
+          <div class="lev-ctl"><div class="l1-line" id="l4Ctl"></div></div>
+          <div class="lev-out"><span>월 기여 <b id="l4Out">—</b></span><span class="src src-asm">가정</span></div>
+        </div>
+      </div>
+
+      <div id="levRes">
+        <div class="res-grid" id="resCards"></div>
+        <div class="res-two">
+          <div class="res-box">
+            <div class="res-h">레버별 월 기여 (가정) <span class="src src-asm">가정</span></div>
+            <div id="levBars"></div>
+          </div>
+          <div class="res-box">
+            <div class="res-h">현행 → 레버 조합 후 <span class="src src-asm">가정</span></div>
+            <div id="baWrap"></div>
+          </div>
+        </div>
+        <div class="mg-row">
+          <label for="inMargin">BEP 계산 가정 · 기여이익률</label>
+          <input type="range" id="inMargin" min="20" max="60" step="1" value="40" aria-label="기여이익률">
+          <b id="mgVal">40%</b>
+        </div>
+      </div>
     </div>
-    <div class="sec-foot" id="simFoot"></div>
+    <div class="sec-foot" id="levFoot"></div>
   </section>
 
-  <!-- ③ 우선순위 TOP 5 -->
-  <section class="sec" id="top5">
+  <!-- ④ 플레이북 -->
+  <section class="sec" id="playbook">
     <div class="sec-head">
       <div class="sec-t">
-        <span class="sec-k">STEP 3 · PRIORITY TOP 5</span>
-        <span class="sec-h">우선순위 TOP 5 — 지금 바로 손댈 순서</span>
-        <span class="sec-d" id="top5Desc">선택한 개선안을 적용한 뒤 남은 누수를 큰 순서로 정렬합니다.</span>
+        <span class="sec-k">STEP 4 · THIS WEEK PLAYBOOK</span>
+        <span class="sec-h">이번 주 실행 A/B 플레이북 TOP 5</span>
+        <span class="sec-d" id="pbDesc">실행 오너 · 예상 임팩트 · 성공 KPI · 중단(롤백) 기준까지 — 바로 배정할 수 있게.</span>
       </div>
+      <div class="sec-side"><span class="src src-real">실측</span><span class="src src-mkt">시장</span><span class="src src-asm">가정</span></div>
     </div>
-    <div class="sec-body"><div id="top5Grid"></div></div>
+    <div class="sec-body"><div id="pbGrid"></div></div>
   </section>
 
-  <!-- ④ 하지 않는 것 -->
-  <section class="sec" id="never">
-    <div class="sec-head">
-      <div class="sec-t">
-        <span class="sec-k">BOUNDARY</span>
-        <span class="sec-h">하지 않는 것 — 이 진단이 넘지 않는 선</span>
-      </div>
-    </div>
-    <div class="sec-body">
-      <div id="neverGrid">
-        <div class="nv"><i>✕</i><div><b>허위·조작 리뷰</b>대가성 미표기 후기, 사입한 리뷰, 수정·삭제 요구 없음</div></div>
-        <div class="nv"><i>✕</i><div><b>무단 가격 인하</b>기존 연계 상품은 가격 유지 원칙 — 할인은 사전 합의된 세트만</div></div>
-        <div class="nv"><i>✕</i><div><b>검증 없는 예산 증액</b>성과가 없으면 늘리지 않고 즉시 OFF</div></div>
-        <div class="nv"><i>✕</i><div><b>실측으로 포장</b>모든 시뮬레이션 수치는 '예시 시나리오 데이터'로 표기</div></div>
-        <div class="nv"><i>✕</i><div><b>개인정보 노출</b>공개 데모에 실명·전화·주소·주문번호·결제 정보 없음</div></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ⑤ 실행 준비 체크리스트 6종 -->
+  <!-- ⑤ 체크리스트 -->
   <section class="sec" id="check">
     <div class="sec-head">
       <div class="sec-t">
-        <span class="sec-k">STEP 4 · READY CHECKLIST</span>
+        <span class="sec-k">STEP 5 · READY CHECKLIST</span>
         <span class="sec-h">실행 준비 체크리스트 6종</span>
-        <span class="sec-d">항목을 누르면 준비됨 → 점검 중 → 미착수 순으로 상태가 바뀝니다. 필터로 미착수만 모아 볼 수 있습니다.</span>
+        <span class="sec-d">항목을 누르면 준비됨 → 점검 중 → 미착수 순으로 상태가 바뀝니다.</span>
       </div>
       <div class="sec-side"><div class="fchips" id="chkChips" role="group" aria-label="체크리스트 필터">
         <button type="button" data-f="all" class="on">전체</button>
@@ -534,42 +729,65 @@ input[type=range]:focus-visible{outline:2px solid #9cc0f5; outline-offset:2px; b
     <div class="sec-foot" id="chkFoot"></div>
   </section>
 
-  <!-- ⑥ 실측 vs 예시 -->
-  <section class="sec" id="prov">
+  <!-- ⑥ 출처·방법론 -->
+  <section class="sec" id="src">
     <div class="sec-head">
       <div class="sec-t">
-        <span class="sec-k">DATA POLICY</span>
-        <span class="sec-h">실측·운영 기준과 예시 시나리오 데이터 분리</span>
+        <span class="sec-k">DATA POLICY · SOURCES</span>
+        <span class="sec-h">실측 · 시장 · 가정 — 출처와 계산식</span>
+        <span class="sec-d">모든 수치는 세 배지 중 하나로 구분합니다. 개인정보(성명·주문번호·연락처·주소)는 0건.</span>
       </div>
     </div>
     <div class="sec-body">
-      <div id="provGrid">
+      <div id="srcGrid">
         <div class="pv real">
-          <h3>실측·운영 기준 <em>출처 있음</em></h3>
+          <h3><span class="src src-real">실측</span> 내부 검증 데이터 (2026-12-24~27)</h3>
           <ul>
-            <li><b>리뷰어 확보 상한 ₩10,000/명</b> — 운영 기준 (2026-12-06)</li>
-            <li><b>승인 외부 리뷰 33건 · 카드뉴스 1건 · 숏폼 0건</b> — 2026-12-25 실측 (QA #22)</li>
-            <li><b>#협찬 1단어</b> + 매체별 위치 요건 — 2026-12-21 기준 (공정위 예규 제499호)</li>
-            <li><b>환급은 리뷰 인증 후 영업일 5일</b> · 환급 문구 미사용 — 운영 기준</li>
-            <li><b>cvtr.kr 어필리에이트 링크</b> 추적 — 디고 운영 기준</li>
+            <li><b>손맨삭스 자사몰 + 메타 1864045201594501</b> — 12/24·12/25 확정, 12/26 17:36 KST 시점: 지출·노출·클릭·결제시작·구매·결제완료 대조</li>
+            <li><b>자사몰 퍼널</b> — 방문 → 상세 → 장바구니 → 주문서 → 주문완료 → 실결제 (카페24 애널리틱스)</li>
+            <li><b>최근 30일 자사몰</b> — 주문 46건 ₩592,440 · 실결제 38건 ₩517,555 · 환불 2건 ₩19,905 · 대시보드 입금전 4건 · 배송준비중 6건 · 반품 1건</li>
+            <li><b>쿠팡 윙 (12/19~25)</b> — 방문 12 · 조회 14 · 장바구니 0 · 주문 0 · 매출 ₩0 (광고비 ₩0)</li>
+            <li><b>디고 리뷰어 모집 — 메타 52574685501207 (30일)</b>: 5,123노출 · 207클릭 · CTR 4.04% · CPC ₩496 · 지출 ₩102,679 · 랜딩 154 · 등록 9건 (₩11,409/건)</li>
+            <li><b>누적 외부 리뷰어 CPA</b> ₩113,800 ÷ 21명 = ₩5,419/명 · 주간(12/21~26) ₩46,906 ÷ 5명 = ₩9,381/명</li>
+            <li><b>승인 리뷰어 콘텐츠 33건</b> — 블로그 텍스트 16 · 소셜 텍스트 16 · 카드뉴스 1 · 영상 0 → 시각 UGC 3.0%</li>
+            <li><b>제휴 링크 cvtr.kr</b> 14개 · 클릭 99 · 실측 주문 0건 (QA #14·#15) · 정산 보류 7건 ₩128,980 · 손맨삭스 3개 캠페인 충전 잔액 ₩0 (정산 1일 지연)</li>
           </ul>
         </div>
-        <div class="pv ex">
-          <h3>예시 시나리오 데이터 <em>이 화면의 모든 수치</em></h3>
+        <div class="pv mkt">
+          <h3><span class="src src-mkt">시장</span> 2026 외부 리포트 벤치마크</h3>
           <ul>
-            <li>유입·전환율(CTR · 랜딩 · 장바구니 · 결제), 단계별 벤치마크</li>
-            <li>객단가 · ROAS · CPA · 누수 추정액 · 추가 매출 · ROAS 개선치</li>
-            <li>개선안 5종의 효과 배수 · 도입비 · 월 비용 · 회수기간</li>
-            <li>실제 계정·주문·매출 데이터가 연결되면 같은 화면에서 실측으로 교체됩니다.</li>
+            <li><b>Datarize 2026년 8~10월 업종별 자사몰 인덱스</b> — 패션의류 AOV ₩83,403 · CVR 1.01% · 방문→상세 63.0% · 상세→주문서 10.2% · 주문서→결제 20.3% / 뷰티 ₩49,617 · 2.00% · 80.4% · 12.7% · 34.1% / 생활건강 ₩52,303 · 1.43% · 82.6% · 10.6% · 35.7% / 식품 ₩58,883 · 2.30% · 83.1% · 15.2% · 31.9% / 전체 중앙 CVR 1.80% (카페24 상위 20% 4.2% · 하위 20% 0.7%)<br><a href="https://whitepaper.datarize.ai/whitepaper/industry-ecommerce-index-2026-08-10" target="_blank" rel="noopener">whitepaper.datarize.ai/whitepaper/industry-ecommerce-index-2026-08-10</a></li>
+            <li><b>Datarize 2026 이커머스 CRM 벤치마크 (11개 업종 1.4억 건)</b> — 주문서이탈 캠페인 11개 업종 중 9개 1위. 패션의류 주문서이탈 CVR 7.04%(중앙 ×9.0배) · 장바구니이탈 3.96%(×5.0) / 패션잡화 주문서이탈 4.33%(×7.8배) · 장바구니이탈 2.75%(×5.0)<br><a href="https://whitepaper.datarize.ai/whitepaper/crm-benchmark-2026" target="_blank" rel="noopener">whitepaper.datarize.ai/whitepaper/crm-benchmark-2026</a></li>
+            <li><b>Triple Whale 2026 Meta Ads 벤치마크 (36,532 브랜드)</b> — 의류·액세서리 중앙 CTR 2.56% · CVR 1.49% · ROAS 2.27x · CPM $14.31(+17.3% YoY) · CPA $37.97 (보조: WordStream 2026 패션 트래픽 CTR 1.51% · Ryze 2026 의류 ROAS 2.9x)<br><a href="https://www.triplewhale.com/blog/facebook-ads-benchmarks" target="_blank" rel="noopener">triplewhale.com/blog/facebook-ads-benchmarks</a></li>
+            <li><b>PowerReviews Visual UGC 벤치마크 (2,540만 상품 페이지)</b> — 시각 UGC(포토/영상) 상호작용 시 전환율 +91.4%(3.4% → 6.6%) · 의류·패션 +119.1% · 소비자 80%가 브랜드 이미지보다 실구매자 사진 신뢰 · Z세대 33% / 밀레니얼 21%는 시각 리뷰 없으면 구매 포기<br><a href="https://www.powerreviews.com/visual-ugc/" target="_blank" rel="noopener">powerreviews.com/visual-ugc</a></li>
+            <li><b>운영 기준 (실측)</b> — 리뷰어 확보 상한 ₩10,000/명 · #협찬 1단어(공정위 예규 제499호) · 환급은 리뷰 인증 후 영업일 5일</li>
           </ul>
         </div>
+        <div class="pv asm">
+          <h3><span class="src src-asm">가정</span> 시뮬레이션 계산식 · 한계</h3>
+          <ul>
+            <li><b>월 누수(기회)액</b> = (시장 벤치마크 − 현행 전환율) × 유입 × 잔여 전환율 × AOV × 30일. 행별 단독 적용이며 서로 합산하지 않음</li>
+            <li><b>L1 회수</b> = 미결제·이탈 주문서 × Datarize 주문서이탈 CVR (패션잡화 4.33% 보수값, 패션의류 7.04%). 리뷰어 모집은 랜딩 미등록자에 동일 4.33% 적용</li>
+            <li><b>L2 객단가</b> = 슬라이더 목표 AOV를 전체 주문에 적용(전환율 변화 없음 — 보수적)</li>
+            <li><b>L3 시각 UGC</b> = 보수 +45.7%(+91.4%의 50% 절감·가정) / 중립 +91.4%(전체 상품 페이지 벤치마크) / 낙관 +119.1%(의류·패션)</li>
+            <li><b>L4 귀속 복구</b> = 월 실결제 매출의 3% (리뷰어 모집은 cvtr 99클릭 × 자사몰 CVR 1.8% × ₩14,400 = ₩25,632)</li>
+            <li><b>리뷰어 1명 기대 가치 ₩29,000</b> · <b>기여이익률 40%</b> · <b>레버 도입비·월비용</b>(L1 ₩30만/₩5만 · L2 ₩50만 · L3 ₩60만/₩15만 · L4 ₩20만) · 신규 광고주 CPC ₩650 — 모두 가정치</li>
+            <li><b>회수기간</b> = 도입비 ÷ 일 순이득(추가 매출 − 월 비용) · <b>BEP CPA</b> = AOV × 기여이익률</li>
+          </ul>
+        </div>
+      </div>
+      <div id="aiRow">
+        <div class="ai"><b>PR #443 · AI 커머스<em>연동 구조</em></b>연관어·키워드·상품 순위 데이터로 업종 벤치마크를 보정 — 이 화면의 "시장" 기준선을 광고주 상품 단위로 좁히는 데이터 공급원.</div>
+        <div class="ai"><b>PR #466 · 어필리에이트 인사이트<em>실측 전환</em></b>리뷰어·상품·콘텐츠별 전환 — L4 cvtr.kr 귀속 누락(99클릭 → 0주문)을 실측 주문으로 교체할 원장 후보.</div>
+        <div class="ai"><b>PR #467 · /client 4단계 시각화<em>영업 동선</em></b>1장 리포트를 브랜드 상담 CTA(「무료 누수 진단」)로 연결 — 신규 광고주 제안 시나리오가 그 화면.</div>
+        <div class="ai"><b>PR #476 · QA #22 · QA #14·15<em>게이트</em></b>완성 세일즈 소재 업로드·cvtr 302 검증·환급 전 Pre-Payout Gate — 플레이북 3·5와 체크리스트 ③④⑥의 근거.</div>
       </div>
     </div>
   </section>
 
   <div id="pageFoot">
-    <span><b>DIGO AI · WAPLUS</b> 커머스 누수 진단 데모 — <span id="footState"></span></span>
-    <span>모든 수치는 <b>예시 시나리오 데이터</b> · 외부 리소스 0 · 개인정보 0</span>
+    <span><b>DIGO AI · WAPLUS</b> 퍼포먼스 누수 진단 v2 — <span id="footState"></span></span>
+    <span>실측 · 시장 · 가정 3종 배지 구분 · 외부 리소스 0 · 개인정보 0</span>
   </div>
 </main>
 
@@ -592,135 +810,102 @@ input[type=range]:focus-visible{outline:2px solid #9cc0f5; outline-offset:2px; b
 (function(){
 'use strict';
 
-/* ───────────────────────── 시나리오 데이터 (전부 예시) ───────────────────────── */
-var SCEN = {
-  s1: {
-    id:'s1', short:'손맨삭스 · 자사몰 기준 시나리오', note:'공개 가능한 일반 지표만 사용한 예시 시나리오 · 개인정보 0',
-    title:'손맨삭스 자사몰 — 광고비의 절반이 장바구니 직전에서 샙니다',
-    sub:'노출·클릭·상세·장바구니·결제 5단계에서 어디서 돈이 새는지 먼저 보여주고, 개선안 5종으로 월 추가 매출·ROAS·회수기간을 즉시 비교합니다.',
-    dflt:{ m:3000000, a:24900, r:1.75, opt:3 },
-    m:{lab:'월 광고비', min:500000, max:10000000, step:100000},
-    a:{lab:'현재 객단가', min:9900, max:59900, step:100},
-    r:{lab:'현재 ROAS', min:0.6, max:2.6, step:0.05},
-    cpc:380, base:{ ctr:0.0125, landing:0.66, cart:0.22 },
-    g:[0.0145, 0.72, 0.31, 0.24],
-    stages:[
-      {n:'노출', s:'광고 노출'},
-      {n:'클릭', s:'상품 클릭'},
-      {n:'상세/랜딩', s:'상품 상세 도달'},
-      {n:'신뢰/장바구니', s:'리뷰 확인 후 장바구니'},
-      {n:'결제·재구매', s:'결제 완료 (+재구매)'}
-    ],
-    causes:[
-      '대표 이미지·훅 카피가 첫 3초에 이점을 말하지 못함',
-      '상세 상단에 가격·배송·후기 요약이 없어 바로 이탈',
-      '승인 리뷰 33건 중 시각 콘텐츠 1건(12/25 기준) — 신뢰 근거 부족',
-      '장바구니 방치 — 재구매·쿠폰·간편결제 동선 없음'
-    ],
-    actions:[
-      {t:'훅 카피·대표 이미지 교체 (A/B)', inv:600000, mon:250000, diff:'쉬움'},
-      {t:'상세 상단 신뢰 블록 정비 (가격·배송·후기 요약)', inv:800000, mon:300000, diff:'보통'},
-      {t:'디고 리뷰어 20건 + 승인 리뷰 시각 콘텐츠 투입', inv:500000, mon:550000, diff:'보통'},
-      {t:'장바구니 이탈 쿠폰·재구매 리마인드', inv:300000, mon:150000, diff:'쉬움'},
-      {t:'cvtr.kr 링크 → 직결제 귀속·구매확정 확인', inv:200000, mon:100000, diff:'보통', share:0.04}
-    ],
-    opts:[
-      {id:1, name:'현행 유지', tag:'기준선', tagCls:'', desc:'지금 구조 그대로 — 누수 측정 기준선', inv:0, mon:0, mult:[1,1,1,1], aff:1},
-      {id:2, name:'상세·훅 카피 정비', tag:'1순위 구간 보완', tagCls:'', desc:'상세 상단 훅 카피·신뢰 블록·CTA 정리', inv:500000, mon:350000, mult:[1.06,1.10,1.14,1.05], aff:1},
-      {id:3, name:'디고 리뷰어 10~30건 투입', tag:'추천', tagCls:'rec', desc:'승인 리뷰 20건 확보(상한 ₩10,000/명 기준) — 신뢰·장바구니 보완', inv:300000, mon:200000, mult:[1.00,1.04,1.28,1.12], aff:1},
-      {id:4, name:'승인 리뷰 기반 카드뉴스·10초 숏폼 교체', tag:'QA #22', tagCls:'qa', desc:'승인 리뷰로 카드뉴스 4건 + 10초 숏폼 8건 제작·교체', inv:600000, mon:900000, mult:[1.10,1.08,1.10,1.08], aff:1},
-      {id:5, name:'풀패키지 (리뷰+시각소재+cvtr.kr 어필리에이트)', tag:'', tagCls:'', desc:'2+3+4 통합 + cvtr.kr 어필리에이트 귀속으로 재방문·추가 유입', inv:1200000, mon:1050000, mult:[1.08,1.10,1.26,1.12], aff:1.05}
-    ],
-    chk:['wip','done','wip','wip','done','done'],
-    capNote:null
-  },
-  s2: {
-    id:'s2', short:'디고 리뷰어 모집 · CPA 시나리오', note:'리뷰어 확보 상한 ₩10,000/명(운영 기준) 대비 CPA 예시 · 예시 시나리오 데이터',
-    title:'디고 리뷰어 모집 — 1명 확보 단가, 상한 ₩10,000 위에서 새고 있습니다',
-    sub:'모집 광고 1명 확보 비용을 5단계로 쪼개 보여주고, 신청서 작성 단계의 누수를 줄이는 개선안 5종을 비교합니다. (확보 상한 ₩10,000/명 · 운영 기준)',
-    dflt:{ m:1200000, a:29000, r:1.6, opt:3 },
-    m:{lab:'월 모집 광고비', min:300000, max:5000000, step:50000},
-    a:{lab:'리뷰어 1명 기대 가치', min:15000, max:60000, step:500},
-    r:{lab:'현재 투자 회수 배수', min:0.4, max:3.2, step:0.05},
-    cpc:520, base:{ ctr:0.0095, landing:0.58, cart:0.17 },
-    g:[0.0115, 0.66, 0.24, 0.34],
-    stages:[
-      {n:'노출', s:'모집 광고 노출'},
-      {n:'클릭', s:'모집 페이지 클릭'},
-      {n:'상세/랜딩', s:'리뷰어 안내 페이지'},
-      {n:'신뢰/장바구니', s:'신청서 작성'},
-      {n:'결제·재구매', s:'승인·리뷰 완주'}
-    ],
-    causes:[
-      '모집 크리에이티브가 혜택을 숫자로 보여주지 않음',
-      '리뷰어 안내 페이지에 절차·환급 조건이 흩어져 있음',
-      '환급 기준(리뷰 인증 후 영업일 5일) 사전 안내 부재',
-      '승인 후 리뷰 완주 리마인드 부재'
-    ],
-    actions:[
-      {t:'숫자형 모집 크리에이티브 (혜택 3줄)', inv:400000, mon:250000, diff:'쉬움'},
-      {t:'리뷰어 안내 랜딩 1장 정리', inv:500000, mon:300000, diff:'보통'},
-      {t:'신청서 1페이지 간소화 + 환급 기준 사전 고지', inv:300000, mon:200000, diff:'보통'},
-      {t:'승인→리뷰 완주 리마인드 시퀀스', inv:200000, mon:150000, diff:'쉬움'},
-      {t:'cvtr.kr 링크 발급·귀속 확인 (2차 활용 허용)', inv:200000, mon:100000, diff:'보통', share:0.04}
-    ],
-    opts:[
-      {id:1, name:'현행 유지', tag:'기준선', tagCls:'', desc:'지금 구조 그대로 — 누수 측정 기준선', inv:0, mon:0, mult:[1,1,1,1], aff:1},
-      {id:2, name:'상세·훅 카피 정비', tag:'모집 랜딩', tagCls:'', desc:'리뷰어 안내 1장 정리 — 절차·환급 기준·혜택 3줄', inv:400000, mon:300000, mult:[1.04,1.12,1.20,1.06], aff:1},
-      {id:3, name:'디고 리뷰어 10~30건 투입', tag:'추천', tagCls:'rec', desc:'모집 20건 확보(상한 ₩10,000/명 기준) — 신청서 작성 구간 보완', inv:200000, mon:200000, mult:[1.00,1.03,1.30,1.14], aff:1},
-      {id:4, name:'승인 리뷰 기반 카드뉴스·10초 숏폼 교체', tag:'QA #22', tagCls:'qa', desc:'승인 리뷰로 모집 크리에이티브 교체 — 카드뉴스 4건·10초 숏폼 8건', inv:500000, mon:900000, mult:[1.12,1.06,1.06,1.06], aff:1},
-      {id:5, name:'풀패키지 (리뷰+시각소재+cvtr.kr 어필리에이트)', tag:'', tagCls:'', desc:'2+3+4 통합 + cvtr.kr 어필리에이트 귀속으로 재방문·추가 유입', inv:1000000, mon:1000000, mult:[1.10,1.12,1.28,1.14], aff:1.05}
-    ],
-    chk:['wip','done','wip','wip','done','done'],
-    capNote:10000
-  },
-  s3: {
-    id:'s3', short:'신규 광고주 제안 · 월 광고비 1,000만 원 예시', note:'와플러스 광고대행 표준 예시 · 예시 시나리오 데이터',
-    title:'신규 광고주 제안 — 월 광고비 1,000만 원, 어디서 새는지 1장으로',
-    sub:'와플러스 광고대행 제안용 표준 예시. 월 광고비 1,000만 원 기준 5단계 누수와 개선안 5종, 예상 ROAS·회수기간을 그 자리에서 계산합니다.',
-    dflt:{ m:10000000, a:68000, r:2.1, opt:5 },
-    m:{lab:'월 광고비', min:3000000, max:30000000, step:500000},
-    a:{lab:'현재 객단가', min:19000, max:150000, step:1000},
-    r:{lab:'현재 ROAS', min:0.8, max:3.2, step:0.05},
-    cpc:650, base:{ ctr:0.011, landing:0.61, cart:0.15 },
-    g:[0.0135, 0.70, 0.23, 0.28],
-    stages:[
-      {n:'노출', s:'광고 노출'},
-      {n:'클릭', s:'광고 클릭'},
-      {n:'상세/랜딩', s:'광고주 랜딩·제안서'},
-      {n:'신뢰/장바구니', s:'상담 신청'},
-      {n:'결제·재구매', s:'계약·첫 캠페인'}
-    ],
-    causes:[
-      '업종별 소재 차별점 부재 — CTR 벤치 하회',
-      '랜딩 첫 화면에 성과 근거·포트폴리오 없음',
-      '리뷰·시각 콘텐츠 부족 — 상담 신청 전 이탈',
-      '결제 직전 이탈 — 배송·교환 안내·재구매 동선 없음'
-    ],
-    actions:[
-      {t:'업종별 소재 3종 A/B (뷰티·패션 예시)', inv:1200000, mon:600000, diff:'보통'},
-      {t:'랜딩 첫 화면 성과·포트폴리오 섹션', inv:1800000, mon:800000, diff:'보통'},
-      {t:'리뷰어 30건 + 카드뉴스·10초 숏폼 24건', inv:1500000, mon:1500000, diff:'어려움'},
-      {t:'결제 직전 배송·교환 안내 + 재구매 쿠폰', inv:600000, mon:300000, diff:'쉬움'},
-      {t:'cvtr.kr → 디고 직결제 귀속·구매확정 확인', inv:400000, mon:200000, diff:'보통', share:0.04}
-    ],
-    opts:[
-      {id:1, name:'현행 유지', tag:'기준선', tagCls:'', desc:'지금 구조 그대로 — 누수 측정 기준선', inv:0, mon:0, mult:[1,1,1,1], aff:1},
-      {id:2, name:'상세·훅 카피 정비', tag:'랜딩·카피', tagCls:'', desc:'업종별 랜딩 첫 화면 정비 — 훅 카피·성과 근거·신뢰 블록', inv:2000000, mon:1200000, mult:[1.08,1.12,1.18,1.05], aff:1},
-      {id:3, name:'디고 리뷰어 10~30건 투입', tag:'', tagCls:'', desc:'리뷰어 30건 투입(상한 ₩10,000/명 기준)', inv:500000, mon:300000, mult:[1.00,1.05,1.30,1.14], aff:1},
-      {id:4, name:'승인 리뷰 기반 카드뉴스·10초 숏폼 교체', tag:'QA #22', tagCls:'qa', desc:'카드뉴스 8건 + 10초 숏폼 16건 — 승인 리뷰 기반', inv:1500000, mon:1800000, mult:[1.12,1.08,1.12,1.08], aff:1},
-      {id:5, name:'풀패키지 (리뷰+시각소재+cvtr.kr 어필리에이트)', tag:'추천', tagCls:'rec', desc:'2+3+4 통합 + cvtr.kr 어필리에이트 귀속으로 재방문·추가 유입', inv:3000000, mon:2800000, mult:[1.12,1.12,1.30,1.15], aff:1.05}
-    ],
-    chk:['todo','wip','todo','todo','wip','wip'],
-    capNote:null
-  }
+/* ═══════════════════════ 유틸 ═══════════════════════ */
+var $ = function(id){ return document.getElementById(id); };
+function num(n){ return Math.round(n).toLocaleString('ko-KR'); }
+function fmtN(v){
+  var r = Math.round(v*10)/10;
+  if(Math.abs(r - Math.round(r)) < 1e-9) return num(r);
+  return r.toLocaleString('ko-KR', {minimumFractionDigits:1, maximumFractionDigits:1});
+}
+function won(n){ return '₩' + num(n); }
+function wonShort(v){
+  v = Math.round(v);
+  var s = v < 0 ? '-' : ''; v = Math.abs(v);
+  if(v >= 100000000) return s + '₩' + (v/100000000).toFixed(2).replace(/0+$/,'').replace(/\.$/,'') + '억';
+  if(v >= 1000000) return s + '₩' + (Math.round(v/10000)).toLocaleString('ko-KR') + '만';
+  return s + '₩' + v.toLocaleString('ko-KR');
+}
+function pf(r, d){ return (r*100).toFixed(d === undefined ? 1 : d) + '%'; }
+function sgn(v, d){ var a = Math.abs(v).toFixed(d === undefined ? 1 : d); return (v > 0 ? '+' : (v < 0 ? '−' : '')) + a; }
+function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]; }); }
+function srcBadge(k){ return '<span class="src src-' + k + '">' + ({real:'실측', mkt:'시장', asm:'가정'})[k] + '</span>'; }
+
+/* ═══════════════════════ 데이터 ═══════════════════════ */
+var MKT = {
+  ctr:0.0256, cvr:0.0149, roas:2.27, cpmUsd:14.31, cpaUsd:37.97,
+  ugcAll:0.914, ugcFashion:1.191,
+  dzCvrMedian:0.018, dzTop20:0.042, dzBottom20:0.007,
+  orderAbandonFashion:0.0704, orderAbandonAcc:0.0433, cartAbandonFashion:0.0396, cartAbandonAcc:0.0275,
+  capCpa:10000, ugcGoal:0.30
 };
+
+var IND = {
+  fashion:{key:'fashion', name:'패션의류', aov:83403, cvr:0.0101, pdp:0.630, cart:0.102, pay:0.203, crm:0.0704},
+  beauty:{key:'beauty', name:'뷰티', aov:49617, cvr:0.0200, pdp:0.804, cart:0.127, pay:0.341, crm:null, naver:0.276},
+  health:{key:'health', name:'생활건강', aov:52303, cvr:0.0143, pdp:0.826, cart:0.106, pay:0.357, crm:null},
+  food:{key:'food', name:'식품', aov:58883, cvr:0.0230, pdp:0.831, cart:0.152, pay:0.319, crm:null}
+};
+var IND_KEYS = ['fashion','beauty','health','food'];
+function indAvg(key){
+  var s = 0; for(var i=0;i<IND_KEYS.length;i++) s += IND[IND_KEYS[i]][key];
+  return s / IND_KEYS.length;
+}
+
+var PERIODS = {
+  p1225: {id:'p1225', label:'12/25 확정', note:'2026-12-25 확정 · 12/26 17:34~17:39 KST 조회',
+    spend:26336, imp:2653, reach:2340, clicks:121, payStart:14, metaOrders:3, metaRev:43200,
+    paidOrders:2, paidRev:28800, unpaidOrders:1, unpaidRev:14400,
+    visits:111, pdp:109, cart:10, checkout:8, completed:3, paid:2},
+  p1224: {id:'p1224', label:'12/24 확정', note:'2026-12-24 확정',
+    spend:23541, imp:2371, reach:2149, clicks:99, payStart:16, metaOrders:2, metaRev:28800,
+    paidOrders:3, paidRev:43200, unpaidOrders:0, unpaidRev:0,
+    visits:111, pdp:103, cart:13, checkout:10, completed:3, paid:3},
+  p1226: {id:'p1226', label:'12/26 시점', note:'2026-12-26 17:36 KST 시점 (당일 진행 중)',
+    spend:26644, imp:2489, reach:2357, clicks:96, payStart:20, metaOrders:1, metaRev:14400,
+    paidOrders:1, paidRev:14400, unpaidOrders:1, unpaidRev:14400,
+    visits:104, pdp:101, cart:13, checkout:11, completed:2, paid:1}
+};
+function prepPeriod(p){
+  p.ctr = p.clicks / p.imp;
+  p.metaRoas = p.metaRev / p.spend;
+  p.realRoas = p.paidRev / p.spend;
+  p.cvr = p.paid / p.visits;
+  return p;
+}
+prepPeriod(PERIODS.p1225); prepPeriod(PERIODS.p1224); prepPeriod(PERIODS.p1226);
+(function makeAvg(){
+  var a = PERIODS.p1224, b = PERIODS.p1225, c = PERIODS.p1226;
+  function s(k){ return a[k] + b[k] + c[k]; }
+  var o = {id:'p3d', label:'3일 평균', isAvg:true,
+    note:'12/24~26 3일 합계 ÷ 3 (12/26은 17:36 시점 값) · 3일 합계 지출 ' + won(s('spend')) + ' · 실결제 ' + won(s('paidRev')),
+    spend:s('spend')/3, imp:s('imp')/3, reach:s('reach')/3, clicks:s('clicks')/3, payStart:s('payStart')/3,
+    metaOrders:s('metaOrders')/3, metaRev:s('metaRev')/3,
+    paidOrders:s('paidOrders')/3, paidRev:s('paidRev')/3, unpaidOrders:s('unpaidOrders')/3, unpaidRev:s('unpaidRev')/3,
+    visits:s('visits')/3, pdp:s('pdp')/3, cart:s('cart')/3, checkout:s('checkout')/3, completed:s('completed')/3, paid:s('paid')/3,
+    totals:{spend:s('spend'), paidRev:s('paidRev'), paidOrders:s('paidOrders'), unpaidOrders:s('unpaidOrders'), clicks:s('clicks'), imp:s('imp')}};
+  o.ctr = o.totals.clicks / o.totals.imp;
+  o.metaRoas = o.metaRev / o.spend;
+  o.realRoas = o.paidRev / o.spend;
+  o.cvr = o.paid / o.visits;
+  PERIODS.p3d = o;
+})();
+var PERIOD_KEYS = ['p1225','p1224','p1226','p3d'];
+
+var LEV = {
+  1:{inv:300000, mon:50000},
+  2:{inv:500000, mon:0},
+  3:{inv:600000, mon:150000},
+  4:{inv:200000, mon:0}
+};
+var L3_UPLIFT = {cons:0.457, mid:0.914, opt:1.191};
+var L3_LABEL = {cons:'보수 +45.7%', mid:'중립 +91.4%', opt:'낙관 +119.1%'};
 
 var CHECK_ITEMS = [
   {n:'① 광고→결제 E2E 사전 통과', d:'광고 클릭 → 상품 → 결제 승인까지 실제 1회 왕복 확인'},
-  {n:'② #협찬 공정위 표기 준수', d:'대가성 문구는 #협찬 1단어 + 매체별 위치 요건'},
-  {n:'③ 승인 리뷰 기반 2차 콘텐츠', d:'카드뉴스·릴스(10초 숏폼) — 텍스트 복사본 아님'},
-  {n:'④ cvtr.kr 어필리에이트 귀속 확인', d:'링크 클릭 → 주문 귀속·커미션 원장 확인'},
+  {n:'② #협찬 공정위 표기 준수', d:'대가성 문구는 #협찬 1단어 + 매체별 위치 요건 (공정위 예규 제499호)'},
+  {n:'③ 승인 리뷰 기반 시각 UGC', d:'카드뉴스·10초 숏폼 — 텍스트 복사본 아님 (시각 UGC 3.0% → 30%)'},
+  {n:'④ cvtr.kr 어필리에이트 귀속 확인', d:'링크 클릭 → 주문 귀속·커미션 원장 확인 (클릭 99 → 주문 0)'},
   {n:'⑤ 자사몰/스마트스토어 배송 연동', d:'결제 후 배송 요청·송장 연결까지 끊김 없음'},
   {n:'⑥ 리뷰어 환급 전 게이트 확인', d:'리뷰 인증·2차 활용 허용·환급 문구 제거 확인 후 지급'}
 ];
@@ -728,266 +913,761 @@ var ST_LABEL = { done:'준비됨', wip:'점검 중', todo:'미착수' };
 var ST_ICON = { done:'✓', wip:'…', todo:'·' };
 var ST_NEXT = { done:'wip', wip:'todo', todo:'done' };
 
-/* ───────────────────────── 상태 ───────────────────────── */
-var state = { s:'s1', opt:3, m:0, a:0, r:0, chk:[], filter:'all' };
-var $ = function(id){ return document.getElementById(id); };
+/* ═══════════════════════ 상태 ═══════════════════════ */
+var state = {
+  s:'s1', p:'p1225', ind:'fashion',
+  l:{1:false,2:false,3:false,4:false},
+  aov:null, mode:'mid', margin:40,
+  spend:10000000, cpc:650,
+  chk:['wip','done','wip','wip','done','done'], filter:'all'
+};
 
-/* ───────────────────────── 유틸 ───────────────────────── */
-function won(n){ return '₩' + Math.round(n).toLocaleString('ko-KR'); }
-function wonShort(v){
-  v = Math.round(v);
-  if(v >= 100000000) return '₩' + (v/100000000).toFixed(2).replace(/0+$/,'').replace(/\.$/,'') + '억';
-  if(v >= 10000) return '₩' + Math.round(v/10000).toLocaleString('ko-KR') + '만';
-  return '₩' + v.toLocaleString('ko-KR');
-}
-function wonShortHTML(v){
-  // ₩2,148만 → ₩<span>2,148</span>만 같은 강조 없이 단순 문자열
-  return wonShort(v);
-}
-function num(n){ return Math.round(n).toLocaleString('ko-KR'); }
-function pct(r){ return (r*100).toFixed(r < 0.01 ? 2 : 1) + '%'; }
-function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]; }); }
-function sc(){ return SCEN[state.s]; }
+/* ═══════════════════════ 기준선 · 시뮬레이션 ═══════════════════════ */
+function curPeriod(){ return PERIODS[state.p]; }
+function curInd(){ return IND[state.ind]; }
 
-/* ───────────────────────── 계산 ───────────────────────── */
-function leakArr(scn, rates, counts, A){
-  var out = [0,0,0,0];
-  for(var t=0; t<4; t++){
-    var gap = Math.max(0, scn.g[t] - rates[t]);
-    var down = 1;
-    for(var u=t+1; u<4; u++) down *= rates[u];
-    out[t] = counts[t] * gap * down * A; // 월 누수 추정 매출(원)
+function baseOf(){
+  if(state.s === 's1'){
+    var p = curPeriod();
+    return {
+      kind:'s1', spend:p.spend*30, revenue:p.paidRev*30, orders:p.paidOrders*30,
+      aov:14400, aovMin:14400, aovMax:49000, aovStep:100, aovDflt:24000, aovLabel:'목표 객단가',
+      abandon:(p.checkout - p.paid)*30, r1:MKT.orderAbandonAcc,
+      l4:p.paidRev*30*0.03, cap:null, unit:'건',
+      period: p
+    };
   }
-  return out;
-}
-function calcOption(scn, M, A, R, optId){
-  var clicks = M / scn.cpc;
-  var imp = clicks / scn.base.ctr;
-  var land = clicks * scn.base.landing;
-  var cart = land * scn.base.cart;
-  var orders = M * R / A;
-  var payRate = Math.min(0.95, orders / Math.max(cart, 1e-9));
-  var rates = [scn.base.ctr, scn.base.landing, scn.base.cart, payRate];
-  var counts = [imp, clicks, land, cart];
-  var leaks = leakArr(scn, rates, counts, A);
-
-  var opt = null;
-  for(var i=0;i<scn.opts.length;i++) if(scn.opts[i].id === optId) opt = scn.opts[i];
-  var rates2 = rates.map(function(r,i){
-    var up = Math.min(r * opt.mult[i], scn.g[i] * 1.35);
-    return Math.max(r, up);
-  });
-  var c2 = [imp, imp*rates2[0], 0, 0, 0];
-  for(var k=1;k<4;k++) c2[k+1] = c2[k] * rates2[k];
-  var orders2 = c2[4] * (opt.aff || 1);
-  var rev1 = orders * A, rev2 = orders2 * A;
-  var added = rev2 - rev1;
-  var net = added - opt.mon;
-  var payback = net > 0 ? (opt.inv + opt.mon) * 30 / net : null;
-  var roas2 = rev2 / (M + opt.mon);
-  var leaks2 = leakArr(scn, rates2, c2, A);
-
-  // 1순위 누수 (현행)
-  var topIdx = 0;
-  for(var t=1;t<4;t++) if(leaks[t] > leaks[topIdx]) topIdx = t;
-
-  return { clicks:clicks, imp:imp, land:land, cart:cart, orders:orders, payRate:payRate,
-    rates:rates, counts:counts, leaks:leaks, opt:opt, rates2:rates2, c2:c2, orders2:orders2,
-    rev1:rev1, rev2:rev2, added:added, net:net, payback:payback, roas2:roas2, leaks2:leaks2, topIdx:topIdx };
-}
-function allOpts(){
-  var s = sc();
-  return s.opts.map(function(o){ return { opt:o, c:calcOption(s, state.m, state.a, state.r, o.id) }; });
-}
-function top5(scn, c){
-  var arr = [];
-  for(var t=0;t<4;t++){
-    var a = scn.actions[t];
-    var impact = c.leaks2[t];
-    arr.push({ stage:t, t:a.t, inv:a.inv, mon:a.mon, diff:a.diff, impact:impact,
-      payback: impact > a.mon ? (a.inv + a.mon) * 30 / (impact - a.mon) : null, kind:'stage' });
+  if(state.s === 's2'){
+    return {
+      kind:'s2', spend:102679, revenue:9*29000, orders:9,
+      aov:29000, aovMin:29000, aovMax:49000, aovStep:500, aovDflt:39000, aovLabel:'리뷰어 1인당 가치',
+      abandon:154-9, r1:MKT.orderAbandonAcc,
+      l4:99*0.018*14400, cap:MKT.capCpa, unit:'명'
+    };
   }
-  arr.sort(function(x,y){ return y.impact - x.impact; });
-  var v = scn.actions[4];
-  var vi = c.rev2 * (v.share || 0.04);
-  arr.push({ stage:4, t:v.t, inv:v.inv, mon:v.mon, diff:v.diff, impact:vi,
-    payback: vi > v.mon ? (v.inv + v.mon) * 30 / (vi - v.mon) : null, kind:'verify' });
-  return arr;
+  var ind = curInd();
+  var clicks = state.spend / state.cpc;
+  var pdp = clicks * ind.pdp, checkout = pdp * ind.cart, paid = checkout * ind.pay;
+  return {
+    kind:'s3', spend:state.spend, revenue:paid*ind.aov, orders:paid,
+    aov:ind.aov, aovMin:ind.aov, aovMax:Math.round(ind.aov*1.6/1000)*1000, aovStep:1000, aovDflt:Math.round(ind.aov*1.2/1000)*1000, aovLabel:'목표 객단가',
+    abandon:checkout - paid, r1:(ind.crm || MKT.orderAbandonAcc),
+    l4:paid*ind.aov*0.03, cap:null, unit:'건',
+    clicks:clicks, pdpN:pdp, checkoutN:checkout, paidN:paid, ind:ind
+  };
+}
+function aovValue(b){
+  var v = (state.aov === null ? b.aovDflt : state.aov);
+  return Math.min(b.aovMax, Math.max(b.aovMin, v));
 }
 
-/* ───────────────────────── 렌더 ───────────────────────── */
-function renderHead(){
-  var s = sc();
-  $('heroTitle').textContent = s.title;
-  $('heroSub').textContent = s.sub;
-  $('scChip').textContent = s.short;
-  $('scNote').textContent = s.note;
+function computeSim(){
+  var b = baseOf();
+  var up = L3_UPLIFT[state.mode];
+  function run(l1, l2, l3, l4){
+    var orders = b.orders;
+    if(l1) orders = orders + b.abandon * b.r1;
+    if(l3) orders = orders * (1 + up);
+    var a = l2 ? aovValue(b) : b.aov;
+    var rev = orders * a;
+    if(l4) rev = rev + b.l4;
+    return { orders:orders, aov:a, rev:rev };
+  }
+  var A = {1:!!state.l[1], 2:!!state.l[2], 3:!!state.l[3], 4:!!state.l[4]};
+  var cur = run(A[1], A[2], A[3], A[4]);
+  var mon = 0, inv = 0, nAct = 0;
+  for(var k=1;k<=4;k++){ if(A[k]){ mon += LEV[k].mon; inv += LEV[k].inv; nAct++; } }
+  var added = cur.rev - b.revenue;
+  var net = added - mon;
+  var payback = (inv > 0 && net > 0) ? inv / (net/30) : null;
+  var roasBase = b.revenue / b.spend;
+  var roasAfter = cur.rev / (b.spend + mon);
+  var cpaBase = b.spend / b.orders;
+  var cpaAfter = b.spend / cur.orders;
+  var bep = cur.aov * state.margin / 100;
+  var contrib = {};
+  for(var kk=1;kk<=4;kk++){
+    if(A[kk]){
+      var t = {1:A[1],2:A[2],3:A[3],4:A[4]}; t[kk] = false;
+      contrib[kk] = cur.rev - run(t[1], t[2], t[3], t[4]).rev;
+    } else {
+      contrib[kk] = run(kk===1, kk===2, kk===3, kk===4).rev - b.revenue;
+    }
+  }
+  return { b:b, cur:cur, A:A, mon:mon, inv:inv, nAct:nAct, added:added, net:net, payback:payback,
+    roasBase:roasBase, roasAfter:roasAfter, cpaBase:cpaBase, cpaAfter:cpaAfter, bep:bep, contrib:contrib, up:up };
+}
+
+/* ═══════════════════════ 격차 매트릭스 데이터 ═══════════════════════ */
+function gapRows(){
+  var rows = [];
+  function bar(o){
+    var mx = Math.max(o.barOurs || 0, o.barBench || 0) * 1.12 || 1;
+    var wo = Math.min(100, (o.barOurs || 0) / mx * 100), wb = Math.min(100, (o.barBench || 0) / mx * 100);
+    if(o.barMode === 'dual'){
+      return '<div class="g-bar"><div class="track"></div><span class="duo" style="width:' + wo.toFixed(1) + '%"></span><span class="duo2" style="width:' + wb.toFixed(1) + '%"></span></div>';
+    }
+    var cls = o.good === true ? 'ok' : (o.good === false ? 'no' : '');
+    return '<div class="g-bar"><div class="track"></div><span class="fill ' + cls + '" style="width:' + wo.toFixed(1) + '%"></span><em class="mark" style="left:' + wb.toFixed(1) + '%"></em></div>';
+  }
+  if(state.s === 's1'){
+    var p = curPeriod();
+    var aov = 14400;
+    // 1 CTR
+    var ctrRel = p.ctr / MKT.ctr - 1;
+    rows.push({key:'ctr', name:'메타 링크 CTR', sub:'광고 노출 → 링크 클릭 · ' + p.label, srcs:['real','mkt'],
+      oursFmt: pf(p.ctr, 2), oursSub: '클릭 ' + fmtN(p.clicks) + ' / 노출 ' + fmtN(p.imp),
+      benchFmt: pf(MKT.ctr, 2), benchSub: 'Triple Whale 2026 의류·액세서리 중앙',
+      benchSrc: '시장', deltaFmt: sgn(ctrRel*100, 0) + '%', deltaCls: ctrRel >= 0 ? 'pos' : 'neg',
+      verdict: ctrRel >= 0 ? '우위' : '미달', vCls: ctrRel >= 0 ? 'good' : 'bad',
+      oppFmt: '—', oppSub: ctrRel >= 0 ? '강점 — 손대지 않음' : '노출 효율 개선', oppDim: true, good: ctrRel >= 0,
+      barOurs: p.ctr, barBench: MKT.ctr});
+    // 2 방문→상세
+    var rPdp = p.pdp / p.visits, dPdp = (rPdp - 0.630) * 100;
+    rows.push({key:'pdp', name:'방문 → 상세', sub:'상세페이지 도달률', srcs:['real','mkt'],
+      oursFmt: pf(rPdp, 1), oursSub: fmtN(p.pdp) + ' / 방문 ' + fmtN(p.visits),
+      benchFmt: '63.0%', benchSub: 'Datarize 2026 패션의류 중앙',
+      benchSrc: '시장', deltaFmt: sgn(dPdp, 1) + '%p', deltaCls: dPdp >= 0 ? 'pos' : 'neg',
+      verdict: dPdp >= 0 ? '우위' : '미달', vCls: dPdp >= 0 ? 'good' : 'bad',
+      oppFmt: '—', oppSub: dPdp >= 0 ? '강점 — 손대지 않음' : '상세 도달 개선', oppDim: true, good: dPdp >= 0, barOurs: rPdp, barBench: 0.630});
+    // 3 AOV
+    var aovRel = aov / 83403 - 1, oppAov = p.paid * 30 * (83403 - aov);
+    rows.push({key:'aov', name:'객단가 AOV', sub:'실결제 1건당 평균 결제액', srcs:['real','mkt'],
+      oursFmt: won(aov), oursSub: '실결제 ' + fmtN(p.paid) + '건/일',
+      benchFmt: won(83403), benchSub: 'Datarize 2026 패션의류 중앙',
+      benchSrc: '시장', deltaFmt: sgn(aovRel*100, 1) + '%', deltaCls: 'neg',
+      verdict: '경고', vCls: 'bad', oppFmt: '월 +' + wonShort(oppAov), oppSub: '같은 주문 수로 시장 AOV 적용', good: false, barOurs: aov, barBench: 83403});
+    // 4 실결제 ROAS
+    var roasPp = (p.realRoas - MKT.roas) * 100, oppRoas = Math.max(0, (MKT.roas - p.realRoas) * p.spend * 30);
+    rows.push({key:'roas', name:'실결제 ROAS', sub:'자사몰 실결제 ÷ 메타 지출', srcs:['real','mkt'],
+      oursFmt: pf(p.realRoas, 1), oursSub: '지출 ' + won(p.spend) + ' · 실결제 ' + won(p.paidRev),
+      benchFmt: '227%', benchSub: 'Triple Whale 2026 중앙 2.27x',
+      benchSrc: '시장', deltaFmt: sgn(roasPp, 1) + '%p', deltaCls: roasPp >= 0 ? 'pos' : 'neg',
+      verdict: roasPp >= 0 ? '우위' : '경고', vCls: roasPp >= 0 ? 'good' : 'bad',
+      oppFmt: oppRoas > 0 ? '월 +' + wonShort(oppRoas) : '—', oppSub: '시장 ROAS 도달 시', good: roasPp >= 0, barOurs: p.realRoas, barBench: MKT.roas});
+    // 5 Meta 화면 vs 실결제 (표시 반올림 1자리 기준: 164.0 − 109.4 = +54.6%p)
+    var gapPp = Math.round(p.metaRoas*1000)/10 - Math.round(p.realRoas*1000)/10;
+    var v5 = gapPp > 1 ? '과대집계' : (gapPp < -1 ? '과소집계' : '일치'), v5c = gapPp > 1 ? 'bad' : (gapPp < -1 ? 'warn' : 'good');
+    rows.push({key:'gap', name:'Meta 화면 vs 실결제', sub:'Meta 구매 ' + fmtN(p.metaOrders) + '건 ' + won(p.metaRev) + ' vs 자사몰 실결제 ' + fmtN(p.paid) + '건 ' + won(p.paidRev), srcs:['real','real'],
+      oursFmt: 'Meta ' + pf(p.metaRoas, 1), oursSub: '화면 ROAS',
+      benchFmt: '실결제 ' + pf(p.realRoas, 1), benchSub: '자사몰 결제 완료 기준',
+      benchSrc: '실측', deltaFmt: sgn(gapPp, 1) + '%p', deltaCls: gapPp > 1 ? 'neg' : (gapPp < -1 ? 'warn' : 'pos'),
+      verdict: v5, vCls: v5c, oppFmt: gapPp > 1 ? '측정 보정' : (gapPp < -1 ? '누락 점검' : '정확'), oppSub: '매출 아님 · 표시 기준', oppDim: true, good: null,
+      barMode:'dual', barOurs: p.metaRoas, barBench: p.realRoas});
+    // 6 시각 UGC 비중
+    var ugc = 1/33, ugcPp = (ugc - MKT.ugcGoal) * 100, oppUgc = p.paidRev * 30 * MKT.ugcAll;
+    rows.push({key:'ugc', name:'시각 UGC 비중', sub:'승인 리뷰 33건 중 시각물 1건 (영상 0건)', srcs:['real','asm'],
+      oursFmt: pf(ugc, 1), oursSub: '1 / 33건',
+      benchFmt: '목표 30.0%', benchSub: '가정 목표 · PowerReviews +91.4%',
+      benchSrc: '가정', deltaFmt: sgn(ugcPp, 1) + '%p', deltaCls: 'neg',
+      verdict: '경고', vCls: 'bad', oppFmt: '월 +' + wonShort(oppUgc), oppSub: '중립 +91.4% 전환 시', good: false, barOurs: ugc, barBench: MKT.ugcGoal});
+  } else if(state.s === 's2'){
+    var ctr2 = 207/5123, rel2 = ctr2 / MKT.ctr - 1;
+    rows.push({key:'ctr', name:'메타 링크 CTR', sub:'모집 광고 · 30일 (11/27~12/26)', srcs:['real','mkt'],
+      oursFmt: pf(ctr2, 2), oursSub: '클릭 207 / 노출 5,123', benchFmt: '2.56%', benchSub: 'Triple Whale 2026 의류·액세서리 중앙', benchSrc: '시장',
+      deltaFmt: sgn(rel2*100, 1) + '%', deltaCls: rel2 >= 0 ? 'pos' : 'neg', verdict: rel2 >= 0 ? '우위' : '미달', vCls: rel2 >= 0 ? 'good' : 'bad',
+      oppFmt: '—', oppSub: '강점', oppDim: true, good: rel2 >= 0, barOurs: ctr2, barBench: MKT.ctr});
+    var cpa30 = 102679/9, cpaRel = cpa30 / MKT.capCpa - 1;
+    rows.push({key:'cpa', name:'모집 CPA (30일)', sub:'지출 ₩102,679 ÷ 등록 9명', srcs:['real','real'],
+      oursFmt: won(cpa30), oursSub: '등록 9명', benchFmt: won(MKT.capCpa), benchSub: '운영 상한 · 실측 기준 (2026-12-06)', benchSrc: '실측',
+      deltaFmt: sgn(cpaRel*100, 1) + '%', deltaCls: cpaRel > 0 ? 'neg' : 'pos', verdict: cpaRel > 0 ? '경고' : '이내', vCls: cpaRel > 0 ? 'bad' : 'good',
+      oppFmt: cpaRel > 0 ? '월 ' + wonShort(102679 - 9*10000) : '—', oppSub: '상한 초과분 (월)', good: cpaRel <= 0, barOurs: cpa30, barBench: MKT.capCpa});
+    var cpaWk = 46906/5, wkRel = cpaWk / MKT.capCpa - 1;
+    rows.push({key:'cpawk', name:'주간 CPA (12/21~26)', sub:'₩46,906 ÷ 5명', srcs:['real','real'],
+      oursFmt: won(cpaWk), oursSub: '신규 5명', benchFmt: won(MKT.capCpa), benchSub: '운영 상한 · 실측 기준', benchSrc: '실측',
+      deltaFmt: sgn(wkRel*100, 1) + '%', deltaCls: wkRel <= 0 ? 'pos' : 'neg', verdict: wkRel <= 0 ? '이내' : '경고', vCls: wkRel <= 0 ? 'good' : 'bad',
+      oppFmt: '—', oppSub: '상한 이내 · 누적 CPA ₩5,419', oppDim: true, good: wkRel <= 0, barOurs: cpaWk, barBench: MKT.capCpa});
+    rows.push({key:'abn', name:'주문서이탈 회수 CVR', sub:'모집 자동화 없음 — 이탈 = 랜딩 154 − 등록 9', srcs:['real','mkt'],
+      oursFmt: '0%', oursSub: '자동화 미구축', benchFmt: '4.33%', benchSub: 'Datarize 2026 패션잡화 (패션의류 7.04%)', benchSrc: '시장',
+      deltaFmt: '−4.33%p', deltaCls: 'neg', verdict: '기회', vCls: 'warn',
+      oppFmt: '월 +' + wonShort((154-9)*MKT.orderAbandonAcc*29000), oppSub: '145명 × 4.33% × ₩29,000', good: false, barOurs: 0, barBench: MKT.orderAbandonAcc});
+    rows.push({key:'ugc', name:'시각 UGC 비중', sub:'승인 리뷰 33건 중 시각물 1건 (영상 0건)', srcs:['real','asm'],
+      oursFmt: '3.0%', oursSub: '1 / 33건', benchFmt: '목표 30.0%', benchSub: '가정 목표 · PowerReviews +91.4%', benchSrc: '가정',
+      deltaFmt: '−27.0%p', deltaCls: 'neg', verdict: '경고', vCls: 'bad',
+      oppFmt: '월 +' + wonShort(9*29000*MKT.ugcAll), oppSub: '중립 +91.4% 전환 시', good: false, barOurs: 1/33, barBench: MKT.ugcGoal});
+    rows.push({key:'cvtr', name:'cvtr.kr 클릭 → 주문', sub:'제휴 링크 14개 · 클릭 99 · 실주문 0건 (QA #14·#15)', srcs:['real','real'],
+      oursFmt: '0건', oursSub: '0 / 99 클릭', benchFmt: '1.8%', benchSub: '자사몰 실측 CVR (12/25)', benchSrc: '실측',
+      deltaFmt: '−1.8%p', deltaCls: 'neg', verdict: '귀속 누락', vCls: 'bad',
+      oppFmt: '월 +' + wonShort(99*0.018*14400), oppSub: '99클릭 × 1.8% × ₩14,400', good: false, barOurs: 0, barBench: 0.018});
+  } else {
+    var ind = curInd();
+    var avgAov = indAvg('aov'), avgPdp = indAvg('pdp'), avgCart = indAvg('cart'), avgPay = indAvg('pay'), avgCvr = indAvg('cvr');
+    var d1 = (ind.cvr - MKT.dzCvrMedian)*100;
+    rows.push({key:'cvr', name:ind.name + ' 중앙 CVR', sub:'방문 → 결제 (Datarize 2026 8~10월)', srcs:['mkt','mkt'],
+      oursFmt: pf(ind.cvr, 2), oursSub: '카페24 상위 20% 4.2% · 하위 20% 0.7%', benchFmt: pf(MKT.dzCvrMedian, 2), benchSub: '전체 자사몰 중앙', benchSrc: '시장',
+      deltaFmt: sgn(d1, 2) + '%p', deltaCls: d1 >= 0 ? 'pos' : 'neg', verdict: d1 >= 0 ? '중앙 이상' : '중앙 미달', vCls: d1 >= 0 ? 'good' : 'bad',
+      oppFmt: '—', oppSub: '업종 기준선', oppDim: true, good: d1 >= 0, barOurs: ind.cvr, barBench: MKT.dzCvrMedian});
+    var d2 = ind.aov / avgAov - 1;
+    rows.push({key:'aov', name:ind.name + ' 중앙 AOV', sub:'실결제 1건당 평균 결제액', srcs:['mkt','mkt'],
+      oursFmt: won(ind.aov), oursSub: '업종 중앙값', benchFmt: won(avgAov), benchSub: '4개 업종 단순평균 (계산)', benchSrc: '시장',
+      deltaFmt: sgn(d2*100, 1) + '%', deltaCls: d2 >= 0 ? 'pos' : 'neg', verdict: d2 >= 0 ? '평균 이상' : '평균 이하', vCls: d2 >= 0 ? 'good' : 'bad',
+      oppFmt: '—', oppSub: '업종 기준선', oppDim: true, good: d2 >= 0, barOurs: ind.aov, barBench: avgAov});
+    var d3 = (ind.pdp - avgPdp)*100;
+    rows.push({key:'pdp', name:'방문 → 상세', sub:'상세페이지 도달률', srcs:['mkt','mkt'],
+      oursFmt: pf(ind.pdp, 1), oursSub: '업종 중앙값', benchFmt: pf(avgPdp, 1), benchSub: '4개 업종 단순평균 (계산)', benchSrc: '시장',
+      deltaFmt: sgn(d3, 1) + '%p', deltaCls: d3 >= 0 ? 'pos' : 'neg', verdict: d3 >= 0 ? '평균 이상' : '평균 이하', vCls: d3 >= 0 ? 'good' : 'bad',
+      oppFmt: '—', oppSub: '업종 기준선', oppDim: true, good: d3 >= 0, barOurs: ind.pdp, barBench: avgPdp});
+    var d4 = (ind.cart - avgCart)*100;
+    rows.push({key:'cart', name:'상세 → 주문서', sub:'주문서 작성 전환', srcs:['mkt','mkt'],
+      oursFmt: pf(ind.cart, 1), oursSub: '업종 중앙값', benchFmt: pf(avgCart, 1), benchSub: '4개 업종 단순평균 (계산)', benchSrc: '시장',
+      deltaFmt: sgn(d4, 1) + '%p', deltaCls: d4 >= 0 ? 'pos' : 'neg', verdict: d4 >= 0 ? '평균 이상' : '평균 이하', vCls: d4 >= 0 ? 'good' : 'bad',
+      oppFmt: '—', oppSub: '업종 기준선', oppDim: true, good: d4 >= 0, barOurs: ind.cart, barBench: avgCart});
+    var d5 = (ind.pay - avgPay)*100;
+    rows.push({key:'pay', name:'주문서 → 결제', sub:'주문서 작성 후 결제 완료', srcs:['mkt','mkt'],
+      oursFmt: pf(ind.pay, 1), oursSub: '업종 중앙값', benchFmt: pf(avgPay, 1), benchSub: '4개 업종 단순평균 (계산)', benchSrc: '시장',
+      deltaFmt: sgn(d5, 1) + '%p', deltaCls: d5 >= 0 ? 'pos' : 'neg', verdict: d5 >= 0 ? '평균 이상' : '평균 이하', vCls: d5 >= 0 ? 'good' : 'bad',
+      oppFmt: '—', oppSub: '업종 기준선', oppDim: true, good: d5 >= 0, barOurs: ind.pay, barBench: avgPay});
+    var crm = ind.crm || MKT.orderAbandonAcc;
+    rows.push({key:'crm', name:'주문서이탈 회수 CVR', sub:'Datarize 2026 이커머스 CRM — 11개 업종 중 9개 1위 캠페인', srcs:['mkt','mkt'],
+      oursFmt: pf(crm, 2), oursSub: ind.crm ? '패션의류 중앙 · 중앙 대비 ×9.0배' : '업종 값 미수집 — 패션잡화 4.33% 대체 적용',
+      benchFmt: '4.33%', benchSub: '패션잡화 주문서이탈 (×7.8배)', benchSrc: '시장',
+      deltaFmt: sgn((crm - MKT.orderAbandonAcc)*100, 2) + '%p', deltaCls: crm >= MKT.orderAbandonAcc ? 'pos' : 'neg',
+      verdict: crm >= MKT.orderAbandonAcc ? '최고 캠페인' : '대체 적용', vCls: crm >= MKT.orderAbandonAcc ? 'good' : 'warn',
+      oppFmt: '—', oppSub: '레버 L1에 적용', oppDim: true, good: crm >= MKT.orderAbandonAcc, barOurs: crm, barBench: MKT.orderAbandonAcc});
+  }
+  return rows;
+}
+
+/* ═══════════════════════ 퍼널 데이터 ═══════════════════════ */
+function funnelData(){
+  if(state.s === 's1'){
+    var p = curPeriod();
+    var paidToPdp = p.paid / p.pdp, paidToCheckout = p.paid / p.checkout;
+    var r1 = p.pdp/p.visits, r2 = p.cart/p.pdp, r3 = p.checkout/p.pdp, r4 = p.paid/p.checkout;
+    var l1 = r1 < 0.630 ? p.visits*(0.630-r1)*paidToPdp*14400*30 : 0;
+    var l3 = r3 < 0.102 ? p.visits*(0.102-r3)*paidToCheckout*14400*30 : 0;
+    var l4 = r4 < 0.203 ? p.checkout*(0.203-r4)*14400*30 : 0;
+    return [
+      {num:'01', name:'방문', sub:'자사몰 방문 (명)', count:p.visits, unit:'명', rateText:'100%', rateSub:'유입 시작', bar:1, bench:null,
+        leak:0, leakText:'—', cause:'카페24 방문 ' + fmtN(p.visits) + '명 · 메타 링크클릭 ' + fmtN(p.clicks) + '회'},
+      {num:'02', name:'상세', sub:'상세페이지 조회', count:p.pdp, unit:'회', rate:r1, rateLabel:'방문→상세', bench:0.630, benchText:'시장 63.0% (Datarize 패션의류)',
+        deltaText: sgn((r1-0.630)*100,1)+'%p', deltaGood:r1>=0.630, leak:l1, cause: r1>=0.630 ? '시장 63.0% 대비 +' + ((r1-0.630)*100).toFixed(1) + '%p — 강점' : '상세 도달률 개선 필요'},
+      {num:'03', name:'장바구니', sub:'장바구니 추가', count:p.cart, unit:'회', rate:r2, rateLabel:'상세→장바구니', bench:null, benchText:'시장 기준 없음',
+        leak:0, leakText:'—', cause:'상세→장바구니 ' + pf(r2,1) + ' · 벨트 1+1 단품 집중'},
+      {num:'04', name:'주문서', sub:'주문서 작성', count:p.checkout, unit:'회', rate:r3, rateLabel:'상세→주문서 (장바구니 경유)', extra:'장바구니→주문서 ' + pf(p.checkout/p.cart,1),
+        bench:0.102, benchText:'시장 10.2% (Datarize 패션의류)', deltaText: sgn((r3-0.102)*100,1)+'%p', deltaGood:r3>=0.102, leak:l3,
+        cause: r3<0.102 ? '상세→주문서 ' + pf(r3,1) + ' — 시장 10.2%보다 ' + ((0.102-r3)*100).toFixed(1) + '%p 낮음' : '상세→주문서 ' + pf(r3,1) + ' — 시장 10.2% 이상'},
+      {num:'05', name:'실결제', sub:'결제 완료 · 주문완료 ' + fmtN(p.completed) + '건', count:p.paid, unit:'건', rate:r4, rateLabel:'주문서→실결제',
+        extra:'주문완료→실결제 ' + pf(p.paid/p.completed,1) + (p.unpaidOrders > 0.01 ? ' · 무통장 미결제 ' + fmtN(p.unpaidOrders) + '건 ' + won(p.unpaidRev) : ''),
+        bench:0.203, benchText:'시장 20.3% (Datarize 패션의류)', deltaText: sgn((r4-0.203)*100,1)+'%p', deltaGood:r4>=0.203, leak:l4,
+        cause: r4<0.203 ? '주문서→실결제 ' + pf(r4,1) + ' — 시장 20.3%보다 ' + ((0.203-r4)*100).toFixed(1) + '%p 낮음' : '주문서→실결제 ' + pf(r4,1) + ' — 시장 20.3% 이상'}
+    ];
+  }
+  if(state.s === 's2'){
+    var ctr = 207/5123, land = 154/207, reg = 9/154;
+    return [
+      {num:'01', name:'노출', sub:'모집 광고 노출 · 30일', count:5123, unit:'회', rateText:'100%', rateSub:'유입 시작', bar:1, bench:null, leak:0, leakText:'—', cause:'메타 52574685501207 · 11/27~12/26'},
+      {num:'02', name:'클릭', sub:'모집 페이지 클릭', count:207, unit:'회', rate:ctr, rateLabel:'노출→클릭 (CTR)', bench:0.0256, benchText:'시장 2.56% (Triple Whale 2026)', deltaText:'+' + ((ctr/0.0256-1)*100).toFixed(1) + '%', deltaGood:true, leak:0, leakText:'—', cause:'CTR 4.04% — 시장 2.56% 대비 +57.8% 우위'},
+      {num:'03', name:'랜딩', sub:'리뷰어 안내 페이지', count:154, unit:'회', rate:land, rateLabel:'클릭→랜딩', bench:null, benchText:'시장 기준 없음', leak:0, leakText:'—', cause:'클릭 207 → 랜딩 154 (' + pf(land,1) + ')'},
+      {num:'04', name:'등록', sub:'등록 완료 (리뷰어 신청)', count:9, unit:'건', rate:reg, rateLabel:'랜딩→등록', bench:null, benchText:'시장 기준 없음',
+        deltaText:'CPA ' + won(102679/9), deltaGood:false, leak:(154-9)*MKT.orderAbandonAcc*29000, cause:'랜딩 154 → 등록 9 (' + pf(reg,2) + ') · CPA ₩11,409 (상한 ₩10,000 초과 +14.1%)'},
+      {num:'05', name:'승인 리뷰어', sub:'누적 21명 · 주간(12/21~26) 5명', count:21, unit:'명', rate:null, rateText:'—', rateLabel:'등록→승인', bench:null, benchText:'기간 불일치 — 참고값',
+        leak:0, leakText:'—', cause:'누적 CPA ₩5,419/명 · 주간 CPA ₩9,381/명 · 12/25 23:54 KST OFF'}
+    ];
+  }
+  return null;
+}
+
+/* ═══════════════════════ 렌더 — 상단/히어로 ═══════════════════════ */
+var HERO = {
+  s1:{chip:'① 손맨삭스 자사몰 · 실측',
+      title:'손맨삭스 자사몰 — CTR 4.56%는 이기고 있고, 객단가 ₩14,400에서 지고 있습니다',
+      sub:'12/24~26 자사몰·메타 실측을 2026 시장 벤치마크(Datarize·Triple Whale·PowerReviews)와 대조했습니다. 새는 곳은 상세→주문서와 객단가, 그리고 Meta 화면과 실결제 사이의 +54.6%p입니다.'},
+  s2:{chip:'② 디고 리뷰어 모집 · 실측',
+      title:'디고 리뷰어 모집 — CTR 4.04%는 이기는데, 등록 단가 ₩11,409는 상한 위에서 새고 있습니다',
+      sub:'메타 52574685501207 30일 실측(11/27~12/26)과 콘텐츠 전환을 2026 시장 벤치마크와 대조했습니다. 시각 UGC 3.0%, cvtr.kr 클릭 99 → 실주문 0건이 핵심 누수입니다.'},
+  s3:{chip:'③ 신규 광고주 제안 · 시장 벤치마크',
+      title:'신규 광고주 제안 — 업종 중앙값으로 격차를 그 자리에서 계산합니다',
+      sub:'Datarize 2026 업종별 자사몰 인덱스로 업종을 고르면 AOV·CVR·퍼널 기준선이 자동 교체됩니다. 월 광고비와 레버 4종을 조합해 예상 실결제 ROAS·BEP CPA·회수기간을 바로 보여 줍니다.'}
+};
+
+function renderTop(){
+  var h = HERO[state.s];
   var tabs = $('scenTabs').querySelectorAll('button');
   for(var i=0;i<tabs.length;i++){
     var on = tabs[i].getAttribute('data-s') === state.s;
     tabs[i].classList.toggle('on', on);
     tabs[i].setAttribute('aria-selected', on ? 'true' : 'false');
   }
-  $('labM').textContent = s.m.lab; $('labA').textContent = s.a.lab; $('labR').textContent = s.r.lab;
-  var im = $('inM'); im.min = s.m.min; im.max = s.m.max; im.step = s.m.step; im.value = state.m; im.setAttribute('aria-label', s.m.lab);
-  var ia = $('inA'); ia.min = s.a.min; ia.max = s.a.max; ia.step = s.a.step; ia.value = state.a; ia.setAttribute('aria-label', s.a.lab);
-  var ir = $('inR'); ir.min = s.r.min; ir.max = s.r.max; ir.step = s.r.step; ir.value = state.r; ir.setAttribute('aria-label', s.r.lab);
-  $('valM').innerHTML = won(state.m);
-  $('valA').innerHTML = won(state.a);
-  $('valR').innerHTML = Number(state.r).toFixed(2) + '<small>배</small>';
-}
-
-function renderDerived(c){
-  var s = sc();
-  var cpa = state.m / Math.max(c.orders, 1e-9);
-  var html = '<span>결제 건수 <b>' + num(c.orders) + '건</b>/월</span>'
-    + '<span>CPA <b>' + won(cpa) + '</b></span>'
-    + '<span>월 매출 <b>' + won(c.rev1) + '</b></span>';
-  if(s.capNote){
-    var over = cpa > s.capNote;
-    html += '<span>확보 상한 기준 <b>' + won(s.capNote) + '/명</b> — 현재 <b class="' + (over ? 'bad' : 'ok') + '">' + (over ? '상한 대비 +' + Math.round((cpa/s.capNote - 1)*100) + '%' : '상한 이내') + '</b></span>';
-  }
-  $('derived').innerHTML = html;
-}
-
-function renderKpis(c){
-  var s = sc();
-  var st = s.stages;
-  $('kLeakStage').textContent = st[c.topIdx+1].n;
-  $('kLeakVal').innerHTML = wonShort(c.leaks[c.topIdx]);
-  $('kLeakSub').textContent = num(c.leaks[c.topIdx] / state.r) + '원 상당 광고비 환산 · 현행 ' + pct(c.rates[c.topIdx]) + ' → 벤치 ' + pct(s.g[c.topIdx]);
-
-  var o = c.opt;
-  var addEl = $('kAddVal'), addSub = $('kAddSub');
-  if(c.added <= 1){
-    addEl.innerHTML = '₩0'; addSub.textContent = '기준선 — 개선안을 선택하면 계산됩니다';
+  $('ctlS1').hidden = state.s !== 's1';
+  $('ctlS2').hidden = state.s !== 's2';
+  $('ctlS3').hidden = state.s !== 's3';
+  var ind = curInd();
+  $('heroTitle').textContent = state.s === 's3' ? (ind.name + ' 자사몰 — 2026 중앙값으로 격차를 그 자리에서 계산합니다') : h.title;
+  $('heroSub').textContent = h.sub;
+  $('scChip').textContent = h.chip;
+  if(state.s === 's1'){
+    var p = curPeriod();
+    $('scNote').textContent = p.note + ' · 개인정보 0 (익명 집계)';
+  } else if(state.s === 's2'){
+    $('scNote').textContent = '메타 52574685501207 · 2026-11-27~12-26 30일 실측 · 개인정보 0';
   } else {
-    addEl.innerHTML = '<span class="pos">+' + wonShort(c.added) + '</span>';
-    addSub.textContent = o.id + '. ' + o.name + ' 적용 (월 비용 ' + wonShort(o.mon) + ' 차감 전)';
+    $('scNote').textContent = 'Datarize 2026 8~10월 업종별 자사몰 인덱스 · Triple Whale 2026 · PowerReviews Visual UGC';
   }
-  $('kRoasVal').innerHTML = c.roas2.toFixed(2) + '<small>배</small>';
-  $('kRoasSub').textContent = '현행 ' + state.r.toFixed(2) + '배 → 적용 후 ' + c.roas2.toFixed(2) + '배 (비용 포함)';
-  if(c.payback === null){
-    $('kPayVal').innerHTML = c.added <= 1 ? '—' : '<span class="neg">회수 불가</span>';
-    $('kPaySub').textContent = c.added <= 1 ? '현행 유지 — 회수기간 계산 없음' : '월 비용이 추가 매출보다 큼';
+}
+
+function renderControl(){
+  if(state.s === 's1'){
+    var p = curPeriod();
+    var chips = $('periodChips').querySelectorAll('button');
+    for(var i=0;i<chips.length;i++) chips[i].classList.toggle('on', chips[i].getAttribute('data-p') === state.p);
+    $('periodMini').innerHTML =
+      mi('지출', won(p.spend), '') +
+      mi('노출', fmtN(p.imp), '회') +
+      mi('링크클릭 · CTR', fmtN(p.clicks) + ' · ' + pf(p.ctr,2), '') +
+      mi('결제시작', fmtN(p.payStart), '건') +
+      mi('Meta 구매', fmtN(p.metaOrders) + '건', won(p.metaRev)) +
+      mi('자사몰 실결제', fmtN(p.paidOrders) + '건', won(p.paidRev));
+    $('periodNote').innerHTML = '<span class="src src-real">실측</span> ' + esc(p.note) + (p.isAvg ? ' · 3일 합계 지출 ' + won(p.totals.spend) + ' · 실결제 ' + won(p.totals.paidRev) + ' (' + fmtN(p.totals.paidOrders) + '건)' : '') + ' · 메타 1864045201594501 / wapluscommerce.cafe24.com';
+  } else if(state.s === 's2'){
+    $('s2Mini').innerHTML =
+      mi('지출 (30일)', won(102679), '') +
+      mi('노출 · 도달', '5,123', '회') +
+      mi('링크클릭 · CTR', '207 · 4.04%', '') +
+      mi('CPC', won(496), '') +
+      mi('랜딩 · 등록', '154 → 9명', '') +
+      mi('모집 CPA', won(11409), '상한 ₩10,000');
   } else {
-    $('kPayVal').innerHTML = Math.max(1, Math.round(c.payback)) + '<small>일</small>';
-    $('kPaySub').textContent = '도입비 ' + wonShort(o.inv) + ' + 월 ' + wonShort(o.mon) + ' 기준 · 일 순이득 ' + won(c.net/30);
+    var ind = curInd();
+    var chips3 = $('indChips').querySelectorAll('button');
+    for(var j=0;j<chips3.length;j++) chips3[j].classList.toggle('on', chips3[j].getAttribute('data-ind') === state.ind);
+    $('inSpend').value = state.spend; $('inCpc').value = state.cpc;
+    $('valSpend').textContent = won(state.spend);
+    $('valCpc').textContent = won(state.cpc);
+    $('indMini').innerHTML =
+      mi('중앙 AOV', won(ind.aov), '') +
+      mi('중앙 CVR', pf(ind.cvr,2), '') +
+      mi('방문→상세', pf(ind.pdp,1), '') +
+      mi('상세→주문서', pf(ind.cart,1), '') +
+      mi('주문서→결제', pf(ind.pay,1), '') +
+      mi('주문서이탈 CVR', pf(ind.crm || MKT.orderAbandonAcc,2), ind.crm ? '' : '대체');
+    $('indNote').innerHTML = '<span class="src src-mkt">시장</span> Datarize 2026 8~10월 업종별 자사몰 인덱스 · <span class="src src-asm">가정</span> 가정 CPC ' + won(state.cpc) + ' 기준. ' + (ind.crm ? '주문서이탈 회수 CVR 7.04% (패션의류, 중앙 ×9.0배)' : '주문서이탈 회수 CVR은 업종 값 미수집 — 패션잡화 4.33%를 대체 적용');
   }
 }
+function mi(l, v, s){ return '<div class="mi"><span>' + esc(l) + '</span><b>' + esc(v) + (s ? '<small>' + esc(s) + '</small>' : '') + '</b></div>'; }
 
-function renderFunnel(c){
-  var s = sc();
-  var maxLeak = Math.max.apply(null, c.leaks.concat([1]));
-  var rows = '';
-  for(var i=0;i<5;i++){
-    var isTop = (i >= 1) && ((i-1) === c.topIdx);
-    var cnt = c.counts[i] !== undefined ? c.counts[i] : c.orders;
-    var sub = s.stages[i].s;
-    if(i === 0){
-      rows += '<div class="frow" data-stage="0">'
-        + '<div class="f-num">01</div>'
-        + '<div class="f-name"><b>' + esc(s.stages[i].n) + '</b><span>' + esc(sub) + '</span></div>'
-        + '<div class="f-cnt"><b>' + num(cnt) + '</b><span>회</span></div>'
-        + '<div class="f-rate"><div class="rnum">100%<small>유입 시작</small></div><div class="rbar"><i style="width:100%"></i></div><div class="rmeta"><span>기준점</span><span>—</span></div></div>'
-        + '<div class="f-leak"><b>—</b><div class="lbar"><i style="width:0%"></i></div></div>'
-        + '<div class="f-cause">노출 단가 예시 CPC ' + won(s.cpc) + ' 기준</div>'
-        + '</div>';
-      continue;
-    }
-    var t = i - 1;
-    var r = c.rates[t], g = s.g[t], leak = c.leaks[t];
-    var trackMax = Math.max(g * 1.65, r * 1.1, 1e-6);
-    var w = Math.min(100, r / trackMax * 100), gm = Math.min(100, g / trackMax * 100);
-    var up = c.rates2[t] > r * 1.001 ? '<span class="f-up">적용 후 ' + pct(c.rates2[t]) + '</span>' : '';
-    rows += '<div class="frow' + (isTop ? ' top' : '') + '" data-stage="' + i + '">'
-      + '<div class="f-num">0' + (i+1) + '</div>'
-      + '<div class="f-name"><b>' + esc(s.stages[i].n) + (isTop ? '<span class="f-tag">1순위 누수</span>' : '') + '</b><span>' + esc(sub) + '</span></div>'
-      + '<div class="f-cnt"><b>' + num(cnt) + '</b><span>' + (i === 4 ? '건' : '회') + '</span></div>'
-      + '<div class="f-rate"><div class="rnum">' + pct(r) + '<small>이탈 ' + pct(1 - r) + '</small></div>'
-      +   '<div class="rbar"><i style="width:' + w.toFixed(1) + '%"></i><em style="left:' + gm.toFixed(1) + '%"></em></div>'
-      +   '<div class="rmeta"><span>벤치 ' + pct(g) + '</span>' + up + '</div></div>'
-      + '<div class="f-leak"><b>' + (leak > 1 ? wonShort(leak) : '—') + '</b><div class="lbar"><i style="width:' + (leak / maxLeak * 100).toFixed(1) + '%"></i></div></div>'
-      + '<div class="f-cause">' + esc(s.causes[t]) + '</div>'
-      + '</div>';
+function renderKpis(){
+  var k = [];
+  if(state.s === 's1'){
+    var p = curPeriod();
+    var gapPp = Math.round(p.metaRoas*1000)/10 - Math.round(p.realRoas*1000)/10;
+    k = [
+      {lab:'실결제 ROAS', badge:'real', hero:true, val: pf(p.realRoas,1),
+       sub:'Meta 화면 ' + pf(p.metaRoas,1) + ' → 실결제 ' + pf(p.realRoas,1) + ' · 차이 <b class="' + (gapPp>1?'neg':(gapPp<-1?'warn':'pos')) + '">' + sgn(gapPp,1) + '%p</b>'},
+      {lab:'자사몰 실결제', badge:'real', val: wonShort(p.paidRev) + ' <small>' + fmtN(p.paidOrders) + '건</small>',
+       sub:'주문 ' + fmtN(p.completed) + '건 ' + won(p.paidRev + p.unpaidRev) + ' · 무통장 미결제 ' + fmtN(p.unpaidOrders) + '건 ' + won(p.unpaidRev)},
+      {lab:'구매 전환율 CVR', badge:'real', val: pf(p.cvr,2),
+       sub:'방문 ' + fmtN(p.visits) + '명 → 실결제 ' + fmtN(p.paid) + '건 · 전체 자사몰 중앙 1.80%'},
+      {lab:'메타 링크 CTR', badge:'real', val: pf(p.ctr,2),
+       sub:'노출 ' + fmtN(p.imp) + ' · 클릭 ' + fmtN(p.clicks) + ' · 시장 2.56% 대비 <b class="' + (p.ctr>=0.0256?'pos':'neg') + '">' + sgn((p.ctr/0.0256-1)*100,1) + '%</b>'},
+      {lab:'객단가 AOV', badge:'real', val: won(14400),
+       sub:'시장 패션의류 중앙 ₩83,403 대비 <b class="neg">−82.7%</b> · 벨트 1+1 집중'}
+    ];
+  } else if(state.s === 's2'){
+    k = [
+      {lab:'모집 CPA (30일)', badge:'real', hero:true, val: won(11409),
+       sub:'상한 ₩10,000 대비 <b class="neg">+14.1%</b> · 지출 ₩102,679 ÷ 등록 9명'},
+      {lab:'등록 리뷰어', badge:'real', val:'9<small>명</small>',
+       sub:'랜딩 154 → 등록 9 (5.84%) · 12/24~25 등록 0 → 12/25 23:54 OFF'},
+      {lab:'메타 링크 CTR', badge:'real', val:'4.04%',
+       sub:'노출 5,123 · 클릭 207 · 시장 2.56% 대비 <b class="pos">+57.8%</b>'},
+      {lab:'시각 UGC 비중', badge:'real', val:'3.0%',
+       sub:'승인 리뷰 33건 중 시각물 1건 · 영상 0건 · PowerReviews +91.4%'},
+      {lab:'cvtr.kr 귀속', badge:'real', val:'0<small>건</small>',
+       sub:'제휴 링크 14개 · 클릭 99 → 실주문 0건 (QA #14·#15)'}
+    ];
+  } else {
+    var ind = curInd();
+    k = [
+      {lab:ind.name + ' 중앙 CVR', badge:'mkt', hero:true, val: pf(ind.cvr,2),
+       sub:'Datarize 2026 8~10월 · 전체 자사몰 중앙 1.80% · 카페24 상위 20% 4.2%'},
+      {lab:'업종 중앙 AOV', badge:'mkt', val: won(ind.aov),
+       sub:'4개 업종 단순평균 ' + won(indAvg('aov')) + ' 대비 ' + sgn((ind.aov/indAvg('aov')-1)*100,1) + '%'},
+      {lab:'방문 → 상세', badge:'mkt', val: pf(ind.pdp,1),
+       sub:'4개 업종 평균 ' + pf(indAvg('pdp'),1)},
+      {lab:'상세 → 주문서', badge:'mkt', val: pf(ind.cart,1),
+       sub:'4개 업종 평균 ' + pf(indAvg('cart'),1)},
+      {lab:'주문서 → 결제', badge:'mkt', val: pf(ind.pay,1),
+       sub:'주문서이탈 캠페인 CVR ' + pf(ind.crm || MKT.orderAbandonAcc,2) + (ind.crm ? ' (패션의류 ×9.0배)' : ' (패션잡화 대체)')}
+    ];
   }
-  $('funnelRows').innerHTML = rows;
-  $('funnelFoot').innerHTML = '<span><b>누수 추정 = </b>현행 전환율을 벤치마크(예시)까지 끌어올렸을 때 추가로 생기는 결제 건수 × 객단가</span>'
-    + '<span>1순위 = <b>' + esc(s.stages[c.topIdx+1].n) + '</b> (' + wonShort(c.leaks[c.topIdx]) + '/월)</span>'
-    + '<span>벤치마크·전환율은 <b>예시 시나리오 데이터</b></span>';
-}
-
-function renderOpts(all, selCalc){
-  var s = sc();
   var html = '';
-  for(var i=0;i<all.length;i++){
-    var o = all[i].opt, c = all[i].c;
-    var sel = o.id === state.opt;
-    var out;
-    if(o.id === 1){
-      out = '<span>기준선</span><span>ROAS <b>' + state.r.toFixed(2) + '</b></span>';
+  for(var i=0;i<k.length;i++){
+    html += '<div class="kpi' + (k[i].hero ? ' hero' : '') + '">'
+      + '<div class="k-lab">' + esc(k[i].lab) + ' ' + srcBadge(k[i].badge) + '</div>'
+      + '<div class="k-val">' + k[i].val + '</div>'
+      + '<div class="k-sub">' + k[i].sub + '</div></div>';
+  }
+  $('kpis').innerHTML = html;
+}
+
+/* ═══════════════════════ 렌더 — 격차 매트릭스 ═══════════════════════ */
+function renderGap(){
+  var rows = gapRows();
+  var html = '';
+  for(var i=0;i<rows.length;i++){
+    var r = rows[i];
+    var cls = r.good === true ? ' good' : (r.good === false ? ' bad' : '');
+    var mx = Math.max(r.barOurs || 0, r.barBench || 0) * 1.12 || 1;
+    var wo = Math.min(100, (r.barOurs || 0) / mx * 100), wb = Math.min(100, (r.barBench || 0) / mx * 100);
+    var bar;
+    if(r.barMode === 'dual'){
+      bar = '<div class="g-bar"><div class="track"></div><span class="duo" style="width:' + wo.toFixed(1) + '%"></span><span class="duo2" style="width:' + wb.toFixed(1) + '%"></span></div>';
     } else {
-      out = '<span>추가 매출 <b class="' + (c.added > 0 ? 'p' : 'n') + '">+' + wonShort(c.added) + '/월</b></span>'
-        + '<span>ROAS <b>' + c.roas2.toFixed(2) + '</b></span>'
-        + '<span>회수 <b>' + (c.payback === null ? '—' : Math.max(1, Math.round(c.payback)) + '일') + '</b></span>';
+      var fcls = r.good === true ? 'ok' : (r.good === false ? 'no' : '');
+      bar = '<div class="g-bar"><div class="track"></div><span class="fill ' + fcls + '" style="width:' + wo.toFixed(1) + '%"></span><em class="mark" style="left:' + wb.toFixed(1) + '%"></em></div>';
     }
-    html += '<button type="button" class="opt' + (sel ? ' sel' : ' no') + '" data-opt="' + o.id + '" role="radio" aria-checked="' + (sel ? 'true' : 'false') + '">'
-      + '<span class="o-top"><span class="o-no">' + o.id + '</span></span>'
-      + '<span class="o-name">' + esc(o.name) + '</span>'
-      + (o.tag ? '<span class="o-tag ' + (o.tagCls || '') + '">' + esc(o.tag) + '</span>' : '')
-      + '<span class="o-desc">' + esc(o.desc) + '</span>'
-      + '<span class="o-cost">도입비 ' + (o.inv ? wonShort(o.inv) : '₩0') + ' · 월 ' + (o.mon ? wonShort(o.mon) : '₩0') + '</span>'
-      + '<span class="o-out">' + out + '</span>'
-      + '</button>';
-  }
-  $('optGrid').innerHTML = html;
-
-  // 적용 후 퍼널 변화 요약
-  var rows = '<div class="ss-head">적용 후 퍼널 변화 <span>' + state.opt + '. ' + esc(selCalc.opt.name) + ' · 현행 → 적용 후</span></div>'
-    + '<div class="ss-row hd"><span>단계</span><span>막대 (회색=현행 · 파랑=적용 후)</span><span style="text-align:right">현행</span><span style="text-align:right">적용 후</span><span style="text-align:right">Δ</span></div>';
-  for(var t=0;t<4;t++){
-    var r1 = selCalc.rates[t], r2 = selCalc.rates2[t];
-    var m1 = Math.max(r1, r2, 1e-6);
-    var d = (r2 - r1) * 100;
-    var nm = s.stages[t+1].n;
-    rows += '<div class="ss-row">'
-      + '<span class="ss-n">→ ' + esc(nm) + '</span>'
-      + '<span class="ss-b"><i style="width:' + (r1/m1*100).toFixed(1) + '%"></i><i class="new" style="width:' + (r2/m1*100).toFixed(1) + '%; opacity:.55"></i></span>'
-      + '<span class="ss-v">' + pct(r1) + '</span>'
-      + '<span class="ss-v">' + pct(r2) + '</span>'
-      + '<span class="ss-d' + (d > 0.05 ? ' up' : '') + '">' + (d > 0.05 ? '+' : '') + d.toFixed(1) + '%p</span>'
+    html += '<div class="grow' + cls + '" data-g="' + r.key + '">'
+      + '<div class="g-name"><b>' + esc(r.name) + '</b><div class="g-srcs">' + srcBadge(r.srcs[0]) + srcBadge(r.srcs[1]) + '</div><small>' + esc(r.sub) + '</small></div>'
+      + '<div class="g-ours">' + r.oursFmt + '<small>' + esc(r.oursSub) + '</small></div>'
+      + bar
+      + '<div class="g-bench">' + r.benchFmt + '<small>' + esc(r.benchSub) + '</small></div>'
+      + '<div class="g-delta ' + r.deltaCls + '">' + r.deltaFmt + '</div>'
+      + '<div class="g-verdict"><span class="vd ' + r.vCls + '">' + esc(r.verdict) + '</span></div>'
+      + '<div class="g-opp' + (r.oppDim ? ' dim' : '') + '">' + r.oppFmt + (r.oppDim ? '' : ' <span class="src src-asm">가정</span>') + '<small>' + esc(r.oppSub) + '</small></div>'
       + '</div>';
   }
-  $('simSummary').innerHTML = rows;
+  $('gapRows').innerHTML = html;
 
-  var o = selCalc.opt;
-  $('simFoot').innerHTML = '<span><b>회수기간 = </b>(도입비 + 첫 달 비용) ÷ 일 순이득(추가 매출 − 월 비용)</span>'
-    + '<span>선택: <b>' + o.id + '. ' + esc(o.name) + '</b></span>'
-    + '<span>효과 배수·비용은 <b>예시 시나리오 가정치</b></span>';
+  if(state.s === 's1'){
+    var p = curPeriod();
+    $('gapTitle').textContent = '내부 실측 vs 2026 시장 격차 매트릭스 — ' + p.label;
+    $('gapDesc').textContent = '실측(손맨삭스 ' + p.label + ')과 2026 시장 중앙값을 같은 축에 놓고, 강점(녹색)과 경고(빨강)를 자동 판정합니다. 기준 기간을 바꾸면 bars·격차가 즉시 교체됩니다.';
+    var aovOpp = p.paid * 30 * (83403 - 14400);
+    $('gapFoot').innerHTML = '<span><b>판정 = </b>실측이 시장 벤치마크보다 유리하면 <b>우위</b>, 불리하면 <b>경고</b>. Meta 화면 vs 실결제는 자사몰 결제 완료 기준으로 재계산.</span>'
+      + '<span>행별 <b>월 기회액</b>은 단독 적용 기준(가정)이며 서로 중복 합산하지 않습니다 — 조합 효과는 STEP 3 시뮬레이터.</span>'
+      + '<span>현재 기간 1순위 금액: 객단가 격차 <b>월 +' + wonShort(aovOpp) + '</b> (실결제 ' + fmtN(p.paid) + '건/일 × ₩69,003 × 30일)</span>';
+  } else if(state.s === 's2'){
+    $('gapTitle').textContent = '디고 리뷰어 모집 · 콘텐츠 전환 — 실측 vs 2026 시장 격차';
+    $('gapDesc').textContent = '메타 52574685501207 30일 실측과 운영 상한(₩10,000/명), Datarize CRM·PowerReviews 벤치마크를 같은 축에 놓았습니다.';
+    $('gapFoot').innerHTML = '<span><b>모집 CPA 판정 기준</b> = 리뷰어 확보 상한 ₩10,000/명 (운영 기준 · 실측).</span>'
+      + '<span>30일 CPA <b>₩11,409</b>는 상한 +14.1% 초과 · 주간 CPA <b>₩9,381</b>·누적 <b>₩5,419</b>는 상한 이내.</span>'
+      + '<span>12/24~25 이틀 ₩17,446에 등록 0명 → <b>2026-12-25 23:54 KST OFF</b>.</span>';
+  } else {
+    var ind = curInd();
+    $('gapTitle').textContent = ind.name + ' — 업종 중앙값 기준선과의 격차';
+    $('gapDesc').textContent = '업종을 바꾸면 이 표와 KPI·퍼널·레버 기준선이 모두 Datarize 2026 해당 업종 중앙값으로 교체됩니다.';
+    $('gapFoot').innerHTML = '<span><b>출처</b> = Datarize 2026년 8~10월 업종별 자사몰 인덱스 (패션의류·뷰티·생활건강·식품).</span>'
+      + '<span>4개 업종 단순평균은 계산값이며 <b>시장</b> 배지로 표기.</span>'
+      + '<span>카페24 1,000개사 CVR 상위 20% <b>4.2%</b> · 하위 20% <b>0.7%</b> · 전체 중앙 <b>1.80%</b>.</span>';
+  }
 }
 
-function renderTop5(c){
-  var s = sc();
-  var items = top5(s, c);
-  var maxI = Math.max.apply(null, items.map(function(x){ return x.impact; }).concat([1]));
+/* ═══════════════════════ 렌더 — 플로우 스트립 ═══════════════════════ */
+function renderFlow(){
   var html = '';
-  for(var i=0;i<items.length;i++){
-    var it = items[i];
-    var stageTxt = it.kind === 'verify' ? '공통 · 측정·귀속' : ('0' + (it.stage+2) + ' ' + s.stages[it.stage+1].n);
-    html += '<div class="t5' + (i === 0 ? ' r1' : '') + '">'
-      + '<div class="t5-head"><span class="t5-rank">' + (i+1) + '</span><span class="t5-stage">' + esc(stageTxt) + '</span></div>'
-      + '<div class="t5-t">' + esc(it.t) + '</div>'
-      + (it.kind === 'verify' ? '<span class="t5-ver">검증 항목 · 재방문 가정 4%</span>' : '')
-      + '<div class="t5-meta"><span>잔여 누수 <b>' + wonShort(it.impact) + '/월</b></span>'
-      + '<span>회수 <b>' + (it.payback === null ? '—' : Math.max(1, Math.round(it.payback)) + '일') + '</b></span>'
-      + '<span>난이도 <b>' + esc(it.diff) + '</b></span></div>'
-      + '<div class="t5-bar"><i style="width:' + (it.impact / maxI * 100).toFixed(1) + '%"></i></div>'
-      + '</div>';
+  function fl(lab, val, sub, cls){ return '<div class="fl' + (cls ? ' ' + cls : '') + '"><span>' + esc(lab) + '</span><b>' + val + '</b><small>' + sub + '</small></div>'; }
+  if(state.s === 's1'){
+    var p = curPeriod();
+    var lastCls = (p.metaRoas - p.realRoas) > 0.01 ? 'hot' : (p.paidRev >= p.metaRev ? 'win' : '');
+    html = fl('① 노출', fmtN(p.imp), '도달 ' + fmtN(p.reach))
+      + fl('② 링크클릭', fmtN(p.clicks), 'CTR ' + pf(p.ctr,2) + ' · CPC ' + won(p.spend/p.clicks))
+      + fl('③ 결제시작', fmtN(p.payStart) + '건', won(p.spend/p.payStart) + '/건')
+      + fl('④ Meta 구매', fmtN(p.metaOrders) + '건', won(p.metaRev) + ' · 화면 ROAS ' + pf(p.metaRoas,1))
+      + fl('⑤ 자사몰 실결제', fmtN(p.paidOrders) + '건', won(p.paidRev) + ' · ROAS ' + pf(p.realRoas,1) + (p.unpaidOrders>0.01 ? ' · 무통장 ' + fmtN(p.unpaidOrders) + '건 ' + won(p.unpaidRev) : ''), lastCls);
+  } else if(state.s === 's2'){
+    html = fl('① 노출', '5,123', '30일 (11/27~12/26)')
+      + fl('② 클릭', '207', 'CTR 4.04% · CPC ₩496')
+      + fl('③ 랜딩', '154', '클릭→랜딩 74.4%')
+      + fl('④ 등록', '9건', '랜딩→등록 5.84% · CPA ₩11,409', 'hot')
+      + fl('⑤ 승인 리뷰어', '21명', '누적 CPA ₩5,419 · 주간 5명', 'win');
+  } else {
+    var b = baseOf();
+    var ind = curInd();
+    html = fl('① 월 광고비', won(state.spend), '가정 CPC ' + won(state.cpc))
+      + fl('② 클릭 (가정)', fmtN(b.clicks) + '회', 'CPC ' + won(state.cpc))
+      + fl('③ 상세', fmtN(b.pdpN) + '회', '방문→상세 ' + pf(ind.pdp,1) + ' (시장)')
+      + fl('④ 주문서', fmtN(b.checkoutN) + '회', '상세→주문서 ' + pf(ind.cart,1) + ' (시장)')
+      + fl('⑤ 결제', fmtN(b.paidN) + '건', '주문서→결제 ' + pf(ind.pay,1) + ' · ' + wonShort(b.revenue), 'win');
   }
-  $('top5Grid').innerHTML = html;
-  $('top5Desc').textContent = (state.opt === 1 ? '현행 기준' : state.opt + '. ' + s.opts[state.opt-1].name + ' 적용 후') + ' 남은 누수를 큰 순서로 정렬합니다.';
+  $('flowStrip').innerHTML = html;
 }
 
+/* ═══════════════════════ 렌더 — 퍼널 ═══════════════════════ */
+function renderFunnel(){
+  if(state.s === 's3'){
+    renderIndustryTable();
+    return;
+  }
+  $('funHead').style.display = '';
+  var rows = funnelData();
+  var maxLeak = 1, topIdx = -1;
+  for(var i=0;i<rows.length;i++){ if(rows[i].leak > maxLeak) maxLeak = rows[i].leak; }
+  for(var j=0;j<rows.length;j++){ if(rows[j].leak > 0 && (topIdx < 0 || rows[j].leak > rows[topIdx].leak)) topIdx = j; }
+  for(var k=0;k<rows.length;k++) rows[k].top = (k === topIdx);
+
+  var html = '';
+  for(var t=0;t<rows.length;t++){
+    var r = rows[t];
+    var isTop = r.top;
+    var rateBlock = '';
+    if(r.rate === null || r.rate === undefined){
+      rateBlock = '<div class="rnum">' + esc(r.rateText || '—') + '<small>' + esc(r.rateLabel || '') + '</small></div>'
+        + '<div class="rmeta"><span>' + esc(r.extra || r.cause || '') + '</span></div>';
+    } else {
+      var g = (r.bench !== null && r.bench !== undefined) ? r.bench : null;
+      var trackMax = Math.max(g !== null ? g * 1.65 : 0, r.rate * 1.1, 1e-6);
+      var w = Math.min(100, r.rate / trackMax * 100);
+      var bm = g !== null ? Math.min(100, g / trackMax * 100) : null;
+      rateBlock = '<div class="rnum">' + pf(r.rate, r.rate < 0.01 ? 2 : 1) + '<small>이탈 ' + pf(1 - r.rate, 1) + ' · ' + esc(r.rateLabel || '') + '</small></div>'
+        + '<div class="rbar"><i style="width:' + w.toFixed(1) + '%"></i>' + (bm !== null ? '<em style="left:' + bm.toFixed(1) + '%"></em>' : '') + '</div>'
+        + '<div class="rmeta"><span>' + esc(r.benchText || '시장 기준 없음') + '</span>'
+        + (r.deltaText ? '<span class="' + (r.deltaGood ? 'pos' : 'neg') + '">' + esc(r.deltaText) + '</span>' : '') + '</div>';
+    }
+    var cnt = (r.name === '방문' && state.s === 's1') ? fmtN(r.count) : fmtN(r.count);
+    html += '<div class="frow' + (isTop ? ' top' : '') + '" data-stage="' + t + '">'
+      + '<div class="f-num">' + r.num + '</div>'
+      + '<div class="f-name"><b>' + esc(r.name) + (isTop ? '<span class="f-tag">1순위 누수</span>' : '') + '</b><span>' + esc(r.sub) + '</span></div>'
+      + '<div class="f-cnt"><b>' + cnt + '</b><span>' + r.unit + '</span></div>'
+      + '<div class="f-rate">' + rateBlock + '</div>'
+      + '<div class="f-leak"><b>' + (r.leak > 0 ? wonShort(r.leak) : (r.leakText || '—')) + '</b><div class="lbar"><i style="width:' + (r.leak > 0 ? Math.max(6, r.leak / maxLeak * 100) : 0).toFixed(1) + '%"></i></div></div>'
+      + '<div class="f-cause">' + esc(r.cause) + (r.extra && !isTop && r.rate !== null && r.rate !== undefined && r.name !== '방문' && r.name !== '주문서' && r.name !== '실결제' ? ' · ' + esc(r.extra) : (r.extra && (r.name === '주문서' || r.name === '실결제') ? ' · ' + esc(r.extra) : '')) + '</div>'
+      + '</div>';
+  }
+  $('funnelRows').innerHTML = html;
+
+  if(state.s === 's1'){
+    var p = curPeriod();
+    $('funTitle').textContent = '자사몰 5단계 퍼널 — ' + p.label + ' · 어디서 새는가';
+    $('funDesc').textContent = '방문 → 상세 → 장바구니 → 주문서 → 실결제. 시장 벤치마크(Datarize 패션의류)보다 낮은 구간에 월 누수 추정을 붙이고 1순위를 자동 강조합니다.';
+    $('funFoot').innerHTML = '<span><b>월 누수 추정 = </b>(시장 벤치마크 − 현행 전환율) × 유입 × 잔여 전환율 × AOV ₩14,400 × 30일 <b>(가정)</b></span>'
+      + '<span>1순위 = <b>' + (topIdx >= 0 ? esc(rows[topIdx].name) + ' (' + esc(rows[topIdx].rateLabel) + ')' : '없음') + '</b>'
+      + (topIdx >= 0 ? ' · ' + wonShort(rows[topIdx].leak) + '/월' : '') + '</span>'
+      + '<span>객단가(₩14,400 vs 시장 ₩83,403)는 단계 누수에 넣지 않고 STEP 1 격차 매트릭스에서 별도 계산</span>';
+  } else {
+    $('funTitle').textContent = '디고 리뷰어 모집 퍼널 — 메타 30일 실측 (11/27~12/26)';
+    $('funDesc').textContent = '노출 → 클릭 → 랜딩 → 등록 → 승인 리뷰어. 랜딩→등록 5.84%가 1순위 누수이며, 12/24~25 이틀 등록 0명으로 광고는 OFF 상태입니다.';
+    $('funFoot').innerHTML = '<span><b>월 누수 추정 (가정) = </b>랜딩 미등록 145명 × Datarize 주문서이탈 CVR 4.33% × 리뷰어 1명 기대 가치 ₩29,000</span>'
+      + '<span>30일 지출 ₩102,679 · 등록 9명 · <b>CPA ₩11,409</b> (상한 ₩10,000 초과 +14.1%)</span>'
+      + '<span>주간 CPA ₩9,381 · 누적 CPA ₩5,419 — 상한 이내 (실측)</span>';
+  }
+}
+
+function renderIndustryTable(){
+  var ind = curInd();
+  $('funHead').style.display = 'none';
+  $('funTitle').textContent = '업종별 자사몰 인덱스 비교 — Datarize 2026 (8~10월)';
+  $('funDesc').textContent = '업종을 바꾸면 선택한 행이 강조되고, 이 화면의 모든 기준선이 그 업종 중앙값으로 교체됩니다.';
+  var cols = [
+    ['aov', '중앙 AOV', function(v){ return won(v); }],
+    ['cvr', 'CVR', function(v){ return pf(v,2); }],
+    ['pdp', '방문→상세', function(v){ return pf(v,1); }],
+    ['cart', '상세→주문서', function(v){ return pf(v,1); }],
+    ['pay', '주문서→결제', function(v){ return pf(v,1); }],
+    ['crm', '주문서이탈 CVR', function(v){ return v ? pf(v,2) : '—'; }]
+  ];
+  var html = '<table class="itbl"><thead><tr><th>업종</th>';
+  for(var c=0;c<cols.length;c++) html += '<th>' + cols[c][1] + '</th>';
+  html += '</tr></thead><tbody>';
+  for(var i=0;i<IND_KEYS.length;i++){
+    var k = IND_KEYS[i], o = IND[k];
+    html += '<tr class="' + (k === state.ind ? 'on' : '') + '"><td><b>' + esc(o.name) + '</b>' + (k === state.ind ? ' <span class="src src-mkt">선택</span>' : '') + '</td>';
+    for(var c2=0;c2<cols.length;c2++){
+      var key = cols[c2][0];
+      html += '<td>' + (key === 'crm' ? (o.crm ? '<b>' + cols[c2][2](o.crm) + '</b><small>×9.0배</small>' : '<span style="color:#5f6f82">미수집</span>') : '<b>' + cols[c2][2](o[key]) + '</b>') + '</td>';
+    }
+    html += '</tr>';
+  }
+  html += '</tbody></table>';
+  var perfoot = state.spend / state.cpc; // clicks
+  var p = IND[state.ind];
+  var pdp = perfoot * p.pdp, chk = pdp * p.cart, paid = chk * p.pay;
+  $('funnelRows').innerHTML = html;
+  $('funFoot').innerHTML = '<span><b>' + esc(ind.name) + ' 기준선</b> — 월 광고비 ' + won(state.spend) + ' · 가정 CPC ' + won(state.cpc) + ' → 클릭 ' + fmtN(perfoot) + '회 → 상세 ' + fmtN(pdp) + ' → 주문서 ' + fmtN(chk) + ' → 결제 ' + fmtN(paid) + '건 → <b>' + wonShort(paid * p.aov) + '</b> (가정)</span>'
+    + '<span>같은 방문에서 카페24 상위 20% CVR 4.2%를 내면 ' + fmtN(perfoot*0.042) + '건 → ' + wonShort(perfoot*0.042*p.aov) + ' (중앙 대비 +' + wonShort(Math.max(0, perfoot*0.042*p.aov - paid*p.aov)) + ')</span>'
+    + '<span>뷰티는 네이버페이 결제 비중 27.6% (Datarize)</span>';
+}
+
+/* ═══════════════════════ 렌더 — 레버 ═══════════════════════ */
+var LEV_TEXT = {
+  s1:{
+    1:{name:'무통장·주문서 이탈 회수 자동화', tags:['mkt','real'],
+      desc:'주문서 이탈 + 무통장 미결제를 알림톡·SMS 2단계로 회수. Datarize 2026 주문서이탈 캠페인 CVR 패션잡화 4.33%(×7.8배) 보수값 — 패션의류는 7.04%(×9.0배).',
+      ctl:function(b,p){ return '회수 대상 <b>' + fmtN(p.checkout - p.paid) + '건/일</b> (주문서 ' + fmtN(p.checkout) + ' − 실결제 ' + fmtN(p.paid) + ') × <b>4.33%</b> = +' + fmtN((p.checkout-p.paid)*0.0433) + '건/일'; }},
+    2:{name:'세트·번들 객단가 업셀', tags:['real','asm'],
+      desc:'벨트 1+1 단품 집중 구조를 3종 번들·양말 세트로 업셀. 현재 AOV ₩14,400 → 슬라이더 목표 객단가. 전환율 변화는 넣지 않는 보수 가정.',
+      ctl:null},
+    3:{name:'승인 리뷰 시각 UGC 전환', tags:['mkt','real'],
+      desc:'승인 리뷰 33건 중 시각물 1건(3.0%)을 포토·숏폼으로 전환. PowerReviews 시각 UGC 상호작용 시 전환율 +91.4%(3.4%→6.6%) · 의류·패션 +119.1%.',
+      ctl:null},
+    4:{name:'실결제 기준 ROAS 보정 + cvtr.kr 귀속 복구', tags:['real','asm'],
+      desc:'Meta 화면 ROAS(무통장 미결제 포함) 대신 실결제 ROAS를 단일 기준으로 고정하고, cvtr.kr 귀속 누락(클릭 99 → 주문 0)을 복구. 귀속 회수 = 월 실결제의 3% (가정).',
+      ctl:function(b,p){ return '보정 전 Meta 화면 <b>' + pf(p.metaRoas,1) + '</b> → 실결제 <b>' + pf(p.realRoas,1) + '</b> · 과대 <b>' + sgn(Math.round(p.metaRoas*1000)/10 - Math.round(p.realRoas*1000)/10,1) + '%p</b> 제거 · 귀속 회수 <b>' + won(b.l4) + '/월</b>'; }}
+  },
+  s2:{
+    1:{name:'등록 이탈 회수 자동화 (리마인드 2단계)', tags:['real','mkt'],
+      desc:'랜딩 154 → 등록 9 (5.84%). 미등록 145명에 리마인드 캠페인을 적용 — Datarize 주문서이탈 CVR 4.33% 보수값 기준.',
+      ctl:function(b){ return '랜딩 미등록 <b>' + fmtN(b.abandon) + '명</b> × <b>4.33%</b> = +' + fmtN(b.abandon*0.0433) + '명/월'; }},
+    2:{name:'리뷰어 1인당 콘텐츠 가치 업셀', tags:['asm'],
+      desc:'리뷰어 1명 기대 가치 ₩29,000 → 슬라이더로 상향 (시각 UGC 제작 포함). 가정치.',
+      ctl:null},
+    3:{name:'승인 리뷰 시각 UGC 전환', tags:['mkt','real'],
+      desc:'승인 리뷰 33건 중 시각물 1건(3.0%)을 포토·숏폼으로 전환. PowerReviews 시각 UGC 상호작용 시 전환율 +91.4% · 의류·패션 +119.1%.',
+      ctl:null},
+    4:{name:'cvtr.kr 귀속 복구 + 실결제 기준 보정', tags:['real','asm'],
+      desc:'제휴 링크 14개 · 클릭 99 → 실주문 0건(QA #14·#15). 누락 귀속 회수 = 99클릭 × 자사몰 CVR 1.8% × AOV ₩14,400 = ₩25,632 (가정).',
+      ctl:function(b){ return 'cvtr 클릭 <b>99</b> × 자사몰 CVR <b>1.8%</b> × ₩14,400 = <b>' + won(b.l4) + '/월</b> (가정)'; }}
+  },
+  s3:{
+    1:{name:'주문서이탈 회수 자동화', tags:['mkt','asm'],
+      desc:'업종 중앙 퍼널의 주문서 이탈에 CRM 캠페인 적용 — Datarize 2026 주문서이탈 CVR 7.04%(패션의류) / 4.33%(패션잡화 대체).',
+      ctl:function(b, ind){ return '주문서 이탈 <b>' + fmtN(b.checkout - b.paidN) + '건/월</b> × <b>' + pf(b.r1,2) + '</b> = +' + fmtN((b.checkout-b.paidN)*b.r1) + '건/월'; }},
+    2:{name:'세트·번들 객단가 업셀', tags:['mkt','asm'],
+      desc:'업종 중앙 AOV에서 번들 설계로 목표 AOV 상향. 전환율 변화는 넣지 않는 보수 가정.',
+      ctl:null},
+    3:{name:'승인 리뷰 시각 UGC 전환', tags:['mkt'],
+      desc:'PowerReviews 시각 UGC 상호작용 시 전환율 +91.4%(3.4%→6.6%) · 의류·패션 +119.1%.',
+      ctl:null},
+    4:{name:'실결제 기준 ROAS 보정 + 귀속 복구', tags:['asm'],
+      desc:'Meta 화면 ROAS 대신 실결제 기준으로 고정, 귀속 누락 복구 3% (가정).',
+      ctl:function(b){ return '귀속 회수 <b>' + won(b.l4) + '/월</b> (월 실결제의 3% · 가정)'; }}
+  }
+};
+
+function renderLevers(sim){
+  var b = sim.b;
+  var txt = LEV_TEXT[state.s];
+  var ind = state.s === 's3' ? curInd() : null;
+  var per = state.s === 's1' ? curPeriod() : null;
+
+  for(var k=1;k<=4;k++){
+    var t = txt[k];
+    $('l' + k + 'Name').textContent = t.name;
+    var tagsHtml = '';
+    for(var i=0;i<t.tags.length;i++) tagsHtml += srcBadge(t.tags[i]);
+    $('l' + k + 'Tags').innerHTML = tagsHtml;
+    $('l' + k + 'Desc').textContent = t.desc;
+    if(t.ctl) $('l' + k + 'Ctl').innerHTML = t.ctl(b, per || ind);
+    var on = sim.A[k];
+    $('lev' + k).classList.toggle('on', on);
+    $('lv' + k).checked = on;
+    $('l' + k + 'Out').textContent = (on ? '+' : '단독 +') + wonShort(sim.contrib[k]) + '/월';
+  }
+  // L2 slider
+  $('l2Slab').textContent = b.aovLabel;
+  $('inAov').min = b.aovMin; $('inAov').max = b.aovMax; $('inAov').step = b.aovStep;
+  var av = aovValue(b);
+  if(document.activeElement !== $('inAov')) $('inAov').value = av;
+  $('l2Sval').textContent = won(av);
+  $('l2Min').textContent = won(b.aovMin);
+  $('l2Max').textContent = won(b.aovMax);
+  // L3 mode
+  var mbtns = $('l3Mode').querySelectorAll('button');
+  for(var m=0;m<mbtns.length;m++) mbtns[m].classList.toggle('on', mbtns[m].getAttribute('data-m') === state.mode);
+  $('l3Note').innerHTML = 'PowerReviews 벤치마크 대비 <b>' + L3_LABEL[state.mode] + '</b> 적용' + (state.mode === 'cons' ? ' (전체 +91.4%의 50% 절감 · 가정)' : (state.mode === 'opt' ? ' (의류·패션 +119.1%)' : ' (전체 상품 페이지 +91.4%)'));
+
+  // 결과 카드
+  var resHtml = '';
+  resHtml += '<div class="res hero"><div class="rl">월 예상 추가 실매출 ' + srcBadge('asm') + '</div>'
+    + '<div class="rv">' + (sim.added > 1 ? '+' + wonShort(sim.added) : '₩0') + '</div>'
+    + '<div class="rs">' + (sim.nAct > 0 ? '레버 ' + sim.nAct + '/4 적용 · 활성 월비용 ' + won(sim.mon) + ' 차감 ' + (sim.net > 0 ? '전 +' + wonShort(sim.net) + '/월 순이득' : '후 —') : '레버를 켜면 즉시 계산됩니다 (L1~L4 조합)') + '</div></div>';
+  resHtml += '<div class="res"><div class="rl">예상 실결제 ROAS ' + srcBadge('asm') + '</div>'
+    + '<div class="rv">' + pf(sim.roasAfter, 1) + '</div>'
+    + '<div class="rs">현행 ' + pf(sim.roasBase, 1) + ' → ' + pf(sim.roasAfter, 1) + ' · 지출 ' + won(b.spend) + ' + 월비용 ' + won(sim.mon) + '</div></div>';
+  var bepCls = sim.cpaAfter <= sim.bep ? 'pos' : 'neg';
+  resHtml += '<div class="res"><div class="rl">BEP CPA ' + srcBadge('asm') + '</div>'
+    + '<div class="rv">' + won(sim.bep) + '</div>'
+    + '<div class="rs">AOV ' + won(sim.cur.aov) + ' × 기여이익률 ' + state.margin + '% · 현재 CPA ' + won(sim.cpaBase) + ' → 적용 후 <b class="' + bepCls + '">' + won(sim.cpaAfter) + '</b> (' + (sim.cpaAfter <= sim.bep ? 'BEP 이내' : 'BEP 초과') + ')</div></div>';
+  resHtml += '<div class="res"><div class="rl">투자 회수기간 ' + srcBadge('asm') + '</div>'
+    + '<div class="rv">' + (sim.payback === null ? '—' : Math.max(1, Math.round(sim.payback)) + '<small>일</small>') + '</div>'
+    + '<div class="rs">' + (sim.payback === null ? (sim.inv === 0 ? '레버를 켜면 계산됩니다' : '월 순이득이 0 이하 — 회수 불가') : '도입비 ' + won(sim.inv) + ' ÷ 일 순이득 ' + won(sim.net/30) + ' (' + sim.nAct + '/4 레버 기준)') + '</div></div>';
+  $('resCards').innerHTML = resHtml;
+
+  // 레버별 기여 bar
+  var maxC = 1;
+  for(var c=1;c<=4;c++){ var av2 = Math.abs(sim.contrib[c]); if(av2 > maxC) maxC = av2; }
+  var bars = '';
+  for(var kk=1;kk<=4;kk++){
+    var cc = sim.contrib[kk];
+    bars += '<div class="lb' + (sim.A[kk] ? ' on' : '') + '"><span class="n">L' + kk + ' ' + esc(txt[kk].name) + '</span>'
+      + '<span class="b"><i style="width:' + (Math.max(0, cc) / maxC * 100).toFixed(1) + '%"></i></span>'
+      + '<span class="v">' + (sim.A[kk] ? (cc >= 0 ? '+' : '−') + wonShort(Math.abs(cc)) : '단독 +' + wonShort(Math.max(0, cc))) + '</span></div>';
+  }
+  $('levBars').innerHTML = bars;
+
+  // Before → After
+  function ba(l, v1, v2, d, dcls){
+    return '<div class="ba"><span class="l">' + l + '</span><span class="v1">' + v1 + '</span><span class="ar">→</span><span class="v2">' + v2 + '</span><span class="d ' + (dcls || '') + '">' + d + '</span></div>';
+  }
+  var baHtml = '';
+  baHtml += ba('월 실매출', wonShort(b.revenue), wonShort(sim.cur.rev), sim.added > 1 ? '+' + wonShort(sim.added) : '—', sim.added > 1 ? 'pos' : '');
+  baHtml += ba('실결제 ROAS', pf(sim.roasBase,1), pf(sim.roasAfter,1), sgn((sim.roasAfter - sim.roasBase)*100, 1) + '%p', sim.roasAfter >= sim.roasBase ? 'pos' : 'neg');
+  baHtml += ba('CPA', won(sim.cpaBase), won(sim.cpaAfter), sgn((sim.cpaAfter/sim.cpaBase - 1)*100, 1) + '%', sim.cpaAfter <= sim.cpaBase ? 'pos' : 'neg');
+  baHtml += ba('AOV', won(b.aov), won(sim.cur.aov), sgn((sim.cur.aov/b.aov - 1)*100, 1) + '%', sim.cur.aov >= b.aov ? 'pos' : 'neg');
+  var unitLab = state.s === 's2' ? '월 등록 리뷰어' : '월 주문';
+  baHtml += ba(unitLab, fmtN(b.orders) + (state.s === 's2' ? '명' : '건'), fmtN(sim.cur.orders) + (state.s === 's2' ? '명' : '건'), sgn((sim.cur.orders/b.orders - 1)*100, 1) + '%', sim.cur.orders >= b.orders ? 'pos' : 'neg');
+  if(b.cap) baHtml += ba('상한 대비 CPA', sgn((sim.cpaBase/b.cap - 1)*100, 1) + '%', sgn((sim.cpaAfter/b.cap - 1)*100, 1) + '%', '상한 ' + won(b.cap), sim.cpaAfter <= b.cap ? 'pos' : 'neg');
+  else baHtml += ba('BEP 대비', sim.cpaBase <= sim.bep ? '이내' : '초과', sim.cpaAfter <= sim.bep ? '이내' : '초과', 'BEP ' + won(sim.bep), sim.cpaAfter <= sim.bep ? 'pos' : 'neg');
+  $('baWrap').innerHTML = baHtml;
+
+  $('mgVal').textContent = state.margin + '%';
+  if(document.activeElement !== $('inMargin')) $('inMargin').value = state.margin;
+
+  // desc & foot
+  if(state.s === 's1'){
+    $('levDesc').textContent = '기간 기준 ' + per.label + ' 실측(하루)을 30일로 환산한 기준선 위에서, 레버 4종을 켜고 끄며 월 추가 실매출·실결제 ROAS·BEP CPA·회수기간을 즉시 계산합니다.';
+    $('levFoot').innerHTML = '<span><b>기준선 = </b>' + per.label + ' 실측 × 30일: 지출 ' + won(b.spend) + ' · 실결제 ' + won(b.revenue) + ' (' + fmtN(b.orders) + '건) · AOV ' + won(b.aov) + ' · CPA ' + won(sim.cpaBase) + '</span>'
+      + '<span>BEP CPA = AOV × 기여이익률 ' + state.margin + '% (가정) · <b>적자 기준선</b>: AOV ₩14,400 × 40% = ₩5,760 < CPA ' + won(sim.cpaBase) + '</span>'
+      + '<span>모든 효과 배수·비용·기여이익률은 <b>가정</b>, 전환율 벤치마크는 <b>시장</b>, 기준 수치는 <b>실측</b></span>';
+  } else if(state.s === 's2'){
+    $('levDesc').textContent = '메타 30일 실측(지출 ₩102,679 · 등록 9명)을 기준선으로, 레버 4종을 조합해 월 추가 가치·투자 회수·CPA를 계산합니다.';
+    $('levFoot').innerHTML = '<span><b>기준선 = </b>메타 30일 실측: 지출 ' + won(b.spend) + ' · 등록 9명 · CPA ' + won(sim.cpaBase) + ' · 리뷰어 1명 기대 가치 ' + won(b.aov) + ' (가정)</span>'
+      + '<span>리뷰어 확보 상한 <b>₩10,000/명</b> (운영 기준 · 실측)</span>'
+      + '<span>모든 효과 배수·비용·기여이익률은 <b>가정</b></span>';
+  } else {
+    $('levDesc').textContent = ind.name + ' 중앙값(Datarize 2026) 기준선 위에서 월 광고비·CPC 가정과 레버 4종을 조합해 예상 실결제 ROAS·BEP CPA·회수기간을 계산합니다.';
+    $('levFoot').innerHTML = '<span><b>기준선 = </b>' + ind.name + ' 중앙 퍼널 × 월 광고비 ' + won(b.spend) + ' ÷ 가정 CPC ' + won(state.cpc) + ' → 결제 ' + fmtN(b.orders) + '건 · ' + wonShort(b.revenue) + ' · ROAS ' + pf(sim.roasBase,1) + '</span>'
+      + '<span>BEP CPA = AOV × 기여이익률 ' + state.margin + '% (가정)</span>'
+      + '<span>모든 효과 배수·비용·CPC는 <b>가정</b>, 업종 기준선은 <b>시장</b></span>';
+  }
+}
+
+/* ═══════════════════════ 렌더 — 플레이북 ═══════════════════════ */
+var PLAYBOOK = {
+  s1:[
+    {stage:'자사몰 · 주문서', t:'무통장·주문서 이탈 2단계 회수 자동화 (카페24 알림톡+SMS)', owner:'손맨삭스 운영', impact:'월 +₩112,234 (가정 · 12/25 이탈 6건/일 × 4.33%)', kpi:'미결제 회수율 ≥ 4.33% · 대시보드 입금전 0건', rollback:'2주 회수 0건 또는 수신거부 ≥ 1% → 중단'},
+    {stage:'상품 · 객단가', t:'벨트 1+1 → 3종 번들·양말 세트 업셀 (AOV ₩14,400 → ₩24,000)', owner:'상품기획', impact:'월 +₩576,000 (가정 · 2건/일 × ₩9,600 × 30일)', kpi:'AOV ≥ ₩24,000 · 번들 선택률 ≥ 15%', rollback:'반품률 > 5% 또는 2주 AOV +10% 미달 → 원복'},
+    {stage:'상세 · 전환', t:'승인 리뷰 33건 → 시각 UGC 10건(포토 6·10초 숏폼 4) 제작·상세 상단 배치', owner:'디고 콘텐츠', impact:'CVR +45.7~91.4% (시장 PowerReviews +91.4%)', kpi:'상세→주문서 7.3% → 10.2% · 시각 UGC 3.0% → 30%', rollback:'2주 CVR −10% 이상 하락 → 이전 상세로 원복'},
+    {stage:'광고 · 기준', t:'Meta 화면 ROAS 대신 실결제 ROAS 단일 기준 고정 + 일예산 재판정', owner:'광고 운영', impact:'과대 +54.6%p 제거 · 12/25 실결제 ROAS 109.4%', kpi:'실결제 ROAS ≥ 227% 전까지 일예산 증액 중단 (제안 ₩25,000)', rollback:'실결제 ROAS 2주 연속 ≥ 227% → 증액 검토'},
+    {stage:'측정 · 귀속', t:'cvtr.kr 어필리에이트 귀속 복구 (14링크 · 99클릭 → 0주문)', owner:'디고 개발 (QA #14·#15)', impact:'누락 1.8건 ≈ ₩25,632/월 (가정 · 99클릭 × CVR 1.8%)', kpi:'클릭→주문 귀속 ≥ 1건 · 귀속률 ≥ 1.8%', rollback:'기존 주문 원장 대조 불일치 시 롤백'}
+  ],
+  s2:[
+    {stage:'광고 · 게이트', t:'모집 광고 재개 게이트 — 상한 ₩10,000/명 이내일 때만 재개', owner:'광고 운영', impact:'30일 CPA ₩11,409 (상한 +14.1% 초과) · 12/24~25 ₩17,446 → 등록 0', kpi:'재개 첫 7일 CPA ≤ ₩10,000 · 등록 ≥ 1명', rollback:'7일 등록 0 또는 CPA > ₩10,000 → 즉시 OFF'},
+    {stage:'랜딩 · 등록', t:'랜딩→등록 5.84% 리마인드 자동화 (랜딩 154 → 등록 9)', owner:'디고 개발', impact:'(154−9) × 4.33% = +6.3명/월 · 가치 +₩182,000 (가정)', kpi:'랜딩→등록 ≥ 10% · 등록 0 3일 연속 해소', rollback:'2주 등록 0 → 중단'},
+    {stage:'콘텐츠 · UGC', t:'승인 리뷰 33건 → 시각 UGC 10건 제작 (영상 0건 해소)', owner:'디고 콘텐츠', impact:'시각 UGC 3.0% → 30% · CVR +91.4% (시장)', kpi:'시각물 비중 ≥ 30% · 영상 ≥ 4건', rollback:'2주 CVR 하락 → 이전 소재로 원복'},
+    {stage:'측정 · 귀속', t:'cvtr.kr 귀속 복구 — 14링크 · 99클릭 → 실주문 0건', owner:'디고 개발 (QA #14·#15)', impact:'누락 1.8건 ≈ ₩25,632/월 (가정)', kpi:'귀속 주문 ≥ 1건 · 귀속률 ≥ 1.8%', rollback:'주문 원장 불일치 시 롤백'},
+    {stage:'정산 · 충전', t:'정산 보류 7건 ₩128,980 · 손맨삭스 3개 캠페인 충전 잔액 ₩0 해소', owner:'운영·정산', impact:'1일 지연 정산 · 구매 대기 19건 정체 해소', kpi:'정산 지연 0일 · 충전 잔액 > 0', rollback:'정산 오류 발견 시 지급 중단'}
+  ],
+  s3:[
+    {stage:'진단 · 기준', t:'3일 E2E 실측 진단 (광고→결제 왕복) + 실결제 ROAS 기준 고정', owner:'와플러스', impact:'Meta 화면 과대집계(+54.6%p 실측 사례) 제거', kpi:'실결제 1건 이상 실측 · 실결제 ROAS 산출', rollback:'—'},
+    {stage:'주문서 · 회수', t:'주문서이탈 회수 자동화 (Datarize 7.04% 패션의류 / 4.33% 패션잡화)', owner:'와플러스 CRM', impact:'주문서 이탈 × 업종 CVR 회수 (시장)', kpi:'주문서이탈 캠페인 CVR ≥ 업종 벤치마크', rollback:'2주 회수 0건 → 중단'},
+    {stage:'상품 · 객단가', t:'번들·세트 객단가 설계 (업종 중앙 AOV 기준)', owner:'광고주 상품기획', impact:'AOV ×1.2~1.6 (가정)', kpi:'AOV ≥ 업종 중앙값', rollback:'반품률 > 5% → 원복'},
+    {stage:'콘텐츠 · UGC', t:'승인 리뷰 시각 UGC (PowerReviews +91.4% · 패션 +119.1%)', owner:'디고 콘텐츠', impact:'CVR +91.4~119.1% (시장)', kpi:'시각 UGC 비중 ≥ 30%', rollback:'2주 CVR 하락 → 원복'},
+    {stage:'측정 · 귀속', t:'cvtr.kr·자사몰 귀속 정리 + 실결제 기준 리포트', owner:'디고 개발', impact:'귀속 누락 회수 3% (가정)', kpi:'귀속률 ≥ 자사몰 CVR 1.8%', rollback:'원장 불일치 시 롤백'}
+  ]
+};
+function renderPlaybook(){
+  var arr = PLAYBOOK[state.s];
+  var html = '';
+  for(var i=0;i<arr.length;i++){
+    var it = arr[i];
+    html += '<div class="pb' + (i === 0 ? ' r1' : '') + '">'
+      + '<div class="pb-head"><span class="pb-rank">' + (i+1) + '</span><span class="pb-stage">' + esc(it.stage) + '</span></div>'
+      + '<b class="pb-t">' + esc(it.t) + '</b>'
+      + '<div class="pb-rows">'
+      + '<div><span>오너</span><b>' + esc(it.owner) + '</b></div>'
+      + '<div class="imp"><span>예상 임팩트</span><b>' + esc(it.impact) + '</b></div>'
+      + '<div><span>성공 KPI</span><b>' + esc(it.kpi) + '</b></div>'
+      + '<div class="rb"><span>중단(롤백)</span><b>' + esc(it.rollback) + '</b></div>'
+      + '</div></div>';
+  }
+  $('pbGrid').innerHTML = html;
+  $('pbDesc').textContent = state.s === 's1' ? '손맨삭스 자사몰 · 실측 12/25 기준. 오너·예상 임팩트·성공 KPI·중단(롤백) 기준까지 — 바로 배정할 수 있게.'
+    : (state.s === 's2' ? '디고 리뷰어 모집 · 메타 30일 실측 기준. 오너·예상 임팩트·성공 KPI·중단(롤백) 기준까지.'
+    : curInd().name + ' · 2026 시장 벤치마크 기준 신규 광고주 제안 플레이북.');
+}
+
+/* ═══════════════════════ 렌더 — 체크리스트 ═══════════════════════ */
 function renderChecklist(){
   var items = [];
   for(var i=0;i<CHECK_ITEMS.length;i++){
@@ -995,17 +1675,15 @@ function renderChecklist(){
   }
   var html = '';
   for(var k=0;k<items.length;k++){
-    var i = items[k], st = state.chk[i];
-    html += '<button type="button" class="chk ' + st + '" data-chk="' + i + '" title="눌러서 상태 변경">'
+    var idx = items[k], st = state.chk[idx];
+    html += '<button type="button" class="chk ' + st + '" data-chk="' + idx + '" title="눌러서 상태 변경">'
       + '<span class="chk-ico">' + ST_ICON[st] + '</span>'
-      + '<span class="chk-body"><b>' + esc(CHECK_ITEMS[i].n) + '</b><span>' + esc(CHECK_ITEMS[i].d) + '</span></span>'
-      + '<span class="chk-st">' + ST_LABEL[st] + '</span>'
-      + '</button>';
+      + '<span class="chk-body"><b>' + esc(CHECK_ITEMS[idx].n) + '</b><span>' + esc(CHECK_ITEMS[idx].d) + '</span></span>'
+      + '<span class="chk-st">' + ST_LABEL[st] + '</span></button>';
   }
   if(!html) html = '<div class="chk-empty">이 상태의 항목이 없습니다.</div>';
   $('checkList').innerHTML = html;
-
-  var cnt = { all:6, done:0, wip:0, todo:0 };
+  var cnt = { all:CHECK_ITEMS.length, done:0, wip:0, todo:0 };
   for(var j=0;j<state.chk.length;j++) cnt[state.chk[j]]++;
   var chips = $('chkChips').querySelectorAll('button');
   for(var c=0;c<chips.length;c++){
@@ -1017,158 +1695,196 @@ function renderChecklist(){
     + '<span>실측 기준: <b>#협찬</b> 1단어 표기 · <b>cvtr.kr</b> 귀속 · <b>환급 전 게이트</b> (2026-12-21~25 기준)</span>';
 }
 
-/* ───────────────────────── 리포트 (1장) ───────────────────────── */
-function reportText(c){
-  var s = sc();
-  var items = top5(s, c);
+/* ═══════════════════════ 리포트 (1장) ═══════════════════════ */
+function ctxLabel(){
+  if(state.s === 's1'){ var p = curPeriod(); return '손맨삭스 자사몰 · 실측 · ' + p.label; }
+  if(state.s === 's2') return '디고 리뷰어 모집 · 실측 · 메타 30일 (11/27~12/26)';
+  return '신규 광고주 제안 · 시장 벤치마크 · ' + curInd().name;
+}
+function activeLevers(){
+  var arr = [];
+  for(var k=1;k<=4;k++) if(state.l[k]) arr.push('L' + k + ' ' + LEV_TEXT[state.s][k].name);
+  return arr;
+}
+function reportText(sim){
+  var b = sim.b;
   var L = [];
-  L.push('[디고 AI · 커머스 누수 진단 1장 리포트]');
-  L.push('시나리오: ' + s.short + '  |  2026-12-26  |  예시 시나리오 데이터');
+  L.push('[디고 AI · 퍼포먼스 누수 진단 v2 — 1장 리포트]');
+  L.push('시나리오: ' + ctxLabel() + '  |  2026-12-26  |  실측·시장·가정 배지 구분');
   L.push('');
-  L.push('■ 1순위 누수: ' + s.stages[c.topIdx+1].n + ' — ' + wonShort(c.leaks[c.topIdx]) + '/월 (현행 ' + pct(c.rates[c.topIdx]) + ' → 벤치 ' + pct(s.g[c.topIdx]) + ')');
-  L.push('  원인: ' + s.causes[c.topIdx]);
-  L.push('  월 광고비 ' + won(state.m) + ' · 객단가 ' + won(state.a) + ' · 현재 ROAS ' + state.r.toFixed(2) + ' · 월 매출 ' + won(c.rev1));
+  L.push('■ 지금 새는 곳 (실측 vs 2026 시장)');
+  var g = gapRows();
+  for(var i=0;i<g.length;i++) L.push('  - ' + g[i].name + ': ' + g[i].oursFmt + ' vs ' + g[i].benchFmt + ' (' + g[i].deltaFmt + ', ' + g[i].verdict + ')');
   L.push('');
-  L.push('■ 선택 개선안: ' + c.opt.id + '. ' + c.opt.name + ' — ' + c.opt.desc);
-  L.push('  도입비 ' + won(c.opt.inv) + ' · 월 비용 ' + won(c.opt.mon));
-  L.push('  추가 매출 ' + (c.added > 1 ? '+' + wonShort(c.added) + '/월' : '—') + ' · 예상 ROAS ' + c.roas2.toFixed(2) + '배 · 회수기간 ' + (c.payback === null ? '—' : Math.max(1, Math.round(c.payback)) + '일'));
+  L.push('■ 레버 조합 (' + (sim.nAct ? sim.nAct + '/4: ' + activeLevers().join(' / ') : '없음 — 기준선') + ')');
+  L.push('  월 예상 추가 실매출: ' + (sim.added > 1 ? '+' + wonShort(sim.added) : '₩0') + ' (가정) · 활성 월비용 ' + won(sim.mon));
+  L.push('  예상 실결제 ROAS: ' + pf(sim.roasAfter,1) + ' (현행 ' + pf(sim.roasBase,1) + ') · BEP CPA ' + won(sim.bep) + ' (AOV ' + won(sim.cur.aov) + ' × 기여이익률 ' + state.margin + '%)');
+  L.push('  현재 CPA ' + won(sim.cpaBase) + ' → 적용 후 ' + won(sim.cpaAfter) + ' · 투자 회수기간 ' + (sim.payback === null ? '—' : Math.max(1, Math.round(sim.payback)) + '일'));
   L.push('');
-  L.push('■ 우선순위 TOP 5 (적용 후 잔여 누수 기준)');
-  for(var i=0;i<items.length;i++){
-    var it = items[i];
-    L.push('  ' + (i+1) + '. ' + it.t + ' — ' + wonShort(it.impact) + '/월 · 회수 ' + (it.payback === null ? '—' : Math.max(1, Math.round(it.payback)) + '일') + ' · 난이도 ' + it.diff);
-  }
+  L.push('■ 이번 주 실행 플레이북 TOP 5');
+  var pb = PLAYBOOK[state.s];
+  for(var j=0;j<pb.length;j++) L.push('  ' + (j+1) + '. ' + pb[j].t + ' — 오너 ' + pb[j].owner + ' · ' + pb[j].impact);
   L.push('');
   L.push('■ 실행 준비 체크리스트');
-  for(var j=0;j<CHECK_ITEMS.length;j++) L.push('  [' + ST_LABEL[state.chk[j]] + '] ' + CHECK_ITEMS[j].n);
+  var line = '';
+  for(var m=0;m<CHECK_ITEMS.length;m++) line += '[' + ST_LABEL[state.chk[m]] + '] ' + CHECK_ITEMS[m].n + '  ';
+  L.push('  ' + line);
   L.push('');
-  L.push('※ 모든 수치는 예시 시나리오 데이터입니다. 실측 기준: 리뷰어 확보 상한 ₩10,000/명 · 승인 리뷰 33건 중 시각 콘텐츠 1건·숏폼 0건(2026-12-25, QA #22) · #협찬 1단어 표기.');
+  L.push('※ 실측: 손맨삭스·디고 2026-12-24~27 검증, 개인정보 0(익명 집계). 시장: Datarize 2026 업종별 자사몰 인덱스·CRM 벤치마크, Triple Whale 2026 Meta Ads, PowerReviews Visual UGC. 가정: 레버 효과 배수·비용·기여이익률·월 누수 추정.');
   return L.join('\n');
 }
 
-function renderReport(c){
-  var s = sc();
-  var items = top5(s, c);
-  var o = c.opt;
-  var ft = '';
-  for(var i=0;i<5;i++){
-    var cnt = c.counts[i] !== undefined ? c.counts[i] : c.orders;
-    var isTop = (i >= 1) && ((i-1) === c.topIdx);
-    var rCur = i === 0 ? '—' : pct(c.rates[i-1]);
-    var rNew = i === 0 ? '—' : pct(c.rates2[i-1]);
-    var lk = i === 0 ? '—' : (c.leaks[i-1] > 1 ? wonShort(c.leaks[i-1]) : '—');
-    ft += '<tr' + (isTop ? ' class="top"' : '') + '><td>0' + (i+1) + ' ' + esc(s.stages[i].n) + (isTop ? ' · 1순위' : '') + '</td>'
-      + '<td class="r">' + num(cnt) + (i === 4 ? '건' : '회') + '</td>'
-      + '<td class="r">' + rCur + ' → <b>' + rNew + '</b></td>'
-      + '<td class="r">' + lk + '</td></tr>';
+function renderReport(sim){
+  var b = sim.b;
+  var g = gapRows();
+  var top = [];
+  for(var i=0;i<g.length;i++) if(g[i].good === false) top.push(g[i]);
+  var gRows = '';
+  for(var r=0;r<g.length;r++){
+    gRows += '<tr' + (g[r].good === false ? ' class="top"' : '') + '><td>' + esc(g[r].name) + '</td><td class="r">' + g[r].oursFmt + '</td><td class="r">' + g[r].benchFmt + ' <small>' + esc(g[r].benchSrc) + '</small></td><td class="r"><b>' + g[r].deltaFmt + '</b></td><td class="r">' + esc(g[r].verdict) + '</td><td class="r">' + g[r].oppFmt + '</td></tr>';
   }
+  var pb = PLAYBOOK[state.s];
   var ol = '';
-  for(var k=0;k<items.length;k++){
-    var it = items[k];
-    ol += '<li><b>' + esc(it.t) + '</b><small>' + wonShort(it.impact) + '/월 · 회수 ' + (it.payback === null ? '—' : Math.max(1, Math.round(it.payback)) + '일') + ' · ' + esc(it.diff) + '</small></li>';
-  }
+  for(var k=0;k<pb.length;k++) ol += '<li><b>' + esc(pb[k].t) + '</b><small>' + esc(pb[k].owner) + ' · ' + esc(pb[k].impact) + ' · KPI: ' + esc(pb[k].kpi) + '</small></li>';
   var chk = '';
-  for(var m=0;m<CHECK_ITEMS.length;m++){
-    chk += '<span><em class="' + state.chk[m] + '">' + ST_LABEL[state.chk[m]] + '</em>' + esc(CHECK_ITEMS[m].n) + '</span>';
-  }
+  for(var m=0;m<CHECK_ITEMS.length;m++) chk += '<span><em class="' + state.chk[m] + '">' + ST_LABEL[state.chk[m]] + '</em>' + esc(CHECK_ITEMS[m].n) + '</span>';
+  var levList = activeLevers();
+  var scope = state.s === 's1' ? ('실측 12/25 기준 · 지출 ' + won(b.spend) + ' · 실결제 ' + won(b.revenue))
+    : (state.s === 's2' ? ('실측 30일 · 지출 ' + won(b.spend) + ' · 등록 9명')
+    : ('시장 ' + curInd().name + ' · 월 광고비 ' + won(b.spend) + ' · 가정 CPC ' + won(state.cpc)));
+
   $('repSheet').innerHTML =
-    '<div class="rep-head"><div><span class="rep-kicker">DIGO AI COMMERCE · LEAK DIAGNOSIS</span><h2 id="repTitle">누수 진단 1장 리포트</h2></div><span class="rep-date">2026-12-26 · 예시 시나리오 데이터</span></div>'
-    + '<div class="rep-scen">' + esc(s.short) + ' · 월 광고비 ' + won(state.m) + ' · 객단가 ' + won(state.a) + ' · 현재 ROAS ' + state.r.toFixed(2) + '배</div>'
+    '<div class="rep-head"><div><span class="rep-kicker">DIGO AI · PERFORMANCE LEAK DIAGNOSIS v2</span><h2 id="repTitle">퍼포먼스 누수 진단 1장 리포트</h2></div><span class="rep-date">2026-12-26 · 실측·시장·가정 구분</span></div>'
+    + '<div class="rep-scen">' + esc(ctxLabel()) + ' · ' + scope + '</div>'
     + '<div class="rep-kpis">'
-    +   '<div class="rk hot"><div class="l">1순위 누수 구간</div><div class="v">' + wonShort(c.leaks[c.topIdx]) + '</div><div class="s">' + esc(s.stages[c.topIdx+1].n) + ' · ' + pct(c.rates[c.topIdx]) + ' → 벤치 ' + pct(s.g[c.topIdx]) + '</div></div>'
-    +   '<div class="rk"><div class="l">개선 후 추가 매출 (월)</div><div class="v">' + (c.added > 1 ? '+' + wonShort(c.added) : '₩0') + '</div><div class="s">' + o.id + '. ' + esc(o.name) + '</div></div>'
-    +   '<div class="rk"><div class="l">예상 ROAS</div><div class="v">' + c.roas2.toFixed(2) + '배</div><div class="s">현행 ' + state.r.toFixed(2) + '배 → 비용 포함</div></div>'
-    +   '<div class="rk"><div class="l">회수기간</div><div class="v">' + (c.payback === null ? '—' : Math.max(1, Math.round(c.payback)) + '일') + '</div><div class="s">도입비 ' + wonShort(o.inv) + ' + 월 ' + wonShort(o.mon) + '</div></div>'
+    +   '<div class="rk hot"><div class="l">월 예상 추가 실매출 (가정)</div><div class="v">' + (sim.added > 1 ? '+' + wonShort(sim.added) : '₩0') + '</div><div class="s">레버 ' + sim.nAct + '/4 · 활성 월비용 ' + won(sim.mon) + '</div></div>'
+    +   '<div class="rk"><div class="l">예상 실결제 ROAS (가정)</div><div class="v">' + pf(sim.roasAfter,1) + '</div><div class="s">현행 ' + pf(sim.roasBase,1) + ' → ' + pf(sim.roasAfter,1) + '</div></div>'
+    +   '<div class="rk"><div class="l">BEP CPA (가정)</div><div class="v">' + won(sim.bep) + '</div><div class="s">AOV ' + won(sim.cur.aov) + ' × ' + state.margin + '% · CPA ' + won(sim.cpaAfter) + '</div></div>'
+    +   '<div class="rk"><div class="l">투자 회수기간</div><div class="v">' + (sim.payback === null ? '—' : Math.max(1, Math.round(sim.payback)) + '일') + '</div><div class="s">도입비 ' + won(sim.inv) + ' ÷ 일 순이득 ' + won(Math.max(0, sim.net)/30) + '</div></div>'
     + '</div>'
-    + '<div class="rep-sec"><h3>1순위 누수 — 지금 새는 곳</h3><p><b>' + esc(s.stages[c.topIdx+1].n) + '</b> — 월 <b>' + wonShort(c.leaks[c.topIdx]) + '</b> 누수 추정. 원인: ' + esc(s.causes[c.topIdx]) + '</p></div>'
-    + '<div class="rep-sec"><h3>선택 개선안</h3><p><b>' + o.id + '. ' + esc(o.name) + '</b> — ' + esc(o.desc) + '. 도입비 ' + won(o.inv) + ' · 월 비용 ' + won(o.mon) + ' · 월 순이득 ' + (c.net > 0 ? '+' + won(c.net) : '—') + '</p></div>'
-    + '<div class="rep-sec"><h3>퍼널 5단계 (현행 → 적용 후)</h3><table class="rep-tbl"><thead><tr><th>단계</th><th style="text-align:right">잔존 수</th><th style="text-align:right">전환율</th><th style="text-align:right">월 누수</th></tr></thead><tbody>' + ft + '</tbody></table></div>'
-    + '<div class="rep-sec"><h3>우선순위 TOP 5 — 지금 바로 손댈 순서</h3><ol class="rep-ol">' + ol + '</ol></div>'
-    + '<div class="rep-sec"><h3>실행 준비 체크리스트 6종</h3><div class="rep-chks">' + chk + '</div></div>'
-    + '<div class="rep-foot">모든 수치는 <b>예시 시나리오 데이터</b>이며 실측이 아닙니다. 실측·운영 기준: 리뷰어 확보 상한 ₩10,000/명 · 승인 외부 리뷰 33건 중 카드뉴스 1건·숏폼 0건(2026-12-25 기준, QA #22) · #협찬 1단어 표기(공정위 예규 제499호) · 환급은 리뷰 인증 후 영업일 5일 · 개인정보 0.</div>';
+    + '<div class="rep-sec"><h3>① 실측 vs 2026 시장 격차 — 경고 ' + top.length + '건</h3><table class="rep-tbl"><thead><tr><th>지표</th><th style="text-align:right">실측</th><th style="text-align:right">벤치마크</th><th style="text-align:right">격차</th><th style="text-align:right">판정</th><th style="text-align:right">월 기회액 (가정)</th></tr></thead><tbody>' + gRows + '</tbody></table></div>'
+    + '<div class="rep-sec"><h3>② 레버 조합 — ' + (levList.length ? esc(levList.join(' / ')) : '없음 (기준선)') + '</h3><p>월 실매출 <b>' + wonShort(b.revenue) + ' → ' + wonShort(sim.cur.rev) + '</b> · CPA <b>' + won(sim.cpaBase) + ' → ' + won(sim.cpaAfter) + '</b> · AOV <b>' + won(b.aov) + ' → ' + won(sim.cur.aov) + '</b> · ' + (sim.cpaAfter <= sim.bep ? '<b>BEP 이내</b>' : '<b>BEP 초과</b>') + '</p></div>'
+    + '<div class="rep-sec"><h3>③ 이번 주 실행 A/B 플레이북 TOP 5</h3><ol class="rep-ol">' + ol + '</ol></div>'
+    + '<div class="rep-sec"><h3>④ 실행 준비 체크리스트 6종</h3><div class="rep-chks">' + chk + '</div></div>'
+    + '<div class="rep-foot">실측: 손맨삭스 자사몰·메타 1864045201594501 (12/24·12/25 확정, 12/26 17:36 시점) · 디고 리뷰어 모집 메타 52574685501207 (11/27~12/26) · 개인정보 0(익명 집계). 시장: Datarize 2026 업종별 자사몰 인덱스 / CRM 벤치마크, Triple Whale 2026 Meta Ads (36,532 브랜드), PowerReviews Visual UGC. 가정: 레버 효과 배수·도입비·월비용·기여이익률 ' + state.margin + '% · CPC · 월 누수 추정. 모든 가정 수치는 배지로 구분됩니다.</div>';
 }
 
-/* ───────────────────────── 전체 렌더 ───────────────────────── */
+/* ═══════════════════════ 전체 렌더 ═══════════════════════ */
 function renderAll(){
-  var s = sc();
-  var opts = allOpts();
-  var sel = null;
-  for(var i=0;i<opts.length;i++) if(opts[i].opt.id === state.opt) sel = opts[i].c;
-  if(!sel) sel = opts[0].c;
-  renderHead();
-  renderDerived(sel);
-  renderKpis(sel);
-  renderFunnel(sel);
-  renderOpts(opts, sel);
-  renderTop5(sel);
+  var sim = computeSim();
+  renderTop();
+  renderControl();
+  renderKpis();
+  renderGap();
+  renderFlow();
+  renderFunnel();
+  renderLevers(sim);
+  renderPlaybook();
   renderChecklist();
-  renderReport(sel);
-  $('footState').textContent = s.short + ' · 개선안 ' + state.opt + ' · ' + won(state.m) + ' / ' + won(state.a) + ' / ROAS ' + state.r.toFixed(2) + '배';
+  renderReport(sim);
+  $('footState').textContent = ctxLabel() + ' · 레버 ' + sim.nAct + '/4 · 추가 ' + (sim.added > 1 ? '+' + wonShort(sim.added) : '₩0') + '/월 · ROAS ' + pf(sim.roasAfter,1);
   syncURL();
 }
 
-/* ───────────────────────── URL 상태 ───────────────────────── */
+/* ═══════════════════════ URL 상태 ═══════════════════════ */
 function chkStr(){ var m = {done:'d', wip:'w', todo:'t'}; return state.chk.map(function(s){ return m[s]; }).join(''); }
 function syncURL(){
   try{
-    var p = new URLSearchParams();
-    p.set('s', state.s); p.set('opt', state.opt); p.set('m', state.m); p.set('a', state.a); p.set('r', state.r); p.set('chk', chkStr());
-    history.replaceState(null, '', location.pathname + '?' + p.toString() + location.hash);
+    var q = new URLSearchParams();
+    q.set('s', state.s);
+    q.set('p', state.p);
+    q.set('ind', state.ind);
+    q.set('l1', state.l[1] ? '1' : '0');
+    q.set('l2', state.l[2] ? '1' : '0');
+    q.set('l3', state.l[3] ? '1' : '0');
+    q.set('l4', state.l[4] ? '1' : '0');
+    var b = baseOf();
+    q.set('aov', String(state.aov === null ? b.aovDflt : state.aov));
+    q.set('mode', state.mode);
+    q.set('mg', String(state.margin));
+    q.set('sp', String(state.spend));
+    q.set('cpc', String(state.cpc));
+    q.set('chk', chkStr());
+    history.replaceState(null, '', location.pathname + '?' + q.toString() + location.hash);
   }catch(e){}
 }
 function loadURL(){
-  var p;
-  try{ p = new URLSearchParams(location.search); }catch(e){ return; }
-  var sId = p.get('s');
-  if(sId && SCEN[sId]) state.s = sId;
-  var s = sc();
-  state.m = s.dflt.m; state.a = s.dflt.a; state.r = s.dflt.r; state.opt = s.dflt.opt;
-  state.chk = s.chk.slice();
-  if(p.get('m') !== null && !isNaN(+p.get('m'))) state.m = +p.get('m');
-  if(p.get('a') !== null && !isNaN(+p.get('a'))) state.a = +p.get('a');
-  if(p.get('r') !== null && !isNaN(+p.get('r'))) state.r = +p.get('r');
-  if(p.get('opt') !== null && !isNaN(+p.get('opt'))){ var o = +p.get('opt'); if(o >= 1 && o <= 5) state.opt = o; }
-  var ch = p.get('chk');
-  if(ch && /^[dwt]{6}$/.test(ch)){
-    var cmap = {d:'done', w:'wip', t:'todo'};
-    state.chk = ch.split('').map(function(c){ return cmap[c]; });
-  }
-  // 슬라이더 범위 클램프
-  state.m = Math.min(s.m.max, Math.max(s.m.min, state.m));
-  state.a = Math.min(s.a.max, Math.max(s.a.min, state.a));
-  state.r = Math.min(s.r.max, Math.max(s.r.min, state.r));
+  var q;
+  try{ q = new URLSearchParams(location.search); }catch(e){ return; }
+  var s = q.get('s'); if(s && (s === 's1' || s === 's2' || s === 's3')) state.s = s;
+  var p = q.get('p'); if(p && PERIODS[p]) state.p = p;
+  var ind = q.get('ind'); if(ind && IND[ind]) state.ind = ind;
+  for(var k=1;k<=4;k++){ var v = q.get('l' + k); if(v === '1') state.l[k] = true; }
+  var md = q.get('mode'); if(md && L3_UPLIFT[md] !== undefined) state.mode = md;
+  if(q.get('mg') !== null && !isNaN(+q.get('mg'))) state.margin = Math.min(60, Math.max(20, Math.round(+q.get('mg'))));
+  if(q.get('sp') !== null && !isNaN(+q.get('sp'))) state.spend = Math.min(50000000, Math.max(1000000, Math.round(+q.get('sp')/500000)*500000));
+  if(q.get('cpc') !== null && !isNaN(+q.get('cpc'))) state.cpc = Math.min(1500, Math.max(300, Math.round(+q.get('cpc')/10)*10));
+  if(q.get('aov') !== null && !isNaN(+q.get('aov'))) state.aov = +q.get('aov');
+  var ch = q.get('chk');
+  if(ch && /^[dwt]{6}$/.test(ch)){ var cm = {d:'done', w:'wip', t:'todo'}; state.chk = ch.split('').map(function(c){ return cm[c]; }); }
+  // 시나리오별 AOV 범위 클램프
+  var b = baseOf();
+  if(state.aov !== null) state.aov = Math.min(b.aovMax, Math.max(b.aovMin, state.aov));
 }
 
-/* ───────────────────────── 이벤트 ───────────────────────── */
-function setScenario(id){
-  if(!SCEN[id] || state.s === id) return;
-  state.s = id;
-  var s = sc();
-  state.m = s.dflt.m; state.a = s.dflt.a; state.r = s.dflt.r; state.opt = s.dflt.opt;
-  state.chk = s.chk.slice(); state.filter = 'all';
-  renderAll();
-}
+/* ═══════════════════════ 이벤트 ═══════════════════════ */
 function toast(msg){
   var t = $('toast'); t.textContent = msg; t.hidden = false;
   clearTimeout(toast._t);
-  toast._t = setTimeout(function(){ t.hidden = true; }, 1800);
+  toast._t = setTimeout(function(){ t.hidden = true; }, 1900);
 }
-
+function setScenario(id){
+  if(state.s === id) return;
+  state.s = id;
+  state.l = {1:false, 2:false, 3:false, 4:false};
+  state.aov = null; state.mode = 'mid'; state.filter = 'all';
+  renderAll();
+}
 $('scenTabs').addEventListener('click', function(e){
   var b = e.target.closest('button[data-s]');
   if(b) setScenario(b.getAttribute('data-s'));
 });
-$('inM').addEventListener('input', function(){ state.m = +this.value; $('valM').innerHTML = won(state.m); renderAll(); });
-$('inA').addEventListener('input', function(){ state.a = +this.value; $('valA').innerHTML = won(state.a); renderAll(); });
-$('inR').addEventListener('input', function(){ state.r = +this.value; $('valR').innerHTML = Number(state.r).toFixed(2) + '<small>배</small>'; renderAll(); });
-$('optGrid').addEventListener('click', function(e){
-  var b = e.target.closest('.opt');
+$('periodChips').addEventListener('click', function(e){
+  var b = e.target.closest('button[data-p]');
   if(!b) return;
-  var id = +b.getAttribute('data-opt');
-  if(id === state.opt) return;
-  state.opt = id;
+  var p = b.getAttribute('data-p');
+  if(!PERIODS[p] || state.p === p) return;
+  state.p = p;
   renderAll();
 });
+$('indChips').addEventListener('click', function(e){
+  var b = e.target.closest('button[data-ind]');
+  if(!b) return;
+  var id = b.getAttribute('data-ind');
+  if(!IND[id] || state.ind === id) return;
+  state.ind = id;
+  state.aov = null;
+  renderAll();
+});
+$('inSpend').addEventListener('input', function(){ state.spend = +this.value; renderAll(); });
+$('inCpc').addEventListener('input', function(){ state.cpc = +this.value; renderAll(); });
+for(var lk=1;lk<=4;lk++){
+  (function(k){
+    $('lv' + k).addEventListener('change', function(){
+      state.l[k] = this.checked;
+      if(k === 2 && this.checked && state.aov === null){ state.aov = baseOf().aovDflt; }
+      renderAll();
+    });
+  })(lk);
+}
+$('inAov').addEventListener('input', function(){
+  state.aov = +this.value;
+  state.l[2] = true;
+  renderAll();
+});
+$('l3Mode').addEventListener('click', function(e){
+  var b = e.target.closest('button[data-m]');
+  if(!b) return;
+  state.mode = b.getAttribute('data-m');
+  state.l[3] = true;
+  renderAll();
+});
+$('inMargin').addEventListener('input', function(){ state.margin = +this.value; renderAll(); });
 $('checkList').addEventListener('click', function(e){
   var b = e.target.closest('.chk');
   if(!b) return;
@@ -1182,7 +1898,6 @@ $('chkChips').addEventListener('click', function(e){
   state.filter = b.getAttribute('data-f');
   renderChecklist();
 });
-
 function openReport(){ renderAll(); $('reportModal').hidden = false; document.body.style.overflow = 'hidden'; $('repClose').focus(); }
 function closeReport(){ $('reportModal').hidden = true; document.body.style.overflow = ''; }
 $('reportBtn').addEventListener('click', openReport);
@@ -1190,10 +1905,7 @@ $('repClose').addEventListener('click', closeReport);
 $('reportModal').addEventListener('click', function(e){ if(e.target.getAttribute('data-close') === '1') closeReport(); });
 $('repPrint').addEventListener('click', function(){ try{ window.print(); }catch(e){} });
 $('repCopy').addEventListener('click', function(){
-  var s = sc();
-  var opts = allOpts(), sel = opts[0].c;
-  for(var i=0;i<opts.length;i++) if(opts[i].opt.id === state.opt) sel = opts[i].c;
-  var txt = reportText(sel);
+  var txt = reportText(computeSim());
   var done = function(){ toast('1장 리포트 텍스트를 복사했습니다'); };
   if(navigator.clipboard && navigator.clipboard.writeText){
     navigator.clipboard.writeText(txt).then(done, function(){ fallbackCopy(txt); done(); });
@@ -1222,18 +1934,21 @@ document.addEventListener('keydown', function(e){
   if(e.key === 'Escape' && !$('reportModal').hidden) closeReport();
 });
 
-/* ───────────────────────── 부트 ───────────────────────── */
+/* ═══════════════════════ 부트 ═══════════════════════ */
 loadURL();
 renderAll();
 
-// 검증용(읽기 전용) 계측 훅
+/* 검증용(읽기 전용) 계측 훅 */
 window.__diag = {
   get state(){ return JSON.parse(JSON.stringify(state)); },
-  calc: function(){ 
-    var opts = allOpts(), sel = opts[0].c;
-    for(var i=0;i<opts.length;i++) if(opts[i].opt.id === state.opt) sel = opts[i].c;
-    return { top: sc().stages[sel.topIdx+1].n, topLeak: sel.leaks[sel.topIdx], added: sel.added, roas2: sel.roas2, payback: sel.payback, orders: sel.orders };
-  }
+  calc: function(){
+    var s = computeSim();
+    return { scenario:state.s, period:state.p, ind:state.ind, aov:s.cur.aov, orders:s.cur.orders, revenue:s.cur.rev,
+      added:s.added, roas:s.roasAfter, roasBase:s.roasBase, bepCpa:s.bep, cpa:s.cpaAfter, payback:s.payback,
+      spend:s.b.spend, active:s.A, nAct:s.nAct, contrib:s.contrib };
+  },
+  gaps: function(){ return gapRows().map(function(r){ return {key:r.key, ours:r.oursFmt, bench:r.benchFmt, delta:r.deltaFmt, verdict:r.verdict, opp:r.oppFmt}; }); },
+  kpis: function(){ return Array.prototype.map.call(document.querySelectorAll('#kpis .kpi .k-val'), function(el){ return el.textContent.trim(); }); }
 };
 })();
 </script>
