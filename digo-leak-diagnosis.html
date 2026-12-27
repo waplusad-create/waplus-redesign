@@ -502,8 +502,9 @@ details.src[open]>summary::before{content:'▾ '}
   .pulse{gap:6px 10px}
   #pulse{flex-wrap:wrap}
   .p-diag{white-space:normal;font-size:14px}
-  .svgwrap{overflow-x:auto}
-  .svgwrap svg{min-width:440px}
+  /* 모바일: SVG는 viewBox 비율을 유지한 채 컨테이너 폭에 온전히 맞춘다 (가로 스크롤/잘림 없음) */
+  .svgwrap{overflow-x:visible;min-width:0;max-width:100%}
+  .svgwrap svg{min-width:0;max-width:100%;width:100%;height:auto}
   .k-val{font-size:26px}
   .kpi.hero .k-val{font-size:27px}
   .k-sub{white-space:normal}
@@ -1492,6 +1493,8 @@ var PAL = {
 var TWEEN_MS = 220;
 function easeOutCubic(t){ return 1 - Math.pow(1 - t, 3); }
 function motionOff(){ return !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches); }
+/* 모바일(390px급)에서는 viewBox를 좁은 세로형으로 다시 잡아 라벨이 1:1 크기로 선명하게 보이게 한다 */
+function isMob(){ return (window.innerWidth || 1280) <= 560; }
 function tweenNum(el, to, fmt, suffix){
   suffix = suffix || '';
   if(el._tw){ cancelAnimationFrame(el._tw); el._tw = null; }
@@ -2076,8 +2079,15 @@ function renderHeat(sim){
   var rows = (lastFunnel && lastFunnel.rows) ? lastFunnel.rows : [];
   var N = rows.length;
   if(!N){ $('heatBody').innerHTML = ''; return; }
-  var W = 620, H = 300;
-  var pos = N >= 5 ? [[112, 186], [238, 86], [360, 208], [468, 104], [560, 210]] : [[128, 178], [262, 82], [396, 190], [534, 96]];
+  var mob = isMob();
+  var topIdx = -1;
+  for(var t0 = 0; t0 < N; t0++) if(rows[t0].top) topIdx = t0;
+  /* 모바일: 360폭 세로 지그재그 배치(방문→상세→장바구니→주문서→실결제), 전체 viewBox가 390px 폭에 1:1로 들어온다 */
+  var W = mob ? 360 : 620;
+  var H = mob ? ((N >= 5 ? 368 : 268) + (N >= 5 && topIdx === N - 1 ? 46 : 0)) : 300;
+  var pos = mob
+    ? (N >= 5 ? [[72, 84], [268, 76], [86, 212], [262, 210], [86, 330]] : [[84, 86], [268, 80], [86, 206], [262, 200]])
+    : (N >= 5 ? [[112, 186], [238, 86], [360, 208], [468, 104], [560, 210]] : [[128, 178], [262, 82], [396, 190], [534, 96]]);
   var cols = ['cyan', 'violet', 'cyan', 'amber', 'emerald'];
   var maxC = 1;
   for(var i = 0; i < N; i++) maxC = Math.max(maxC, rows[i].count);
@@ -2092,7 +2102,7 @@ function renderHeat(sim){
     var key = top ? 'amber' : cols[k % cols.length];
     var pal = PAL[key];
     var x = pos[k][0], y = pos[k][1];
-    var gr = 24 + 40 * Math.sqrt(r.count / maxC);
+    var gr = mob ? (16 + 28 * Math.sqrt(r.count / maxC)) : (24 + 40 * Math.sqrt(r.count / maxC));
     var hasRate = !(r.rate === null || r.rate === undefined);
     var rateTxt = hasRate ? pf(r.rate, r.rate < 0.1 ? 2 : 1) : (r.rateText || '—');
     var tipRows = [['단계', r.num + ' ' + r.name + ' · ' + fmtN(r.count) + r.unit]];
@@ -2105,18 +2115,20 @@ function renderHeat(sim){
     s += '<g class="h-node' + (top ? ' ftop' : '') + '" data-tip="' + esc(tip) + '"' + (top ? ' data-drawer="leak" tabindex="0" role="button" aria-label="1순위 누수 상세 드로어 열기"' : '') + '>';
     s += '<circle cx="' + x + '" cy="' + y + '" r="' + gr.toFixed(1) + '" fill="url(#' + pal.rg + ')" opacity=".92"/>';
     for(var q = 0; q < halos.length; q++){
-      var hx = x + halos[q][0] * (gr / 54), hy = y + halos[q][1] * (gr / 54);
-      s += '<circle cx="' + hx.toFixed(1) + '" cy="' + hy.toFixed(1) + '" r="' + (2.2 + 1.0 * Math.sqrt(r.count / maxC)).toFixed(1) + '" fill="' + pal.c + '" opacity=".42"/>';
+      var hx = x + halos[q][0] * (gr / (mob ? 40 : 54)), hy = y + halos[q][1] * (gr / (mob ? 40 : 54));
+      var hr = mob ? (1.7 + 0.85 * Math.sqrt(r.count / maxC)) : (2.2 + 1.0 * Math.sqrt(r.count / maxC));
+      s += '<circle cx="' + hx.toFixed(1) + '" cy="' + hy.toFixed(1) + '" r="' + hr.toFixed(1) + '" fill="' + pal.c + '" opacity=".42"/>';
     }
-    s += '<circle class="h-core" cx="' + x + '" cy="' + y + '" r="' + (4.6 + 2.8 * Math.sqrt(r.count / maxC)).toFixed(1) + '" fill="' + pal.dot + '"/>';
-    s += '<circle cx="' + x + '" cy="' + y + '" r="' + (11 + 4.5 * Math.sqrt(r.count / maxC)).toFixed(1) + '" fill="none" stroke="' + pal.c + '" stroke-width="1.3" opacity=".55"/>';
-    s += '<text class="hlab sv-ink" x="' + x + '" y="' + (y - gr * 0.5 - 9).toFixed(1) + '" text-anchor="middle" font-size="14" font-weight="800">' + esc(r.name) + '</text>';
-    s += '<text class="hlab sv-mut" x="' + x + '" y="' + (y + gr * 0.5 + 17).toFixed(1) + '" text-anchor="middle" font-size="11.5" font-weight="700">' + fmtN(r.count) + ' · ' + rateTxt + '</text>';
+    s += '<circle class="h-core" cx="' + x + '" cy="' + y + '" r="' + (mob ? (3.6 + 2.0 * Math.sqrt(r.count / maxC)) : (4.6 + 2.8 * Math.sqrt(r.count / maxC))).toFixed(1) + '" fill="' + pal.dot + '"/>';
+    s += '<circle cx="' + x + '" cy="' + y + '" r="' + (mob ? (8.5 + 3.4 * Math.sqrt(r.count / maxC)) : (11 + 4.5 * Math.sqrt(r.count / maxC))).toFixed(1) + '" fill="none" stroke="' + pal.c + '" stroke-width="1.3" opacity=".55"/>';
+    s += '<text class="hlab sv-ink" x="' + x + '" y="' + (y - gr * 0.5 - (mob ? 10 : 9)).toFixed(1) + '" text-anchor="middle" font-size="' + (mob ? 15 : 14) + '" font-weight="800">' + esc(r.name) + '</text>';
+    s += '<text class="hlab sv-mut" x="' + x + '" y="' + (y + gr * 0.5 + 17).toFixed(1) + '" text-anchor="middle" font-size="' + (mob ? 12 : 11.5) + '" font-weight="700">' + fmtN(r.count) + ' · ' + rateTxt + '</text>';
     if(top){
       var pt2 = '월 누수 ' + wc(r.leak);
-      var pw = txtW(pt2, 11.5) + 18;
-      s += '<rect x="' + (x - pw / 2).toFixed(1) + '" y="' + (y + gr * 0.5 + 29).toFixed(1) + '" width="' + pw.toFixed(1) + '" height="20" rx="10" fill="rgba(251,113,133,.22)" stroke="rgba(251,113,133,.55)" stroke-width=".8"/>';
-      s += '<text class="hlab" x="' + x + '" y="' + (y + gr * 0.5 + 43).toFixed(1) + '" text-anchor="middle" font-size="11.5" font-weight="800" fill="#ffd6dc">' + pt2 + '</text>';
+      var pfs = mob ? 12.5 : 11.5, ph = mob ? 22 : 20;
+      var pw = txtW(pt2, pfs) + (mob ? 20 : 18);
+      s += '<rect x="' + (x - pw / 2).toFixed(1) + '" y="' + (y + gr * 0.5 + 29).toFixed(1) + '" width="' + pw.toFixed(1) + '" height="' + ph + '" rx="' + (ph / 2) + '" fill="rgba(251,113,133,.22)" stroke="rgba(251,113,133,.55)" stroke-width=".8"/>';
+      s += '<text class="hlab" x="' + x + '" y="' + (y + gr * 0.5 + (mob ? 44.5 : 43)).toFixed(1) + '" text-anchor="middle" font-size="' + pfs + '" font-weight="800" fill="#ffd6dc">' + pt2 + '</text>';
     }
     s += '</g>';
   }
@@ -2277,6 +2289,14 @@ function renderGap(){
   var all = gapRows();
   var rows = [];
   for(var i = 0; i < all.length; i++) if(all[i].key !== 'gap') rows.push(all[i]);
+  var s = isMob() ? gapSvgMob(rows) : gapSvgDesk(rows);
+  var el = $('gapRows');
+  if(!el.firstChild) el.innerHTML = s; else swapSvg(el, s);
+  if(state.s === 's1') $('gapTitle').textContent = shortLabel(curPeriod().label);
+  else if(state.s === 's2') $('gapTitle').textContent = '30일';
+  else $('gapTitle').textContent = curInd().name;
+}
+function gapSvgDesk(rows){
   var W = 600, ROW = rows.length >= 6 ? 90 : 108, TOP = 24;
   var H = TOP + rows.length * ROW + 4;
   var TL = 118, TR = 450, LX = 240;
@@ -2309,11 +2329,44 @@ function renderGap(){
     s += '</g>';
   }
   s += '</svg>';
-  var el = $('gapRows');
-  if(!el.firstChild) el.innerHTML = s; else swapSvg(el, s);
-  if(state.s === 's1') $('gapTitle').textContent = shortLabel(curPeriod().label);
-  else if(state.s === 's2') $('gapTitle').textContent = '30일';
-  else $('gapTitle').textContent = curInd().name;
+  return s;
+}
+/* 모바일 390px 전용 덤벨: 행당 1줄(지표명 · 실측 · delta) + 2줄(시장 100% 기준 축), 360 viewBox */
+function gapSvgMob(rows){
+  var W = 360, ROW = 66, TOP = 26, H = TOP + rows.length * ROW + 4;
+  var TL = 10, TR = 350, LX = 180;
+  var s = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="실측 vs 2026 시장 벤치마크">';
+  s += '<text x="' + LX + '" y="13" text-anchor="middle" class="sv-mut" font-size="11.5" font-weight="700">' + (state.s === 's3' ? '평균 100%' : '시장 100%') + '</text>';
+  s += '<line x1="' + LX + '" y1="19" x2="' + LX + '" y2="' + (H - 4) + '" stroke="rgba(255,255,255,.32)" stroke-width="1.2" stroke-dasharray="3 3"/>';
+  for(var r = 0; r < rows.length; r++){
+    var row = rows[r], yc = TOP + r * ROW + ROW / 2;
+    var ratio = row.barBench > 0 ? row.barOurs / row.barBench : 1;
+    var x = TL + (LX - TL) * ratio;
+    x = Math.max(TL + 6, Math.min(TR, x));
+    var col = row.good === true ? '#34d399' : (row.good === false ? '#fb7185' : '#7dd3fc');
+    var tip = tipBox(esc(row.name), [
+      ['실측', esc(row.oursFmt)],
+      [esc(benchPrefix(row)) + '벤치마크', esc(row.benchFmt)],
+      ['격차', esc(row.deltaFmt), row.deltaCls],
+      ['판정', esc(row.verdict), row.good === true ? 'pos' : (row.good === false ? 'neg' : '')],
+      ['월 기회액', esc(row.oppFmt)],
+      ['근거', esc(row.oursSub || '') + ' · ' + esc(row.benchSub || '')]
+    ]);
+    var ty = yc + 14, ny = yc - 16;
+    var dw = txtW(row.deltaFmt, 13.5);
+    s += '<g class="grow" data-tip="' + esc(tip) + '">';
+    s += '<rect class="grow-hl" x="0" y="' + (yc - ROW / 2) + '" width="' + W + '" height="' + ROW + '" rx="7"/>';
+    s += '<text x="2" y="' + ny + '" class="sv-ink" font-size="13.5" font-weight="700">' + esc(GAP_SHORT[row.key] || row.name) + '</text>';
+    s += '<text x="' + (W - 2) + '" y="' + ny + '" text-anchor="end" font-size="13.5" font-weight="800" fill="' + col + '">' + esc(row.deltaFmt) + '</text>';
+    s += '<text x="' + (W - 2 - dw - 10).toFixed(1) + '" y="' + ny + '" text-anchor="end" class="sv-ink" font-size="14" font-weight="800">' + esc(row.oursFmt) + '</text>';
+    s += '<line x1="' + TL + '" y1="' + ty + '" x2="' + TR + '" y2="' + ty + '" stroke="rgba(255,255,255,.1)" stroke-width="2.4"/>';
+    s += '<line data-gk="gl-' + row.key + '" x1="' + LX + '" y1="' + ty + '" x2="' + x.toFixed(1) + '" y2="' + ty + '" stroke="' + col + '" stroke-width="5" stroke-linecap="round"/>';
+    s += '<circle cx="' + LX + '" cy="' + ty + '" r="6" fill="#10142a" stroke="#cbd5f5" stroke-width="2"/>';
+    s += '<circle data-gk="gd-' + row.key + '" cx="' + x.toFixed(1) + '" cy="' + ty + '" r="8" fill="' + col + '" stroke="#0b0e1e" stroke-width="1.8"/>';
+    s += '</g>';
+  }
+  s += '</svg>';
+  return s;
 }
 
 /* ── Q2: 전환 퍼널 ── */
@@ -2325,6 +2378,7 @@ function pill(x, y, txt, fill, col, fs){
     + '<text x="' + (x + 9).toFixed(1) + '" y="' + y + '" font-size="' + fs + '" font-weight="800" fill="' + col + '">' + esc(txt) + '</text>';
 }
 function funnelSvg(rows){
+  if(isMob()) return funnelSvgMob(rows);
   var W = 600, TOP = 6, ROW = Math.floor((566 - 6) / rows.length), H = TOP + rows.length * ROW + 4;
   var BH = 76, CX = 158, WMAX = 236, MINW = 46, XL = 310, XB = 420;
   var maxC = 1;
@@ -2364,6 +2418,58 @@ function funnelSvg(rows){
     }
     if(top){
       s += pill(XB, cy + 28, '월 누수 ' + wc(r.leak), 'rgba(251,113,133,.2)', '#ffd6dc', 15);
+    }
+    s += '</g>';
+  }
+  s += '</svg>';
+  return s;
+}
+/* 모바일 390px 전용 퍼널: 360 viewBox에 [막대+단계명] / [전환율(큰 글씨)+delta(+1순위 누수 피])를 세로 2줄로 나눠 잘림·겹침 없이 1:1로 표시 */
+function funnelSvgMob(rows){
+  var W = 360, TOP = 8, ROW = 92, BH = 64, BX = 10, WMAX = 104, MINW = 30, RX = 350;
+  var H = TOP + rows.length * ROW + 8;
+  var maxC = 1;
+  for(var i = 0; i < rows.length; i++) maxC = Math.max(maxC, rows[i].count);
+  var s = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="단계별 전환 퍼널">';
+  for(var j = 0; j < rows.length; j++){
+    var r = rows[j], y = TOP + j * ROW;
+    var w = Math.max(MINW, Math.sqrt(r.count / maxC) * WMAX);
+    var x = BX;
+    var top = !!r.top;
+    var fill = top ? 'rgba(251,113,133,.24)' : (j === 0 ? 'rgba(255,255,255,.15)' : 'rgba(96,165,250,.18)');
+    var stroke = top ? 'rgba(251,113,133,.7)' : (j === 0 ? 'rgba(255,255,255,.34)' : 'rgba(96,165,250,.5)');
+    var tcol = top ? '#ffd6dc' : '#eef2ff';
+    var hasRate = !(r.rate === null || r.rate === undefined);
+    var rateTxt = hasRate ? pf(r.rate, r.rate < 0.1 ? 2 : 1) : (r.rateText || '—');
+    var tipRows = [['단계', r.num + ' ' + r.name + ' · ' + fmtN(r.count) + r.unit]];
+    if(hasRate) tipRows.push(['전환율', rateTxt + (r.rateLabel ? ' (' + esc(r.rateLabel) + ')' : '')]);
+    if(r.benchText) tipRows.push(['벤치마크', esc(r.benchText) + (r.deltaText ? ' · ' + esc(r.deltaText) : '')]);
+    if(r.leak > 1) tipRows.push(['월 누수 (가정)', wc(r.leak), 'neg']);
+    if(r.cause) tipRows.push(['원인', esc(r.cause)]);
+    if(top) tipRows.push(['액션', '클릭 → 상세 드로어']);
+    var tip = tipBox(esc(r.name) + ' — ' + (top ? '1순위 누수' : '단계 전환'), tipRows);
+    s += '<g class="frow' + (top ? ' ftop' : '') + '" data-tip="' + esc(tip) + '"' + (top ? ' data-drawer="leak" tabindex="0" role="button" aria-label="1순위 누수 상세 드로어 열기"' : '') + '>';
+    var by = y + (ROW - BH) / 2, cy = by + BH / 2;
+    s += '<rect class="frow-hl" x="0" y="' + (y + 6) + '" width="' + W + '" height="' + (ROW - 12) + '" rx="10"/>';
+    s += '<rect data-gk="f' + j + '" x="' + x + '" y="' + by.toFixed(1) + '" width="' + w.toFixed(1) + '" height="' + BH + '" rx="13" fill="' + fill + '" stroke="' + stroke + '" stroke-width="1.2"/>';
+    var label = r.name + ' ' + fmtN(r.count);
+    if(w >= 96){
+      s += '<text class="flab" x="' + (x + w / 2).toFixed(1) + '" y="' + (cy + 5) + '" text-anchor="middle" font-size="14" font-weight="800" fill="' + tcol + '">' + esc(label) + '</text>';
+    } else {
+      s += '<text class="flab" x="' + (x + w + 8).toFixed(1) + '" y="' + (cy + 5) + '" font-size="14" font-weight="800" fill="' + tcol + '">' + esc(label) + '</text>';
+    }
+    var rcol = top ? '#fda4af' : (r.deltaGood === false ? '#fb7185' : (r.deltaGood === true ? '#34d399' : '#f2f5ff'));
+    s += '<text class="flab" x="' + RX + '" y="' + (top ? (cy - 8) : (cy - 2)) + '" text-anchor="end" font-size="25" font-weight="800" fill="' + rcol + '">' + rateTxt + '</text>';
+    if(top){
+      if(r.deltaText){
+        s += '<text class="flab" x="' + RX + '" y="' + (cy + 6) + '" text-anchor="end" font-size="12.5" font-weight="800" fill="' + rcol + '">' + esc(r.deltaText) + '</text>';
+      }
+      var pt = '월 누수 ' + wc(r.leak);
+      var pw = txtW(pt, 12.5) + 20, ph = 22;
+      s += '<rect x="' + (RX - pw).toFixed(1) + '" y="' + (cy + 11) + '" width="' + pw.toFixed(1) + '" height="' + ph + '" rx="11" fill="rgba(251,113,133,.22)" stroke="rgba(251,113,133,.55)" stroke-width=".8"/>';
+      s += '<text class="hlab" x="' + (RX - pw / 2).toFixed(1) + '" y="' + (cy + 26.5) + '" text-anchor="middle" font-size="12.5" font-weight="800" fill="#ffd6dc">' + pt + '</text>';
+    } else if(r.deltaText){
+      s += '<text class="flab" x="' + RX + '" y="' + (cy + 15) + '" text-anchor="end" font-size="12.5" font-weight="800" fill="' + rcol + '">' + esc(r.deltaText) + '</text>';
     }
     s += '</g>';
   }
@@ -2450,7 +2556,8 @@ function renderQ3(sim){
     sb.innerHTML = '<b class="' + (gapPp > 1 ? 'neg' : (gapPp < -1 ? 'info' : 'pos')) + '">' + sgn(gapPp, 1) + '%p</b>';
     rr.innerHTML = '<i class="dot d-real" title="실측"></i>';
     var days = [PERIODS.p1224, PERIODS.p1225, PERIODS.p1226];
-    var W = 600, H = 236, L = 34, R = W - 10, T = 24, B = H - 26, mx = 2.45;
+    var mob = isMob();
+    var W = mob ? 360 : 600, H = mob ? 232 : 236, L = 34, R = mob ? 356 : W - 10, T = mob ? 26 : 24, B = mob ? (H - 24) : H - 26, mx = 2.45;
     var Y = function(v){ return B - Math.min(v, mx) / mx * (B - T); };
     var gw = (R - L) / 3;
     var ym = Y(MKT.roas);
@@ -2459,20 +2566,20 @@ function renderQ3(sim){
     for(var g = 1; g <= 2; g++){
       var gy = Y(g);
       s += '<line x1="' + L + '" y1="' + gy.toFixed(1) + '" x2="' + R + '" y2="' + gy.toFixed(1) + '" stroke="rgba(255,255,255,.08)" stroke-width="1"/>';
-      s += '<text x="' + (L - 4) + '" y="' + (gy + 3).toFixed(1) + '" text-anchor="end" class="sv-faint" font-size="10">' + (g * 100) + '%</text>';
+      s += '<text x="' + (L - 4) + '" y="' + (gy + 3).toFixed(1) + '" text-anchor="end" class="sv-faint" font-size="' + (mob ? 10.5 : 10) + '">' + (g * 100) + '%</text>';
     }
     s += '<line x1="' + L + '" y1="' + ym.toFixed(1) + '" x2="' + R + '" y2="' + ym.toFixed(1) + '" stroke="rgba(255,255,255,.55)" stroke-width="1.2" stroke-dasharray="4 3"/>';
-    s += '<text x="' + R + '" y="' + (ym - 5).toFixed(1) + '" text-anchor="end" class="sv-ink" font-size="10.5" font-weight="700" paint-order="stroke" stroke="#0d1124" stroke-width="3">시장 227%</text>';
+    s += '<text x="' + R + '" y="' + (ym - 5).toFixed(1) + '" text-anchor="end" class="sv-ink" font-size="' + (mob ? 11 : 10.5) + '" font-weight="700" paint-order="stroke" stroke="#0d1124" stroke-width="3">시장 227%</text>';
     s += '<line x1="' + L + '" y1="' + B + '" x2="' + R + '" y2="' + B + '" stroke="rgba(255,255,255,.25)" stroke-width="1"/>';
-    s += '<rect x="' + L + '" y="' + (T - 20) + '" width="10" height="10" rx="2" fill="#64748b"/><text x="' + (L + 14) + '" y="' + (T - 11) + '" class="sv-mut" font-size="10.5" font-weight="600">Meta</text>';
-    s += '<rect x="' + (L + 56) + '" y="' + (T - 20) + '" width="10" height="10" rx="2" fill="#34d399"/><text x="' + (L + 70) + '" y="' + (T - 11) + '" class="sv-mut" font-size="10.5" font-weight="600">실결제</text>';
+    s += '<rect x="' + L + '" y="' + (T - 20) + '" width="10" height="10" rx="2" fill="#64748b"/><text x="' + (L + 14) + '" y="' + (T - 11) + '" class="sv-mut" font-size="' + (mob ? 11 : 10.5) + '" font-weight="600">Meta</text>';
+    s += '<rect x="' + (L + 56) + '" y="' + (T - 20) + '" width="10" height="10" rx="2" fill="#34d399"/><text x="' + (L + 70) + '" y="' + (T - 11) + '" class="sv-mut" font-size="' + (mob ? 11 : 10.5) + '" font-weight="600">실결제</text>';
     for(var i = 0; i < 3; i++){
       var d = days[i], cx = Math.round((L + gw * (i + 0.5)) * 10) / 10;
       var gg = Math.round(d.metaRoas * 1000) / 10 - Math.round(d.realRoas * 1000) / 10;
       var active = state.p === d.id;
       var yh1 = Y(d.metaRoas), yh2 = Y(d.realRoas);
       var rcol = d.realRoas >= d.metaRoas ? '#34d399' : '#fb7185';
-      var bw = 34, x0 = cx - 37, x1 = cx + 3;
+      var bw = mob ? 26 : 34, x0 = cx - (mob ? 29 : 37), x1 = cx + 3;
       var tipG = tipBox(esc(d.label.replace(' 확정', '').replace(' 시점', '')), [
         ['Meta 화면 ROAS', pf(d.metaRoas, 1)],
         ['실결제 ROAS', pf(d.realRoas, 1), gg > 1 ? 'neg' : (gg < -1 ? 'info' : 'pos')],
@@ -2486,17 +2593,18 @@ function renderQ3(sim){
       s += '<g class="rcg" data-tip="' + esc(tipG) + '" data-cross="' + cx.toFixed(1) + '">';
       s += '<rect class="rbg' + (active ? ' act' : '') + '" x="' + (cx - gw / 2 + 8).toFixed(1) + '" y="' + (T - 3) + '" width="' + (gw - 16).toFixed(1) + '" height="' + (B - T + 3) + '" rx="8"/>';
       s += '<rect data-tip="' + esc(tipM) + '" data-cross="' + cx.toFixed(1) + '" x="' + r1(x0) + '" y="' + yh1.toFixed(1) + '" width="' + bw + '" height="' + (B - yh1).toFixed(1) + '" rx="4" fill="rgba(148,163,184,.55)"/>';
-      s += '<text x="' + r1(x0 + bw / 2) + '" y="' + (yh1 - 5).toFixed(1) + '" text-anchor="middle" class="sv-mut" font-size="11" font-weight="700">' + pf(d.metaRoas, 1) + '</text>';
+      s += '<text x="' + (mob ? (cx - 4) : r1(x0 + bw / 2)) + '" y="' + (yh1 - 5).toFixed(1) + '" text-anchor="' + (mob ? 'end' : 'middle') + '" class="sv-mut" font-size="11" font-weight="700">' + pf(d.metaRoas, 1) + '</text>';
       s += '<rect data-tip="' + esc(tipR) + '" data-cross="' + cx.toFixed(1) + '" x="' + r1(x1) + '" y="' + yh2.toFixed(1) + '" width="' + bw + '" height="' + (B - yh2).toFixed(1) + '" rx="4" fill="' + rcol + '"/>';
-      s += '<text x="' + r1(x1 + bw / 2) + '" y="' + (yh2 - 5).toFixed(1) + '" text-anchor="middle" class="sv-ink" font-size="11" font-weight="800">' + pf(d.realRoas, 1) + '</text>';
+      s += '<text x="' + (mob ? (cx + 4) : r1(x1 + bw / 2)) + '" y="' + (yh2 - 5).toFixed(1) + '" text-anchor="' + (mob ? 'start' : 'middle') + '" class="sv-ink" font-size="11" font-weight="800">' + pf(d.realRoas, 1) + '</text>';
       var dcol = gg > 1 ? '#fda4af' : (gg < -1 ? '#7dd3fc' : '#6ee7b7');
       var ytop = Math.min(yh1, yh2);
       var gapTxt = sgn(gg, 1) + '%p';
       var gapY = ytop - 23;
-      var gwid = txtW(gapTxt, 13) + 12;
-      s += '<rect class="gpill" x="' + (cx - gwid / 2).toFixed(1) + '" y="' + (gapY - 12).toFixed(1) + '" width="' + gwid.toFixed(1) + '" height="17" rx="4" fill="#10142a" stroke="rgba(255,255,255,.2)" stroke-width=".8"/>';
-      s += '<text x="' + cx.toFixed(1) + '" y="' + gapY.toFixed(1) + '" text-anchor="middle" font-size="13" font-weight="800" fill="' + dcol + '">' + gapTxt + '</text>';
-      s += '<text x="' + r1(cx) + '" y="' + (B + 16) + '" text-anchor="middle" class="' + (active ? 'sv-ink' : 'sv-mut') + '" font-size="11.5" font-weight="' + (active ? '800' : '600') + '">' + d.label.replace(' 확정', '').replace(' 시점', '') + '</text>';
+      var gfs = mob ? 12 : 13;
+      var gwid = txtW(gapTxt, gfs) + 12;
+      s += '<rect class="gpill" x="' + (cx - gwid / 2).toFixed(1) + '" y="' + (gapY - 12).toFixed(1) + '" width="' + gwid.toFixed(1) + '" height="' + (mob ? 16 : 17) + '" rx="4" fill="#10142a" stroke="rgba(255,255,255,.2)" stroke-width=".8"/>';
+      s += '<text x="' + cx.toFixed(1) + '" y="' + gapY.toFixed(1) + '" text-anchor="middle" font-size="' + gfs + '" font-weight="800" fill="' + dcol + '">' + gapTxt + '</text>';
+      s += '<text x="' + r1(cx) + '" y="' + (B + 16) + '" text-anchor="middle" class="' + (active ? 'sv-ink' : 'sv-mut') + '" font-size="' + (mob ? 12.5 : 11.5) + '" font-weight="' + (active ? '800' : '600') + '">' + d.label.replace(' 확정', '').replace(' 시점', '') + '</text>';
       s += '</g>';
     }
     s += '</svg>';
@@ -2583,6 +2691,7 @@ function wfSteps(sim){
   return steps;
 }
 function waterfallSvg(sim){
+  if(isMob()) return waterfallSvgMob(sim);
   var b = sim.b, A = sim.A, up = sim.up;
   var W = 600, T = 36, B = 160, H = 196, LEFT = 12, RIGHT = 588;
   var slot = (RIGHT - LEFT) / 6, bw = Math.min(56, slot - 20);
@@ -2644,6 +2753,72 @@ function waterfallSvg(sim){
   s += '<rect data-gk="wf5" x="' + x5.toFixed(1) + '" y="' + Y(sim.cur.rev).toFixed(1) + '" width="' + bw + '" height="' + (B - Y(sim.cur.rev)).toFixed(1) + '" rx="4" fill="' + (sim.added > 1 ? 'url(#gb-cyan)' : 'rgba(148,163,184,.5)') + '"/>';
   s += '<text class="wfv sv-b" x="' + cx5.toFixed(1) + '" y="' + (Y(sim.cur.rev) - 7).toFixed(1) + '" text-anchor="middle" font-size="13.5" font-weight="800">' + wc(sim.cur.rev) + '</text>';
   s += '<text x="' + cx5.toFixed(1) + '" y="' + (B + 18) + '" text-anchor="middle" class="sv-mut" font-size="12" font-weight="700">목표</text></g>';
+  s += '</svg>';
+  return s;
+}
+/* 모바일 390px 전용 워터폴: 360 viewBox · 6칸(현행/L1~L4/목표)을 1:1 비율로 좌우 잘림 없이 표시 */
+function waterfallSvgMob(sim){
+  var b = sim.b, A = sim.A, up = sim.up;
+  var W = 360, T = 30, B = 148, H = 180, LEFT = 4, RIGHT = 356;
+  var slot = (RIGHT - LEFT) / 6, bw = Math.min(28, slot - 20);
+  var steps = wfSteps(sim);
+  var acc = b.revenue;
+  for(var k = 1; k <= 4; k++) if(A[k]) acc += steps[k];
+  var maxV = Math.max(b.revenue, acc, 1);
+  var Y = function(v){ return B - (v / maxV) * (B - T); };
+  var s = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="레버 4종 조합 워터폴">';
+  s += '<line x1="' + LEFT + '" y1="' + B + '" x2="' + RIGHT + '" y2="' + B + '" stroke="rgba(255,255,255,.18)" stroke-width="1"/>';
+  var acc2 = b.revenue, k;
+  function colBg(cx){ return '<rect class="wfbg" x="' + (cx - slot / 2 + 2).toFixed(1) + '" y="' + (T - 12) + '" width="' + (slot - 4).toFixed(1) + '" height="' + (B - T + 30) + '" rx="7"/>'; }
+  function connector(i, cx, val){
+    if(i >= 5) return '';
+    var nx = LEFT + slot * (i + 1.5) - bw / 2;
+    return '<line x1="' + (cx + bw / 2).toFixed(1) + '" y1="' + Y(val).toFixed(1) + '" x2="' + nx.toFixed(1) + '" y2="' + Y(val).toFixed(1) + '" stroke="rgba(255,255,255,.22)" stroke-width="1" stroke-dasharray="2 2"/>';
+  }
+  var cx0 = LEFT + slot * 0.5, x0 = cx0 - bw / 2;
+  var tip0 = tipBox('현행 월 실매출', [['월 실매출', wc(b.revenue)], ['월 지출', won(b.spend)], ['실결제 ROAS', pf(sim.roasBase, 1)], ['레버', '0/4 (기준선)']]);
+  s += '<g class="wfcol" data-tip="' + esc(tip0) + '">' + colBg(cx0);
+  s += '<rect data-gk="wf0" x="' + x0.toFixed(1) + '" y="' + Y(b.revenue).toFixed(1) + '" width="' + bw + '" height="' + (B - Y(b.revenue)).toFixed(1) + '" rx="4" fill="url(#gb-violet)"/>';
+  s += '<text class="wfv sv-violet" x="' + cx0.toFixed(1) + '" y="' + (Y(b.revenue) - 7).toFixed(1) + '" text-anchor="middle" font-size="11" font-weight="800">' + wc(b.revenue) + '</text>';
+  s += '<text x="' + cx0.toFixed(1) + '" y="' + (B + 18) + '" text-anchor="middle" class="sv-mut" font-size="10.5" font-weight="700">현행</text></g>';
+  s += connector(0, cx0, acc2);
+  for(k = 1; k <= 4; k++){
+    var cx = LEFT + slot * (k + 0.5), x = cx - bw / 2;
+    var on = !!A[k], step = steps[k], lab = WF_LAB[state.s][k - 1];
+    var solo = runOne(b, up, k === 1, k === 2, k === 3, k === 4).rev - b.revenue;
+    var cost = LEV[k];
+    if(on){
+      var yBot = Y(acc2), yTop = Y(acc2 + step), hh = Math.max(3, yBot - yTop);
+      var tip = tipBox('L' + k + ' ' + esc(LEV_SHORT[state.s][k]) + ' · +' + wc(step), [
+        ['순차 기여', '+' + wc(step), 'pos'],
+        ['누적 실매출', wc(acc2 + step)],
+        ['도입비 · 월비용', won(cost.inv) + ' · ' + won(cost.mon)],
+        ['단독 기여', '+' + wc(solo)],
+        ['액션', '클릭 → 레버 끄기']
+      ]);
+      s += '<g class="wfcol" data-lev="' + k + '" data-tip="' + esc(tip) + '">' + colBg(cx);
+      s += '<rect data-gk="wf' + k + '" x="' + x.toFixed(1) + '" y="' + (yBot - hh).toFixed(1) + '" width="' + bw + '" height="' + hh.toFixed(1) + '" rx="3" fill="url(#gb-emerald)"/>';
+      s += '<text class="wfv sv-g" x="' + cx.toFixed(1) + '" y="' + (yBot - hh - 7).toFixed(1) + '" text-anchor="middle" font-size="11" font-weight="800">+' + wc(step) + '</text>';
+      s += '<text x="' + cx.toFixed(1) + '" y="' + (B + 18) + '" text-anchor="middle" class="sv-mut" font-size="10.5" font-weight="700">' + esc(lab) + '</text></g>';
+      acc2 += step;
+    } else {
+      var tipOff = tipBox('L' + k + ' ' + esc(LEV_SHORT[state.s][k]) + ' · 꺼짐', [
+        ['단독 기여', '+' + wc(solo)],
+        ['도입비 · 월비용', won(cost.inv) + ' · ' + won(cost.mon)],
+        ['액션', '클릭 → 레버 켜기']
+      ]);
+      s += '<g class="wfcol" data-lev="' + k + '" data-tip="' + esc(tipOff) + '">' + colBg(cx);
+      s += '<rect data-gk="wf' + k + '" x="' + x.toFixed(1) + '" y="' + (B - 3) + '" width="' + bw + '" height="3" rx="1.5" fill="rgba(255,255,255,.22)"/>';
+      s += '<text x="' + cx.toFixed(1) + '" y="' + (B + 18) + '" text-anchor="middle" class="sv-faint" font-size="10.5" font-weight="600">' + esc(lab) + '</text></g>';
+    }
+    s += connector(k, cx, acc2);
+  }
+  var cx5 = LEFT + slot * 5.5, x5 = cx5 - bw / 2;
+  var tip5 = tipBox('목표 월 실매출', [['월 실매출', wc(sim.cur.rev)], ['추가 실매출', (sim.added > 1 ? '+' : '') + wc(sim.added), sim.added > 1 ? 'pos' : ''], ['실결제 ROAS', pf(sim.roasAfter, 1)], ['활성 레버', sim.nAct + '/4']]);
+  s += '<g class="wfcol" data-tip="' + esc(tip5) + '">' + colBg(cx5);
+  s += '<rect data-gk="wf5" x="' + x5.toFixed(1) + '" y="' + Y(sim.cur.rev).toFixed(1) + '" width="' + bw + '" height="' + (B - Y(sim.cur.rev)).toFixed(1) + '" rx="4" fill="' + (sim.added > 1 ? 'url(#gb-cyan)' : 'rgba(148,163,184,.5)') + '"/>';
+  s += '<text class="wfv sv-b" x="' + cx5.toFixed(1) + '" y="' + (Y(sim.cur.rev) - 7).toFixed(1) + '" text-anchor="middle" font-size="11" font-weight="800">' + wc(sim.cur.rev) + '</text>';
+  s += '<text x="' + cx5.toFixed(1) + '" y="' + (B + 18) + '" text-anchor="middle" class="sv-mut" font-size="10.5" font-weight="700">목표</text></g>';
   s += '</svg>';
   return s;
 }
@@ -3179,6 +3354,14 @@ initPageFromURL();
 updateNav();
 layoutPage(pageState.cur);
 renderAll();
+/* 모바일↔데스크톱 브레이크포인트(560px)를 넘길 때만 차트를 다시 계산해 다시 그린다 */
+(function(){
+  var wasMob = isMob();
+  window.addEventListener('resize', function(){
+    var m = isMob();
+    if(m !== wasMob){ wasMob = m; renderAll(); }
+  });
+})();
 
 /* 검증용(읽기 전용) 계측 훅 */
 window.__diag = {
