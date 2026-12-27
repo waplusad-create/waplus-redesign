@@ -2082,11 +2082,11 @@ function renderHeat(sim){
   var mob = isMob();
   var topIdx = -1;
   for(var t0 = 0; t0 < N; t0++) if(rows[t0].top) topIdx = t0;
-  /* 모바일: 360폭 세로 지그재그 배치(방문→상세→장바구니→주문서→실결제), 전체 viewBox가 390px 폭에 1:1로 들어온다 */
+  /* 모바일: 360폭 세로 지그재그 배치(방문→상세→장바구니→주문서→실결제), 전체 viewBox가 390px 폭·첫 화면(844px) 안에 들어온다 */
   var W = mob ? 360 : 620;
-  var H = mob ? ((N >= 5 ? 368 : 268) + (N >= 5 && topIdx === N - 1 ? 46 : 0)) : 300;
+  var H = mob ? ((N >= 5 ? 316 : 250) + (N >= 5 && topIdx === N - 1 ? 36 : 0)) : 300;
   var pos = mob
-    ? (N >= 5 ? [[72, 84], [268, 76], [86, 212], [262, 210], [86, 330]] : [[84, 86], [268, 80], [86, 206], [262, 200]])
+    ? (N >= 5 ? [[72, 66], [268, 60], [86, 174], [262, 170], [86, 282]] : [[84, 64], [268, 58], [86, 182], [262, 176]])
     : (N >= 5 ? [[112, 186], [238, 86], [360, 208], [468, 104], [560, 210]] : [[128, 178], [262, 82], [396, 190], [534, 96]]);
   var cols = ['cyan', 'violet', 'cyan', 'amber', 'emerald'];
   var maxC = 1;
@@ -2102,7 +2102,7 @@ function renderHeat(sim){
     var key = top ? 'amber' : cols[k % cols.length];
     var pal = PAL[key];
     var x = pos[k][0], y = pos[k][1];
-    var gr = mob ? (16 + 28 * Math.sqrt(r.count / maxC)) : (24 + 40 * Math.sqrt(r.count / maxC));
+    var gr = mob ? (14 + 26 * Math.sqrt(r.count / maxC)) : (24 + 40 * Math.sqrt(r.count / maxC));
     var hasRate = !(r.rate === null || r.rate === undefined);
     var rateTxt = hasRate ? pf(r.rate, r.rate < 0.1 ? 2 : 1) : (r.rateText || '—');
     var tipRows = [['단계', r.num + ' ' + r.name + ' · ' + fmtN(r.count) + r.unit]];
@@ -2119,8 +2119,8 @@ function renderHeat(sim){
       var hr = mob ? (1.7 + 0.85 * Math.sqrt(r.count / maxC)) : (2.2 + 1.0 * Math.sqrt(r.count / maxC));
       s += '<circle cx="' + hx.toFixed(1) + '" cy="' + hy.toFixed(1) + '" r="' + hr.toFixed(1) + '" fill="' + pal.c + '" opacity=".42"/>';
     }
-    s += '<circle class="h-core" cx="' + x + '" cy="' + y + '" r="' + (mob ? (3.6 + 2.0 * Math.sqrt(r.count / maxC)) : (4.6 + 2.8 * Math.sqrt(r.count / maxC))).toFixed(1) + '" fill="' + pal.dot + '"/>';
-    s += '<circle cx="' + x + '" cy="' + y + '" r="' + (mob ? (8.5 + 3.4 * Math.sqrt(r.count / maxC)) : (11 + 4.5 * Math.sqrt(r.count / maxC))).toFixed(1) + '" fill="none" stroke="' + pal.c + '" stroke-width="1.3" opacity=".55"/>';
+    s += '<circle class="h-core" cx="' + x + '" cy="' + y + '" r="' + (mob ? (3.2 + 1.8 * Math.sqrt(r.count / maxC)) : (4.6 + 2.8 * Math.sqrt(r.count / maxC))).toFixed(1) + '" fill="' + pal.dot + '"/>';
+    s += '<circle cx="' + x + '" cy="' + y + '" r="' + (mob ? (7.5 + 3.0 * Math.sqrt(r.count / maxC)) : (11 + 4.5 * Math.sqrt(r.count / maxC))).toFixed(1) + '" fill="none" stroke="' + pal.c + '" stroke-width="1.3" opacity=".55"/>';
     s += '<text class="hlab sv-ink" x="' + x + '" y="' + (y - gr * 0.5 - (mob ? 10 : 9)).toFixed(1) + '" text-anchor="middle" font-size="' + (mob ? 15 : 14) + '" font-weight="800">' + esc(r.name) + '</text>';
     s += '<text class="hlab sv-mut" x="' + x + '" y="' + (y + gr * 0.5 + 17).toFixed(1) + '" text-anchor="middle" font-size="' + (mob ? 12 : 11.5) + '" font-weight="700">' + fmtN(r.count) + ' · ' + rateTxt + '</text>';
     if(top){
