@@ -751,6 +751,19 @@ body.walking #stage{cursor:default}
 @media (max-width: 860px){ .data-tag{font-size:9px} }
 .cost-note{margin-top:8px; padding-top:7px; border-top:1px dashed var(--line); font-size:9.5px; font-weight:700; color:#7c8b9d; line-height:1.4; letter-spacing:-.01em}
 
+
+/* ── P0 mobile/low-GPU: backdrop-filter blur off over WebGL canvas ── */
+@media (max-width:860px), (pointer:coarse){
+  #topbar, #kpis, .sun-bar, .walk-seg, .tooltip, .wh-pill.ghost, .wh-x, .wh-rail{
+    -webkit-backdrop-filter:none !important; backdrop-filter:none !important;
+  }
+  #topbar{background:rgba(255,255,255,.97) !important}
+  #kpis{background:rgba(255,255,255,.96) !important}
+  .sun-bar, .walk-seg{background:rgba(15,24,36,.92) !important}
+  .tooltip{background:rgba(255,255,255,.97) !important}
+  .wh-pill.ghost, .wh-x{background:rgba(15,24,36,.72) !important}
+  .wh-rail{background:rgba(12,20,30,.82) !important}
+}
 </style>
 </head>
 <body>
@@ -966,6 +979,14 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
 <script>window.__DATA_B64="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";</script>
 <script>(function(){
 'use strict';
+
+/* ── P0 mobile / low-GPU guards (feat/mobile-safari-gpu-p0) ── */
+var COARSE = !!(window.matchMedia && window.matchMedia('(pointer:coarse)').matches);
+var PR_CAP = COARSE ? 1.5 : 2;
+var SHADOW_SIZE = 1024;
+var GROUND_TEX_SIZE = COARSE ? 1024 : 2048;
+function targetPixelRatio(){ return Math.min(window.devicePixelRatio || 1, PR_CAP); }
+function markShadowDirty(){ if(renderer && renderer.shadowMap) renderer.shadowMap.needsUpdate = true; }
 
 /* =========================================================
    0. 부트 — 압축 데이터 해제
@@ -1283,15 +1304,16 @@ function openDrawer(){
   });
   renderTabBody();
   EL.drawer.classList.add('open');
+  invalidate(); setTimeout(invalidate, 80); setTimeout(invalidate, 360);
 }
-function closeDrawer(){ EL.drawer.classList.remove('open'); }
+function closeDrawer(){ EL.drawer.classList.remove('open'); invalidate(); setTimeout(invalidate, 80); setTimeout(invalidate, 360); }
 function setTab(tab){
   S.tab = tab; if(!S.bld) return;
   Array.prototype.forEach.call(EL.dTabs.querySelectorAll('button'), function(btn){
     var on = btn.getAttribute('data-tab') === tab;
     btn.classList.toggle('on', on); btn.setAttribute('aria-selected', on ? 'true' : 'false');
   });
-  renderTabBody(); syncURL();
+  renderTabBody(); syncURL(); invalidate(); setTimeout(invalidate, 80); setTimeout(invalidate, 360);
 }
 function renderTabBody(){
   if(!S.bld) return;
@@ -1538,6 +1560,7 @@ function setWindow(winId){
   updateBeacons();
   updateSelTag();
   syncURL();
+  invalidate();
 }
 function setView(v){
   if(v !== 'aerial' && v !== 'ground' && v !== 'cut') return;
@@ -1624,6 +1647,7 @@ function renderAll(){
   if(S.view === 'ground') renderGroundChips();
   applyBuildingColors();
   updateBeacons();
+  invalidate();
 }
 
 /* =========================================================
@@ -1714,13 +1738,13 @@ function buildTreeList(){
 
 /* ---------- 지면 텍스처 (낮/야간) ---------- */
 function makeGroundTexture(night){
-  var c = document.createElement('canvas'); c.width = c.height = 2048;
+  var c = document.createElement('canvas'); c.width = c.height = GROUND_TEX_SIZE;
   var g = c.getContext('2d');
-  var sc = 2048 / GSIZE, ox = CAMP.cx - GSIZE/2, oz = CAMP.cz - GSIZE/2;
+  var sc = GROUND_TEX_SIZE / GSIZE, ox = CAMP.cx - GSIZE/2, oz = CAMP.cz - GSIZE/2;
   function X(wx){ return (wx - ox) * sc; }
   function Z(wz){ return (wz - oz) * sc; }
   g.fillStyle = night ? '#1e2c3c' : '#e7ebe7';
-  g.fillRect(0, 0, 2048, 2048);
+  g.fillRect(0, 0, GROUND_TEX_SIZE, GROUND_TEX_SIZE);
   var rnd = mulberry(20261223);
   for(var i=0; i<18; i++){
     var gx = CAMP.minx + rnd()*(CAMP.maxx - CAMP.minx);
@@ -1764,7 +1788,7 @@ function makeGroundTexture(night){
   });
   var tex = new THREE.CanvasTexture(c);
   tex.colorSpace = THREE.SRGBColorSpace;
-  tex.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
+  tex.anisotropy = Math.min(COARSE ? 4 : 8, renderer.capabilities.getMaxAnisotropy());
   return tex;
 }
 function makeBgTexture(night){
@@ -1835,7 +1859,7 @@ function makeFacadeTex(style){
   function mk(cv){
     var t = new THREE.CanvasTexture(cv);
     t.wrapS = t.wrapT = THREE.RepeatWrapping;
-    t.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
+    t.anisotropy = Math.min(COARSE ? 4 : 8, renderer.capabilities.getMaxAnisotropy());
     t.colorSpace = THREE.SRGBColorSpace;
     return t;
   }
@@ -1858,7 +1882,7 @@ function initStyleMats(){
     q.strokeStyle = 'rgba(190,215,240,.35)'; q.lineWidth = 1; q.strokeRect(i*64+3, j*64+3, 58, 58);
     q.beginPath(); q.moveTo(i*64+32, j*64+3); q.lineTo(i*64+32, j*64+61); q.stroke();
   }
-  var ts = new THREE.CanvasTexture(cs); ts.wrapS = ts.wrapT = THREE.RepeatWrapping; ts.colorSpace = THREE.SRGBColorSpace; ts.anisotropy = 8;
+  var ts = new THREE.CanvasTexture(cs); ts.wrapS = ts.wrapT = THREE.RepeatWrapping; ts.colorSpace = THREE.SRGBColorSpace; ts.anisotropy = COARSE ? 4 : 8;
   roofMats.solar = new THREE.MeshStandardMaterial({ map:ts, roughness:0.5, metalness:0.15 });
   var cg = document.createElement('canvas'); cg.width = cg.height = 256; var q2 = cg.getContext('2d');
   q2.fillStyle = '#88ab7d'; q2.fillRect(0, 0, 256, 256);
@@ -1867,7 +1891,7 @@ function initStyleMats(){
     q2.fillStyle = r2() < 0.5 ? 'rgba(60,100,60,.18)' : 'rgba(190,220,170,.16)';
     q2.beginPath(); q2.arc(r2()*256, r2()*256, 1.5 + r2()*2.5, 0, 6.283); q2.fill();
   }
-  var tg = new THREE.CanvasTexture(cg); tg.wrapS = tg.wrapT = THREE.RepeatWrapping; tg.colorSpace = THREE.SRGBColorSpace; tg.anisotropy = 8;
+  var tg = new THREE.CanvasTexture(cg); tg.wrapS = tg.wrapT = THREE.RepeatWrapping; tg.colorSpace = THREE.SRGBColorSpace; tg.anisotropy = COARSE ? 4 : 8;
   roofMats.green = new THREE.MeshStandardMaterial({ map:tg, roughness:0.95 });
 }
 function styleOf(b){
@@ -1926,9 +1950,10 @@ function buildTrees3D(){
 function init3D(){
   if(!THREE_OK) throw new Error('THREE missing');
   renderer = new THREE.WebGLRenderer({ canvas:EL.gl, antialias:true, powerPreference:'high-performance' });
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  renderer.setPixelRatio(targetPixelRatio());
   renderer.shadowMap.enabled = true;
-  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  renderer.shadowMap.type = THREE.PCFShadowMap;
+  renderer.shadowMap.autoUpdate = false;   /* P0: update shadow map only when scene/sun changes */
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   renderer.toneMappingExposure = 1.04;
@@ -1945,7 +1970,7 @@ function init3D(){
   sunLight.position.set(CAMP.cx - 300, 460, CAMP.cz + 340);
   sunLight.target.position.set(CAMP.cx, 0, CAMP.cz);
   sunLight.castShadow = true;
-  sunLight.shadow.mapSize.set(2048, 2048);
+  sunLight.shadow.mapSize.set(SHADOW_SIZE, SHADOW_SIZE);
   sunLight.shadow.camera.left = -430; sunLight.shadow.camera.right = 430;
   sunLight.shadow.camera.top = 430; sunLight.shadow.camera.bottom = -430;
   sunLight.shadow.camera.near = 40; sunLight.shadow.camera.far = 1400;
@@ -1958,7 +1983,7 @@ function init3D(){
 
   /* 지면 */
   dayGroundTex = makeGroundTexture(false);
-  nightGroundTex = makeGroundTexture(true);
+  nightGroundTex = COARSE ? null : makeGroundTexture(true);   /* P0: create night texture lazily on first night */
   groundMat = new THREE.MeshStandardMaterial({ map:dayGroundTex, roughness:0.96, metalness:0 });
   groundMesh = new THREE.Mesh(new THREE.PlaneGeometry(GSIZE, GSIZE), groundMat);
   groundMesh.rotation.x = -Math.PI/2;
@@ -2003,19 +2028,39 @@ function init3D(){
     }catch(err){}
   });
   resizeRenderer();
-  window.addEventListener('resize', resizeRenderer);
+  window.addEventListener('resize', onResizeReq, { passive:true });
   if(typeof ResizeObserver !== 'undefined'){
-    try{ new ResizeObserver(resizeRenderer).observe(EL.stage); }catch(e){}
+    try{ new ResizeObserver(onResizeReq).observe(EL.stage); }catch(e){}
   }
+}
+/* P0: coalesce resize/ResizeObserver bursts (iOS toolbar) + ignore <90px height jitter */
+var rzRaf = 0, lastW = 0, lastH = 0;
+function onResizeReq(){
+  if(rzRaf) return;
+  rzRaf = requestAnimationFrame(function(){
+    rzRaf = 0;
+    var W = EL.stage.clientWidth, H = EL.stage.clientHeight;
+    if(!W || !H) return;
+    if(W === lastW && Math.abs(H - lastH) < 90) return;
+    resizeRenderer();
+  });
 }
 function resizeRenderer(){
   if(!renderer) return;
   var W = EL.stage.clientWidth, H = EL.stage.clientHeight;
   if(!W || !H) return;
+  var pr = targetPixelRatio();
+  if(renderer.getPixelRatio() !== pr) renderer.setPixelRatio(pr);
+  var bw = Math.round(W * pr), bh = Math.round(H * pr);
+  if(renderer.domElement.width === bw && renderer.domElement.height === bh && Math.abs(camera.aspect - W / H) < 1e-4){
+    lastW = W; lastH = H; return;
+  }
   renderer.setSize(W, H, false);
   camera.aspect = W / H;
   camera.updateProjectionMatrix();
   if(camS && S.view === 'aerial' && !S.bld){ camS.tDist = CAMP.homeDist * aspectDist(); }
+  lastW = W; lastH = H;
+  invalidate();
 }
 
 /* ---------- 선택 강조 ---------- */
@@ -2032,6 +2077,7 @@ function updateSelectionVisuals(){
     var hb = BYID[hoverBid];
     if(hb){ var hH = hb.floors*3; hoverOutline.position.set(hb.x, hH/2, hb.z); hoverOutline.rotation.y = -hb.rot*Math.PI/180; hoverOutline.scale.set(hb.w + 1.0, hH + 1.0, hb.d + 1.0); hoverOutline.visible = true; }
   } else if(hoverOutline) hoverOutline.visible = false;
+  invalidate();
 }
 function updateSelTag(){
   if(!S.bld || S.view === 'cut' || !selTagProjectable()){ EL.selTag.hidden = true; return; }
@@ -2096,6 +2142,7 @@ function updateBeacons(){
     d.g.position.set(b.x, b.floors * 3.0, b.z);
     d.isSel = isSel;
   });
+  invalidate();
 }
 function updateBeaconPulse(tms){
   if(!scene) return;
@@ -2190,6 +2237,7 @@ function applyBuildingColors(){
     else if(S.heat) m.material = buildHeatData()[id].arr;
     else m.material = m.userData.orig;
   }
+  invalidate();
 }
 
 /* ---------- 내부 절개 + 실별 가구 레이아웃 + 1인칭 워크스루 ---------- */
@@ -2490,6 +2538,7 @@ function updateCutColor(){
   var c = winColor(S.win || (cutBid ? BYID[cutBid].target : 'lowe'));
   cutStripMat.color.set(c); cutStripMat.emissive.set(c);
   renderCutLegend();
+  invalidate();
 }
 function clearCutaway(){
   if(cutGroup){
@@ -2503,6 +2552,8 @@ function clearCutaway(){
     if(m.material === ghostMat) m.material = m.userData.orig;
   }
   EL.cutLabels.innerHTML = ''; cutFloorLabels = [];
+  markShadowDirty();
+  invalidate();
 }
 function buildCutaway(bid){
   if(cutGroup || cutBid) clearCutaway();
@@ -2546,6 +2597,8 @@ function buildCutaway(bid){
   renderCutLegend();
   updateCutColor();
   applyInteriorDaylight();
+  markShadowDirty();
+  invalidate();
   if(EL.walkSeg) EL.walkSeg.hidden = (bid !== '본관');
 }
 function buildCutLabels(b){
@@ -2631,6 +2684,7 @@ function gotoZone(zoneKey, opts){
   syncWalkHud();
   syncWalkSeg();
   syncURL();
+  invalidate();
   return z;
 }
 function clampWalk(){
@@ -2659,6 +2713,8 @@ function buildWalkGlass(){
   addBox(walkGlass, wW - 0.4, 0.08, 0.12, 0, 0.95, 0.3, Mw.mull);
   walkGlass.position.y = walkS.y0;
   cutGroup.add(walkGlass);
+  markShadowDirty();
+  invalidate();
 }
 function enterWalk(key, instant){
   var z = walkZoneOf(key);
@@ -2703,6 +2759,8 @@ function exitWalk(silent){
   S.walk = null; walkKeys = {};
   if(walkGlass && walkGlass.parent){ walkGlass.parent.remove(walkGlass); }
   walkGlass = null;
+  markShadowDirty();
+  invalidate();
   if(EL.stage) EL.stage.classList.remove('walking');
   document.body.classList.remove('walking');
   if(EL.walkHud) EL.walkHud.hidden = true;
@@ -2728,6 +2786,7 @@ function walkTeleport(cx, cy){
   walkS.tx = dx * c + dz * s; walkS.tz = -dx * s + dz * c;
   walkS.glideUntil = 0;
   clampWalk();
+  invalidate();
   return true;
 }
 function walkMove(dt){
@@ -2800,6 +2859,7 @@ function setGroundViewpoint(idx, instant){
   S.groundAt = idx;
   if(instant){ gS.x = gS.tx; gS.z = gS.tz; gS.yaw = gS.tyaw; gS.pitch = gS.tpitch; }
   renderGroundChips();
+  invalidate();
 }
 function renderGroundChips(){
   var h = '';
@@ -2926,6 +2986,7 @@ function updateOverlays(){
 function applyTod(){
   if(!scene) return;
   var night = S.tod === 'night';
+  if(night && !nightGroundTex) nightGroundTex = makeGroundTexture(true);   /* lazy night texture */
   scene.background = night ? nightBgTex : dayBgTex;
   scene.fog = new THREE.Fog(night ? 0x14243a : 0xe8eef3, night ? 700 : 1050, night ? 2300 : 3300);
   hemiLight.intensity = night ? 0.62 : 0.82;
@@ -2954,6 +3015,8 @@ function applyTod(){
   } else if(cutDaylight){
     applyInteriorDaylight();
   }
+  markShadowDirty();
+  invalidate();
 }
 
 /* ---------- 피킹 · 툴팁 ---------- */
@@ -3014,6 +3077,7 @@ function hideTooltip(){
 
 /* ---------- 입력 이벤트 ---------- */
 var ptrs = {}, ptrMode = 'orbit', dragMoved = false, downX = 0, downY = 0, downT = 0, pinchDist = 0, lastHoverT = 0, activePid = null, dragButton = 0, dragShift = false;
+var lastPid = null, lastX = 0, lastY = 0;   /* P0: last pointer coords for touch drag delta (iOS movementX=0) */
 
 function onPointerDown(e){
   if(e.target !== EL.gl) return;
@@ -3022,6 +3086,8 @@ function onPointerDown(e){
   var n = Object.keys(ptrs).length;
   if(n === 1){
     activePid = e.pointerId; dragMoved = false; downX = e.clientX; downY = e.clientY; downT = performance.now();
+    lastPid = e.pointerId; lastX = e.clientX; lastY = e.clientY;
+    try{ EL.gl.setPointerCapture(e.pointerId); }catch(err){}
     dragButton = e.button; dragShift = e.shiftKey;
     ptrMode = S.walk ? 'walk' : ((e.button === 2 || e.shiftKey) ? 'pan' : 'orbit');
     EL.gl.classList.add('drag');
@@ -3031,8 +3097,10 @@ function onPointerDown(e){
   }
 }
 function onPointerMove(e){
-  if(ptrs[e.pointerId]){
-    ptrs[e.pointerId].x = e.clientX; ptrs[e.pointerId].y = e.clientY;
+  var pe = ptrs[e.pointerId];
+  var prevX = pe ? pe.x : e.clientX, prevY = pe ? pe.y : e.clientY;
+  if(pe){
+    pe.x = e.clientX; pe.y = e.clientY;
   }
   var n = Object.keys(ptrs).length;
   if(n === 2){
@@ -3042,15 +3110,20 @@ function onPointerMove(e){
       var ratio = pinchDist / dist;
       if(S.view !== 'ground') camS.tDist = clamp(camS.tDist * ratio, S.view === 'cut' ? 40 : 60, S.view === 'cut' ? 360 : 1300);
       dragMoved = true;
+      invalidate();
     }
     pinchDist = dist;
     return;
   }
   if(ptrs[e.pointerId] && activePid === e.pointerId){
-    var dx = e.movementX || 0, dy = e.movementY || 0;
-    if(!dx && !dy){ /* fallback */ }
+    /* P0: iOS Safari reports movementX/Y = 0 on touch PointerEvents — use last pointer coords instead */
+    if(lastPid !== e.pointerId){ lastPid = e.pointerId; lastX = prevX; lastY = prevY; }
+    var dx = e.clientX - lastX, dy = e.clientY - lastY;
+    lastX = e.clientX; lastY = e.clientY;
+    if(!dx && !dy) return;
     if(Math.abs(e.clientX - downX) + Math.abs(e.clientY - downY) > 3) dragMoved = true;
     if(!dragMoved) return;
+    invalidate();
     if(S.walk){
       walkS.tyaw -= dx * 0.0036; walkS.tpitch = clamp(walkS.tpitch - dy * 0.003, -0.6, 0.6);
     } else if(S.view === 'ground'){
@@ -3097,6 +3170,7 @@ function onPointerUp(e){
     dragMoved = false;
   }
   if(Object.keys(ptrs).length < 2) pinchDist = 0;
+  invalidate();
 }
 function onWheel(e){
   e.preventDefault();
@@ -3111,10 +3185,11 @@ function onWheel(e){
     if(S.view === 'cut') camS.tDist = clamp(camS.tDist * f, 40, 360);
     else camS.tDist = clamp(camS.tDist * f, 60, 1300);
   }
+  invalidate();
 }
 function onDblClick(e){
   var hit = pickBuilding(e.clientX, e.clientY);
-  if(hit && S.view === 'aerial') focusAerial(hit, false);
+  if(hit && S.view === 'aerial'){ focusAerial(hit, false); invalidate(); }
 }
 function onKey(e){
   if(e.key === 'Escape'){
@@ -3132,6 +3207,7 @@ function onKey(e){
     if(kk === 'w' || kk === 'a' || kk === 's' || kk === 'd' || kmap[kk] || e.key === 'Shift'){
       walkKeys[kmap[kk] || (e.key === 'Shift' ? 'shift' : kk)] = true;
       if(e.preventDefault) e.preventDefault();
+      invalidate();
       return;
     }
   }
@@ -3147,7 +3223,7 @@ function onKeyUp(e){
   var kk = (e.key || '').toLowerCase();
   var kmap = { arrowup:'w', arrowdown:'s', arrowleft:'a', arrowright:'d' };
   var k = e.key === 'Shift' ? 'shift' : (kmap[kk] || kk);
-  if(walkKeys[k]){ delete walkKeys[k]; if(e.preventDefault) e.preventDefault(); }
+  if(walkKeys[k]){ delete walkKeys[k]; if(e.preventDefault) e.preventDefault(); invalidate(); }
 }
 
 
@@ -3213,6 +3289,8 @@ function applySun(){
     });
   }
   if(selTint.arr) selTint.arr[0].emissiveIntensity = alt < 6 ? 0.34 : 0.16;
+  markShadowDirty();
+  invalidate();
 }
 function sunFmt(mins){
   var h = Math.floor(mins / 60), m = mins % 60;
@@ -3233,7 +3311,7 @@ function setSun(mins, quiet){
   syncURL();
 }
 function setSunPlay(on){
-  S.sunPlay = !!on; syncSunUI();
+  S.sunPlay = !!on; syncSunUI(); invalidate();
 }
 function sunPlayTick(dt){
   if(!S.sunPlay) return;
@@ -3293,6 +3371,7 @@ function applyThermalColors(){
       m.emissiveIntensity = S.tod === 'night' ? 0.32 : 0.12;
     }
   });
+  invalidate();
 }
 
 /* 실내 채광(워크스루 · 절개) — 창호 SHGC에 따라 밝기·색온도 변화 */
@@ -3332,6 +3411,7 @@ function applyInteriorDaylight(){
     cutMats.ceil.emissive.setHex(0xffedd2);
   }
   DAYLIGHT = { win:id, shgc:W.shgc, u:W.u, lum:+lum.toFixed(3), hex:'#' + col.getHexString(), warm:+warm.toFixed(2), walk:!!S.walk, kelvin:(S.walk ? Math.round(2800 + 700 * warm) : null) };
+  invalidate();
 }
 
 /* =========================================================
@@ -3610,6 +3690,7 @@ function startTour(){
   TOUR.stages[0].enter();
   updateTourBar();
   syncURL();
+  invalidate();
 }
 function endTour(done){
   if(!TOUR.on) return;
@@ -3622,17 +3703,18 @@ function endTour(done){
   setTod('day'); setHeat(false); setThermal(false); setSun(SUN_DEFAULT); setSunPlay(false);
   if(S.bld){ S.bld = null; S.win = null; closeDrawer(); }
   camS.tTheta = 0.52; camS.tPhi = 0.92; overviewAerial(false);
-  renderAll(); showModeUI(); syncURL();
+  renderAll(); showModeUI(); syncURL(); invalidate();
 }
 function pauseTour(p){
   if(!TOUR.on) return;
   TOUR.paused = (p == null ? !TOUR.paused : !!p);
   if(EL.tourPause) EL.tourPause.textContent = TOUR.paused ? '▶' : '⏸';
+  invalidate();
 }
 function tourJump(i){
   if(!TOUR.on || !TOUR.stages) return;
   TOUR.stageIdx = clamp(i, 0, TOUR.stages.length - 1); TOUR.st = 0;
-  TOUR.stages[TOUR.stageIdx].enter(); updateTourBar();
+  TOUR.stages[TOUR.stageIdx].enter(); updateTourBar(); invalidate();
 }
 function tourTick(dt){
   if(!TOUR.on || TOUR.paused) return;
@@ -3742,10 +3824,45 @@ function bindUI(){
   EL.gl.addEventListener('pointerleave', function(){ if(!activePid) hideTooltip(); });
   window.addEventListener('keydown', onKey);
   window.addEventListener('keyup', onKeyUp);
-  window.addEventListener('blur', function(){ walkKeys = {}; });
+  window.addEventListener('blur', function(){ walkKeys = {}; invalidate(); });
 }
 
-var lastFrame = 0;
+/* P0: on-demand render loop — stops rAF entirely when idle, 30fps cap on coarse pointers */
+var needRender = true, rafId = 0, inTick = false, lastFrame = 0, lastRenderAt = 0;
+function invalidate(){
+  needRender = true;
+  if(!rafId && !inTick && renderer){ rafId = requestAnimationFrame(tick); }
+}
+function isAnimating(){
+  if(!renderer) return false;
+  if(TOUR.on && !TOUR.paused) return true;
+  if(S.sunPlay) return true;
+  if(cutRoof && cutRoofAnim < 1) return true;
+  if(S.walk){
+    if(walkS.blend < 1) return true;
+    if(Math.abs(walkS.tx - walkS.x) + Math.abs(walkS.tz - walkS.z) > 1e-3) return true;
+    if(Math.abs(walkS.tyaw - walkS.yaw) + Math.abs(walkS.tpitch - walkS.pitch) > 1e-3) return true;
+    if(typeof performance !== 'undefined' && performance.now() < (walkS.glideUntil || 0)) return true;
+    return false;
+  }
+  if(S.view === 'ground'){
+    return (Math.abs(gS.tx - gS.x) + Math.abs(gS.tz - gS.z) + Math.abs(gS.tyaw - gS.yaw) + Math.abs(gS.tpitch - gS.pitch)) > 2e-3;
+  }
+  return (Math.abs(camS.tTheta - camS.theta) + Math.abs(camS.tPhi - camS.phi) + Math.abs(camS.tDist - camS.dist)
+        + Math.abs(camS.ttx - camS.tx) + Math.abs(camS.tty - camS.ty) + Math.abs(camS.ttz - camS.tz)
+        + Math.abs(camS.tfov - camS.fov)) > 2e-3;
+}
+function snapCamera(){
+  if(S.walk){
+    walkS.x = walkS.tx; walkS.z = walkS.tz; walkS.yaw = walkS.tyaw; walkS.pitch = walkS.tpitch;
+    if(walkS.blend < 1) walkS.blend = 1;
+  } else if(S.view === 'ground'){
+    gS.x = gS.tx; gS.z = gS.tz; gS.yaw = gS.tyaw; gS.pitch = gS.tpitch;
+  } else {
+    camS.theta = camS.tTheta; camS.phi = camS.tPhi; camS.dist = camS.tDist;
+    camS.tx = camS.ttx; camS.ty = camS.tty; camS.tz = camS.ttz; camS.fov = camS.tfov;
+  }
+}
 function animateCutRoof(dt){
   if(!cutRoof || cutRoofAnim >= 1) return;
   cutRoofAnim = Math.min(1, cutRoofAnim + dt / 1.15);
@@ -3755,20 +3872,33 @@ function animateCutRoof(dt){
   if(cutRoofAnim >= 1) cutRoof.visible = false;
 }
 function tick(t){
-  requestAnimationFrame(tick);
+  rafId = 0;
   if(document.hidden) return;
+  if(!renderer) return;
+  var anim = isAnimating();
+  if(!needRender && !anim) return;                       /* idle: no rAF re-arm, 0 GPU work */
+  if(COARSE && !needRender && lastRenderAt && (t - lastRenderAt) < 32){
+    rafId = requestAnimationFrame(tick); return;         /* mobile: cap continuous animation at ~30fps */
+  }
   var dt = lastFrame ? Math.min(0.06, (t - lastFrame)/1000) : 0.016;
   lastFrame = t;
-  if(!renderer) return;
+  inTick = true;
   if(TOUR.on) tourTick(dt);
   if(S.sunPlay) sunPlayTick(dt);
   animateCutRoof(dt);
   walkMove(dt);
   updateCamera(dt);
+  if(!isAnimating()){ snapCamera(); updateCamera(0); }   /* land exactly on target so the loop can idle */
   updateOverlays();
   updateBeaconPulse(t || 0);
   renderer.render(scene, camera);
+  needRender = false;
+  lastRenderAt = t;
+  inTick = false;
+  if(isAnimating() || needRender){ rafId = requestAnimationFrame(tick); }
+  else lastFrame = 0;
 }
+document.addEventListener('visibilitychange', function(){ if(!document.hidden){ lastFrame = 0; invalidate(); } });
 
 function applyInitialView(instant){
   if(S.view === 'aerial'){
@@ -3817,7 +3947,7 @@ function init(){
     enterWalk(wk0, true);
     showModeUI();
   }
-  requestAnimationFrame(tick);
+  invalidate();
 
   /* 테스트·검증용 핸들 (읽기 전용 상태 포함) */
   window.__sample = {
@@ -3840,11 +3970,15 @@ function init(){
     enterWalk:enterWalk, exitWalk:function(){ exitWalk(false); }, gotoZone:gotoZone, zones:WALK_ZONES,
     walkState:function(){ return { on:!!S.walk, key:S.walk ? S.walk.key : null, zone:S.walk ? S.walk.zone : null, floor:walkS.floor, x:walkS.x, z:walkS.z, yaw:walkS.yaw, pitch:walkS.pitch, blend:walkS.blend, camY:camera ? camera.position.y : null, title:EL.walkTitle ? EL.walkTitle.textContent : null, eyebrow:EL.walkEyebrow ? EL.walkEyebrow.textContent : null, hud:EL.walkHud ? !EL.walkHud.hidden : null, activeZone:EL.zoneRail && EL.zoneRail.querySelector('button.on') ? EL.zoneRail.querySelector('button.on').getAttribute('data-zone') : null }; },
     walkTeleport:walkTeleport, walkKeys:walkKeys,
-    setWalkTarget:function(tx, tz, yaw, pitch){ if(yaw != null) walkS.tyaw = yaw; if(pitch != null) walkS.tpitch = pitch; walkS.tx = tx; walkS.tz = tz; clampWalk(); },
+    setWalkTarget:function(tx, tz, yaw, pitch){ if(yaw != null) walkS.tyaw = yaw; if(pitch != null) walkS.tpitch = pitch; walkS.tx = tx; walkS.tz = tz; clampWalk(); invalidate(); },
     collectExport:collectExport, makeOBJ:makeOBJ, makeGLB:makeGLB, doExport:doExport, openExport:openExport, closeExport:closeExport, exportState:function(){ return { scope:EXP.scope, last:EXP.last }; },
     openDiff:openDiff, closeDiff:closeDiff, startTour:startTour, endTour:endTour, pauseTour:pauseTour, tourJump:tourJump,
     setTourSpeed:function(k){ TOUR.speed = Math.max(0.1, +k || 1); return TOUR.speed; },
     tourState:function(){ return { on:TOUR.on, paused:TOUR.paused, idx:TOUR.stageIdx, st:TOUR.st, name:(TOUR.on && TOUR.stages) ? TOUR.stages[TOUR.stageIdx].name : null, total:TOUR.total }; },
+    p0State:function(){ return { coarse:COARSE, prCap:PR_CAP, shadowSize:SHADOW_SIZE, groundTex:GROUND_TEX_SIZE,
+      needRender:needRender, rafId:rafId, autoUpdate:renderer ? renderer.shadowMap.autoUpdate : null,
+      shadowType:renderer ? renderer.shadowMap.type : null, pixelRatio:renderer ? renderer.getPixelRatio() : null,
+      shadowMapW:(function(){ var w=0; scene && scene.traverse(function(o){ if(o.isDirectionalLight && o.castShadow && o.shadow && o.shadow.mapSize) w=o.shadow.mapSize.x; }); return w; })() }; },
     isReady:true
   };
 }
