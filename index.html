@@ -2305,6 +2305,16 @@ table.mx td:first-child em{font-style:normal; font-weight:600; color:var(--oc-fa
   .map-stage.cmode-interior #ocLayers, .map-stage.cmode-interior #ocAlarms{display:none}
 }
 
+
+/* ── P0 mobile/low-GPU: backdrop-filter blur off over WebGL/canvas ── */
+@media (max-width:860px), (pointer:coarse){
+  .hud, .irbar, .share-modal, .metric-box, .doc-modal, .cins-backdrop,
+  .map-layers, .map-legend, .map-compass, .map-alarms, .map-zoom, .map-mini,
+  .earth-dock, .earth-tour, .earth-compass, .earth-modebar, .ground-hud,
+  .interior-bar, .int-zone-panel, .oc-site-modal{
+    -webkit-backdrop-filter:none !important; backdrop-filter:none !important;
+  }
+}
 </style>
 </head>
 <body>
@@ -11962,6 +11972,8 @@ function ocEarthInit(){
   var canvas = document.getElementById('ocEarthCanvas');
   if(!canvas){ E3.failed = true; return; }
   E3.soft = e3ProbeSoft();
+  E3.coarse = !!(window.matchMedia && window.matchMedia('(pointer:coarse)').matches);
+  E3.lowGpu = E3.soft || E3.coarse;
   try {
     var renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: !E3.soft, alpha: false, powerPreference: 'high-performance', stencil: false });
     E3.renderer = renderer;
@@ -11971,7 +11983,7 @@ function ocEarthInit(){
   E3.renderer.toneMapping = THREE.ACESFilmicToneMapping;
   E3.renderer.toneMappingExposure = 1.0;
   E3.renderer.shadowMap.enabled = true;
-  E3.renderer.shadowMap.type = E3.soft ? THREE.PCFShadowMap : THREE.PCFSoftShadowMap;
+  E3.renderer.shadowMap.type = E3.lowGpu ? THREE.PCFShadowMap : THREE.PCFSoftShadowMap;
   E3.renderer.shadowMap.autoUpdate = false;
 
   E3.scene = new THREE.Scene();
@@ -12036,7 +12048,7 @@ function ocEarthInit(){
   E3.sun = new THREE.DirectionalLight(0xfff2dd, 3.0);
   E3.sun.castShadow = true;
   var sh = E3.sun.shadow;
-  sh.mapSize.width = sh.mapSize.height = E3.soft ? 1024 : 2048;
+  sh.mapSize.width = sh.mapSize.height = E3.lowGpu ? 1024 : 2048;
   sh.camera.near = 5; sh.camera.far = 3200;
   sh.bias = -0.0005; sh.normalBias = 0.5;
   E3.scene.add(E3.sun);
@@ -12087,8 +12099,10 @@ function ocEarthResize(){
   if(!stage) return;
   var box = stage.getBoundingClientRect();
   var w = Math.max(2, Math.round(box.width)), h = Math.max(2, Math.round(box.height));
+  var pr = E3.soft ? 1 : Math.min(window.devicePixelRatio || 1, E3.coarse ? 1.5 : 2);
+  if(E3._rw === w && E3._rh === h && E3._rpr === pr && E3.vw === w && E3.vh === h) return;
+  E3._rw = w; E3._rh = h; E3._rpr = pr;
   E3.vw = w; E3.vh = h;
-  var pr = E3.soft ? 1 : Math.min(2, window.devicePixelRatio || 1);
   E3.renderer.setPixelRatio(pr);
   E3.renderer.setSize(w, h, false);
   if(E3.camera){ E3.camera.aspect = w / Math.max(1, h); E3.camera.updateProjectionMatrix(); }
@@ -13786,6 +13800,9 @@ function ocEarthFrame(ts){
   E3.raf = 0;
   if(!e3Active()) return;
   var now = e3Now();
+  /* P0 mobile: cap continuous 3D loop at ~30fps (animation stays continuous; desktop stays 60fps) */
+  if(E3.coarse && E3._lastDraw && (now - E3._lastDraw) < 32){ E3.raf = requestAnimationFrame(ocEarthFrame); return; }
+  E3._lastDraw = now;
   var dt = E3.lastTs ? Math.min(0.05, (now - E3.lastTs) / 1000) : 0.016;
   E3.lastTs = now;
   E3.time += dt;
@@ -13869,8 +13886,15 @@ function ocEarthSetTod(name){
 /* ── 4K 3D PNG export ── */
 function ocEarthExportPNG(){
   if(!E3.inited || !E3.ready){ ocExportPNG(); return; }
-  var W = 3840, H = 2160;
-  toast('4K 3D 스냅샷(3840×2160)을 렌더링 중입니다…');
+  /* P0: mobile guard — cap export at 1920×1080 to avoid 4K framebuffer OOM/context loss */
+  var coarse = !!(window.matchMedia && window.matchMedia('(pointer:coarse)').matches);
+  var W = coarse ? 1920 : 3840, H = coarse ? 1080 : 2160;
+  try {
+    var cap = E3.renderer.capabilities.maxTextureSize || 4096;
+    if(W > cap){ var sc = cap / W; W = Math.max(2, Math.round(W * sc)); H = Math.max(2, Math.round(H * sc)); }
+  } catch(err){}
+  var k = W / 3840;
+  toast((coarse ? '모바일' : '4K') + ' 3D 스냅샷(' + W + '×' + H + ')를 렌더링 중입니다…');
   try {
     E3.renderer.setPixelRatio(1);
     E3.renderer.setSize(W, H, false);
@@ -13884,27 +13908,24 @@ function ocEarthExportPNG(){
     g.drawImage(glc, 0, 0, W, H);
     var metricDef = METRIC_BY_KEY[state.metric] || METRIC_BY_KEY.priority;
     g.fillStyle = 'rgba(9,20,36,.86)';
-    if(g.roundRect){ g.beginPath(); g.roundRect(70, H - 250, 1680, 180, 14); g.fill(); } else g.fillRect(70, H - 250, 1680, 180);
-    g.fillStyle = '#ffffff'; g.font = '800 46px Pretendard, system-ui, sans-serif';
-    g.fillText('3D DIGITAL TWIN · ' + E3.campus.name, 100, H - 188);
-    g.fillStyle = '#b9d2ee'; g.font = '600 27px Pretendard, system-ui, sans-serif';
-    g.fillText(E3.recs.length + ' Buildings · WebGL 3840×2160 · ' + dtFmt(OPS_TODAY) + ' · Heatmap: ' + metricDef.label + ' · ' + (E3_TOD_LABEL[state.tod] || ''), 100, H - 140);
-    g.fillStyle = '#8fb3d6'; g.font = '600 23px Pretendard, system-ui, sans-serif';
-    g.fillText('창호 에너지 솔루션 · FM 통합관제 콘솔 — 예시 시나리오 데이터' + (E3.satStatus === 'sat' ? ' · 위성 © Esri, Maxar, Earthstar Geographics' : ''), 100, H - 100);
+    if(g.roundRect){ g.beginPath(); g.roundRect(70 * k, H - 250 * k, 1680 * k, 180 * k, 14 * k); g.fill(); } else g.fillRect(70 * k, H - 250 * k, 1680 * k, 180 * k);
+    g.fillStyle = '#ffffff'; g.font = '800 ' + Math.round(46 * k) + 'px Pretendard, system-ui, sans-serif';
+    g.fillText('3D DIGITAL TWIN · ' + E3.campus.name, 100 * k, H - 188 * k);
+    g.fillStyle = '#b9d2ee'; g.font = '600 ' + Math.round(27 * k) + 'px Pretendard, system-ui, sans-serif';
+    g.fillText(E3.recs.length + ' Buildings · WebGL ' + W + '×' + H + ' · ' + dtFmt(OPS_TODAY) + ' · Heatmap: ' + metricDef.label + ' · ' + (E3_TOD_LABEL[state.tod] || ''), 100 * k, H - 140 * k);
+    g.fillStyle = '#8fb3d6'; g.font = '600 ' + Math.round(23 * k) + 'px Pretendard, system-ui, sans-serif';
+    g.fillText('창호 에너지 솔루션 · FM 통합관제 콘솔 — 예시 시나리오 데이터' + (E3.satStatus === 'sat' ? ' · 위성 © Esri, Maxar, Earthstar Geographics' : ''), 100 * k, H - 100 * k);
     out.toBlob(function(blob){
-      if(!blob){ toast('4K PNG 생성에 실패했습니다.'); return; }
+      if(!blob){ toast('3D PNG 생성에 실패했습니다.'); return; }
       var a = document.createElement('a'); var u = URL.createObjectURL(blob);
       a.href = u; a.download = 'window-energy-3d-twin-' + state.campus + '-' + dtFmt(OPS_TODAY) + '.png';
       a.style.display = 'none'; document.body.appendChild(a); a.click();
       setTimeout(function(){ try { URL.revokeObjectURL(u); a.remove(); } catch(e){} }, 1800);
-      toast('4K 3D 스냅샷 PNG(3840×2160)를 내보냈습니다.');
+      toast((coarse ? '모바일 ' : '4K ') + W + '×' + H + ' 3D 스냅샷 PNG를 내보냈습니다.');
     }, 'image/png');
-  } catch(e){ toast('4K 3D PNG 저장 중 오류가 발생했습니다.'); }
-  E3.vw = 0; E3.vh = 0;
-  ocEarthResize();
-  ocEarthWake();
+  } catch(e){ toast('3D PNG 저장 중 오류가 발생했습니다. 화면을 줄여 다시 시도해 주세요.'); }
+  finally { E3.vw = 0; E3.vh = 0; ocEarthResize(); ocEarthWake(); }
 }
-
 /* ── pointer / dock / keyboard bindings ── */
 function bindConsoleEarth(){
   var canvas = document.getElementById('ocEarthCanvas');
@@ -16989,13 +17010,18 @@ function bindConsole(){
   });
   /* resize */
   if(window.ResizeObserver){
+    var _rzRaf = 0;
     var ro = new ResizeObserver(function(){
-      if(typeof ocEarthResize === 'function') ocEarthResize();
-      if(state.level !== 'campus' || state.mod !== 'map') return;
-      if(typeof e3Is3D === 'function' && e3Is3D()) return;
-      if(!OC.fit) return;
-      if(OC.lastCampus !== state.campus) ocFitView();
-      ocViewApply(true);
+      if(_rzRaf) return;
+      _rzRaf = requestAnimationFrame(function(){
+        _rzRaf = 0;
+        if(typeof ocEarthResize === 'function') ocEarthResize();
+        if(state.level !== 'campus' || state.mod !== 'map') return;
+        if(typeof e3Is3D === 'function' && e3Is3D()) return;
+        if(!OC.fit) return;
+        if(OC.lastCampus !== state.campus) ocFitView();
+        ocViewApply(true);
+      });
     });
     ro.observe(ui.ocMapStage);
   }
